@@ -3,35 +3,403 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ご依頼のページは移りました | 遊べるお寺プロジェクト</title>
-  <meta name="robots" content="noindex" />
-  <link rel="canonical" href="https://asoberu-otera-works.pages.dev/irai/" />
-  <!-- 2026-11-30：ご依頼のページは、全国版HPの「ご依頼」へ移した（重いタスク253・45_HP/全国版HP（2026年11月6日）/移すもの_高島のサイトから全国版へ（2026年11月28日）.md の表・本人「全部★で」）。
-       ただし「04 つくる（公式LINE・ホームページ）」の段だけは高島に残し、/tsukuru/ にした。
-       request.html#tsukuru で来た人（全国版のご依頼の「くわしくは高島のサイトへ」・9/30の紙のチラシのQR → works の /tsukuru/ から）は /tsukuru/ へ、
-       ほかの人は全国版のご依頼へ送る。# はサーバーに届かないので、_redirects ではなく、このページで分ける。
-       Cloudflare は /request.html を /request へ移す（308・#はそのまま）ので、どちらの住所でもこのページが開く。
-       もとの中身（ご依頼の1枚）は git の履歴にある（11/30より前のコミット）。 -->
+  <script>/* 古い住所（github.io）で開かれたら、新しい住所の同じページへ移す（2026年10月24日、Cloudflare Pagesへ引っ越し） */if(/\.github\.io$/.test(location.hostname)){location.replace("https://asoberu-otera.pages.dev"+location.pathname+location.search+location.hash);}</script>
+  <link rel="canonical" href="https://asoberu-otera.pages.dev/request" />
+  <title>ご依頼（高島の団体・施設の方へ） | 遊べるお寺プロジェクト</title>
+  <meta name="description" content="高島の公民館・社協・市・施設の方へ。講座・研修、出張して場をひらく、たかしまーじゃんの講習、チラ置き。高島での実績と、料金の目安、ご依頼の流れ。来年度の計画の段階からご相談ください。" />
+  <style>
+    :root{
+      --sky:#22a7ff;   /* 青の下線 */
+      --sand:#f7ce52;  /* 両脇の黄 */
+      --ink:#2b2b2b;
+      --paper:#fff;
+      --maxw:1100px;
+      --rail:16px;
+    }
+    @media (min-width:900px){ :root{ --rail:24px; } }
+
+    /* ベース（トップ/イベントと同じ） */
+    html,body{ margin:0; padding:0; color:var(--ink); line-height:1.75; font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif; }
+    body{ background:var(--sand); }
+    .container{ max-width:var(--maxw); margin:0 auto; background:var(--paper); min-height:100vh; box-shadow:0 0 6px rgba(0,0,0,.05); }
+
+    header{ background:#fff; border-bottom:2px solid var(--sand); padding:0 var(--rail); }
+    .visually-hidden{ position:absolute; left:-9999px; }
+
+    /* ナビ（共通スタイル） */
+    nav{ background:#fff; position:relative; border-bottom:2px solid var(--sand); }
+    nav::after{ content:""; position:absolute; left:0; right:0; bottom:-2px; height:3px; background:var(--sky); }
+    nav .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 var(--rail); display:flex; gap:0; justify-content:center; overflow:auto; }
+    nav a{
+      color:#333; text-decoration:none;
+      padding:18px clamp(14px,2.6vw,28px);
+      font-weight:700; font-size:clamp(18px,2.2vw,22px);
+      white-space:nowrap;
+    }
+    nav a + a{ border-left:2px solid #ddd; }
+    nav a:hover{ background:#fafafa; }
+
+    /* 本文レイアウト */
+    main{ padding:28px var(--rail) 56px; }
+    h2{ margin:.2em 0 .6em; font-size:clamp(20px,2.8vw,26px); }
+    p{ margin:.6em 0; }
+
+    /* ブロック */
+    .wrap{ max-width:var(--maxw); margin:0 auto; }
+    .block{ border:1px solid #dfe6ee; border-radius:14px; padding:18px; background:#fff; box-shadow:0 6px 18px rgba(0,0,0,.05); }
+
+    /* バッジ */
+    .badges{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 8px; }
+    .badge{ display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:#ffeaa8; color:#523e00; }
+
+    /* 画像 */
+    .media-1{ margin:10px 0; }
+    .media-1 img, .media-2 img{ width:100%; height:auto; display:block; border-radius:12px; background:#f4f7ff; border:1px solid #e9eef3; }
+    .media-1.small{ max-width:520px; }
+    .media-2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:10px 0; }
+    figure{ margin:0; }
+    figcaption{ font-size:13px; color:#5d6673; margin-top:6px; background:#fcfdff; padding:6px 8px; border-radius:8px; border:1px dashed #e6ecf7; }
+    @media (max-width:760px){ .media-2{ grid-template-columns:1fr; } .media-1.small{ max-width:100%; } }
+
+    /* ボタン */
+    .cta{ display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+    .btn{ display:inline-block; text-decoration:none; font-weight:700; padding:.7rem 1.1rem; border-radius:999px; }
+    .btn.primary{ background:#36b37e; color:#fff; }
+    .btn.ghost{ background:#fff; color:#222; border:1px solid #ddd; }
+    .btn.dark{ background:#222; color:#fff; }
+
+    /* フッター */
+    footer{ background:#111; color:#ddd; padding:16px var(--rail); text-align:center; font-size:.9rem; }
+    footer a{ color:#fff; }
+  
+    /* ===== ナビ：項目が7つになり、中央寄せのままだと先頭が画面外へ切れて
+       スクロールでも戻れなくなるため修正（2026-08-24） ===== */
+    nav .wrap{ justify-content:flex-start; }
+    nav .wrap > :first-child{ margin-left:auto; }
+    nav .wrap > :last-child{ margin-right:auto; }
+    /* 7項目だと元の文字サイズ・余白では枠（1100px）に収まらず右が切れるため詰める */
+    nav a{ padding:18px clamp(10px,1.6vw,20px); font-size:clamp(16px,1.6vw,20px); }
+    @media (max-width:860px){
+      /* 狭い画面では横スクロールにせず、折り返して7項目すべてを見せる。
+         隠れた項目はスクロールできることに気づかれないため。 */
+      nav .wrap{ flex-wrap:wrap; justify-content:center; overflow:visible; }
+      nav .wrap > :first-child{ margin-left:0; }
+      nav .wrap > :last-child{ margin-right:0; }
+      nav a{ padding:12px 14px; font-size:16px; }
+      nav a + a{ border-left:0; }
+    }
+    @media (max-width:420px){
+      nav a{ padding:9px 8px; font-size:14px; }
+    }
+</style>
+<style>
+/* ===== メニューを5つ＋小さな2段目にした（2026-10-21） ===== */
+nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
+.subnav{ background:#fffdf3; border-bottom:1px solid #f0e3b0; }
+.subnav .subwrap{ max-width:1100px; margin:0 auto; padding:8px 12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+.subnav a{ text-decoration:none; color:#333; font-weight:700; font-size:15px; line-height:1.4; padding:6px 14px; border-radius:999px; border:1px solid #e6d9a6; background:#fff; white-space:nowrap; }
+.subnav a[aria-current="page"]{ background:#f7ce52; border-color:#f7ce52; }
+@media (max-width:420px){ .subnav a{ font-size:14px; padding:5px 11px; } }
+/* ===== いちばん上：全国｜高島の切りかえ（2026-11-28・全国版HPのいちばん上と同じ形。こちらは「高島」が選ばれている） ===== */
+.topbar{ display:flex; justify-content:flex-end; align-items:center; padding:6px var(--rail,16px); background:#fff; font-size:13px; letter-spacing:.02em; }
+.switch{ display:flex; border:3px solid #2b2b2b; border-radius:999px; overflow:hidden; background:#fff; font-weight:700; line-height:1.7; }
+.switch a{ padding:2px 16px; text-decoration:none; color:#2b2b2b; white-space:nowrap; }
+.switch a[aria-current]{ background:#ffde59; }
+</style>
+<style>
+.gal-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+@media (max-width:900px){ .gal-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:560px){ .gal-grid{ grid-template-columns:1fr; } }
+.gal{ display:flex; flex-direction:column; border:1px solid #dfe6ee; border-radius:14px; overflow:hidden; background:#fff; color:inherit; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.05); }
+a.gal:hover{ box-shadow:0 8px 22px rgba(0,0,0,.12); }
+.gal-img{ display:block; aspect-ratio:4/3; background:#f4f7ff; overflow:hidden; }
+.gal-img img{ width:100%; height:100%; object-fit:cover; display:block; }
+.gal-img.phone img, .gal-img.paper img{ object-fit:contain; background:#f4f1e8; }
+.gal-img.icon{ display:flex; align-items:center; justify-content:center; color:#06C755; background:#f3fbf5; }
+.gal-body{ padding:12px 14px 14px; display:flex; flex-direction:column; gap:4px; }
+.gal-body .cat{ font-size:13px; font-weight:700; color:#0b6db3; }
+.gal-body .date{ font-size:13px; color:#5d6673; }
+.gal-body b{ font-size:17px; line-height:1.5; }
+.gal-body small{ font-size:14px; color:#4a5560; line-height:1.7; }
+.gal-body .go{ font-size:13px; font-weight:700; color:#2f8f5b; margin-top:4px; }
+
+section.wrap + section.wrap{ margin-top:22px; }
+.hero-catch{ font-size:clamp(22px,3.4vw,32px); font-weight:800; line-height:1.5; margin:.2em 0 .3em; }
+.nb{ display:inline-block; }
+.lead{ font-size:clamp(16px,2vw,19px); font-weight:700; }
+.worries{ list-style:none; padding:0; margin:.4em 0; display:grid; gap:8px; }
+.worries li{ background:#fff7e0; border:1px solid #f0e3b0; border-radius:10px; padding:9px 12px 9px 2.2em; position:relative; font-weight:700; }
+.worries li::before{ content:"✓"; position:absolute; left:.8em; color:#c98a00; }
+.svc-grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+@media (max-width:980px){ .svc-grid{ grid-template-columns:repeat(3,1fr); } }
+@media (max-width:520px){ .svc-grid{ grid-template-columns:1fr 1fr; } }
+.svc{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:14px 8px; border:1px solid #dfe6ee; border-radius:14px; background:#fff; color:inherit; text-decoration:none; }
+.svc:hover{ background:#f6fbf7; }
+.svc-icon{ color:#2f8f5b; }
+.svc b{ font-size:15px; line-height:1.4; }
+.svc small{ font-size:12.5px; color:#5d6673; line-height:1.5; }
+.svc-block h3{ margin:1.1em 0 .3em; font-size:18px; }
+.svc-block h4{ margin:1em 0 .3em; font-size:16px; }
+.svc-block > h2, .svc-head{ margin:0 0 .5em; font-size:clamp(19px,2.6vw,23px); }
+.photo-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:10px 0; }
+.photo-row.one{ grid-template-columns:1fr; max-width:520px; }
+.photo-row figure{ margin:0; }
+.photo-row img{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-radius:10px; border:1px solid #e9eef3; }
+.photo-row figcaption{ font-size:13px; color:#5d6673; text-align:center; margin-top:4px; background:none; border:0; padding:0; }
+@media (max-width:560px){ .photo-row{ grid-template-columns:1fr 1fr; } .photo-row figure:last-child:nth-child(3){ grid-column:1 / -1; } }
+.tag-list{ display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:.4em 0; list-style:none; }
+.tag-list li{ background:#f6fbf7; border:1px solid #d9eedf; border-radius:999px; padding:4px 12px; font-size:14px; font-weight:700; }
+.note-box{ background:#f7f9fc; border:1px solid #e1e8f0; border-radius:10px; padding:10px 14px; margin:.8em 0; font-size:15px; }
+.price{ width:100%; border-collapse:collapse; margin:.6em 0; }
+.price th, .price td{ border-bottom:1px solid #e6ecf2; padding:10px 8px; text-align:left; vertical-align:top; }
+.price th{ width:38%; font-weight:700; color:#333; }
+.price td b{ font-size:18px; }
+.price .p-sub{ display:block; font-size:13px; color:#5d6673; }
+.price-notes{ font-size:14.5px; color:#3f4a55; padding-left:1.3em; }
+.price-notes li{ margin:.3em 0; }
+.cards3{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+@media (max-width:760px){ .cards3{ grid-template-columns:1fr; } }
+.cards3 > div{ border:1px solid #e1e8f0; border-radius:12px; padding:12px 14px; background:#fbfdff; }
+.cards3 .num{ display:inline-block; font-weight:800; color:#2f8f5b; }
+.cards3 h4{ margin:.2em 0 .3em; font-size:16px; }
+.cards3 p{ margin:0; font-size:15px; }
+.flow{ list-style:none; padding:0; margin:.4em 0; display:grid; gap:10px; counter-reset:f; }
+.flow li{ counter-increment:f; border:1px solid #e1e8f0; border-radius:12px; padding:10px 14px 10px 3.2em; position:relative; background:#fff; }
+.flow li::before{ content:counter(f); position:absolute; left:.9em; top:.7em; width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:#36b37e; color:#fff; font-weight:800; }
+.flow h4{ margin:0; font-size:16px; }
+.flow p{ margin:.1em 0 0; font-size:15px; }
+.faq details{ border:1px solid #e1e8f0; border-radius:12px; padding:10px 14px; background:#fff; margin:8px 0; }
+.faq summary{ font-weight:700; cursor:pointer; }
+.faq details p{ margin:.5em 0 0; }
+.person-mini{ display:grid; grid-template-columns:200px 1fr; gap:16px; align-items:start; }
+.person-mini img{ width:100%; height:auto; display:block; border-radius:10px; border:1px solid #e9eef3; }
+.person-mini h3{ margin:0 0 .1em; }
+.person-mini .sub{ color:#5d6673; margin:0 0 .4em; font-size:15px; }
+@media (max-width:560px){ .person-mini{ grid-template-columns:1fr; } .person-mini img{ max-width:320px; } }
+.more{ text-align:right; margin:.6em 0 0; }
+.more a{ font-weight:700; }
+#toiawase .block{ background:#f6fbf7; border-color:#cfe8d8; }
+/* 場づくりワークショップ（02の中の小さな枠。色は「03 相談にのる」の段取りのカードと同じ・2026-10-28） */
+.ws-box{ border:1px solid #e1e8f0; border-radius:12px; padding:4px 16px 14px; background:#fbfdff; margin:1em 0; }
+.ws-box ul:not(.tag-list){ padding-left:1.3em; }
+.ws-box ul:not(.tag-list) li{ margin:.3em 0; }
+@media (min-width:700px){ .svc-grid{ grid-template-columns:repeat(4,1fr); } } /* 場づくりワークショップを足して7つ＝4つと3つの2段に（7つ横並びは字が折れて読みにくい） */
+</style>
+<style>
+/* ===== 画像をちりばめた（2026-12-01・こーせん「画像がなくてわかりにくい」）。アイコンはサイトのいつもの線の絵・緑 ===== */
+.tk-hero{ margin:14px 0 8px; }
+.tk-hero img{ width:100%; height:auto; display:block; border-radius:12px; border:1px solid #e9eef3; }
+.ic{ color:#2f8f5b; display:inline-flex; }
+.ic svg{ width:40px; height:40px; }
+.cards3 .ic{ display:block; margin:2px 0 2px; }
+.make-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:.6em 0 .4em; }
+@media (max-width:760px){ .make-grid{ grid-template-columns:1fr; } }
+.make-grid figure{ margin:0; border:1px solid #dfe6ee; border-radius:12px; overflow:hidden; background:#fff; display:flex; flex-direction:column; }
+.make-grid a{ color:inherit; text-decoration:none; }
+.make-grid .shot{ display:block; aspect-ratio:4/3; background:#f4f1e8; overflow:hidden; }
+.make-grid .shot img{ width:100%; height:100%; object-fit:contain; display:block; }
+.make-grid figcaption{ font-size:14px; line-height:1.6; color:#3f4a55; padding:8px 12px 10px; margin:0; background:none; border:0; border-radius:0; }
+.make-grid figcaption b{ display:block; font-size:15px; color:#2b2b2b; }
+.make-grid .go{ font-size:13px; font-weight:700; color:#2f8f5b; }
+.howto{ display:grid; grid-template-columns:1fr 340px; gap:16px; align-items:start; }
+@media (max-width:760px){ .howto{ grid-template-columns:1fr; } }
+.howto figure img{ width:100%; height:auto; display:block; border-radius:10px; border:1px solid #e9eef3; }
+.howto figcaption{ font-size:13px; color:#5d6673; margin-top:4px; background:none; border:0; padding:0; }
+.flow li{ padding-right:4.4em; min-height:2.6em; }
+.flow li .ic{ position:absolute; right:12px; top:50%; transform:translateY(-50%); }
+.flow li .ic svg{ width:36px; height:36px; }
+.prep{ list-style:none; padding:0; margin:.5em 0; display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+.prep li{ border:1px solid #e1e8f0; border-radius:12px; background:#fbfdff; padding:12px 10px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; font-size:15px; line-height:1.6; }
+@media (max-width:900px){ .prep{ grid-template-columns:1fr; } .prep li{ flex-direction:row; text-align:left; gap:12px; padding:10px 14px; } .prep li .ic svg{ width:34px; height:34px; } }
+</style>
+  <!-- 2026-12-02：ご依頼のページを、高島のサイトに戻した（重いの275・K135・こーせん「高島のページにもあったほうがいい。実績ものせたやつを」→「1で戻す」→「★のままで作って」）。
+       11/30〜12/2は、このページが全国版のご依頼へ送るだけのページだった（git の履歴）。紙3「2027年度に、一緒にできること」のQRは /request を指している。
+       #tsukuru（全国版のご依頼の「くわしくは高島のサイトへ」・9/30の紙のチラシのQR）は、今までどおり /tsukuru/ へ。#soudan は全国版の学ぶ・相談するへ。
+       #hiraku・#tsuzuku・#bazukuri・#toiawase は、このページの中の段に着く。 -->
   <script>
     (function () {
-      var Z = "https://asoberu-otera-works.pages.dev";
       var MAP = {
-        "#tsukuru": "/tsukuru/",                 // 制作（公式LINE・ホームページ）は高島に残す
-        "#soudan": Z + "/manabu/#soudan",        // 03 相談にのる → 学ぶ・相談する
-        "#hiraku": Z + "/irai/#kenshu",          // 01 出張して、場をひらく
-        "#tsuzuku": Z + "/irai/#kenshu",         // 02 研修・講座・講演
-        "#bazukuri": Z + "/irai/#ws",            // 場づくりワークショップ
-        "#toiawase": Z + "/irai/#form"           // お問い合わせ
+        "#tsukuru": "/tsukuru/",
+        "#soudan": "https://asoberu-otera-works.pages.dev/manabu/#soudan"
       };
-      location.replace(MAP[location.hash] || (Z + "/irai/"));
+      if (MAP[location.hash]) location.replace(MAP[location.hash]);
     })();
   </script>
-  <noscript><meta http-equiv="refresh" content="0; url=https://asoberu-otera-works.pages.dev/irai/" /></noscript>
-  <style>body{font-family:sans-serif;padding:40px 20px;line-height:1.8;color:#2b2b2b}a{color:#0b6db3}</style>
+<style>
+/* ===== ご依頼（高島の団体・施設の方へ）だけの形（2026-12-02） ===== */
+.irai-hero{ display:grid; grid-template-columns:1fr 340px; gap:16px; align-items:center; }
+@media (max-width:760px){ .irai-hero{ grid-template-columns:1fr; } }
+.irai-hero figure{ margin:0; }
+.irai-hero img{ width:100%; height:auto; display:block; border-radius:12px; border:1px solid #e9eef3; }
+.next-year{ background:#fff7e0; border:1px solid #f0e3b0; border-radius:12px; padding:12px 16px; margin:1em 0 .4em; }
+.next-year b{ display:block; font-size:17px; margin-bottom:.2em; }
+.next-year p{ margin:0; }
+.count-box{ display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; background:#f6fbf7; border:1px solid #cfe8d8; border-radius:12px; padding:10px 16px; margin:.4em 0 .8em; }
+.count-box .num{ font-size:clamp(20px,3vw,26px); font-weight:800; color:#2f8f5b; }
+.count-box .sub{ font-size:13px; color:#5d6673; }
+.make-grid .shot img{ object-fit:cover; }
+.jisseki-list{ list-style:none; padding:0; margin:.6em 0; display:grid; gap:6px; }
+.jisseki-list li{ border-left:4px solid #36b37e; background:#fbfdff; padding:6px 12px; border-radius:0 8px 8px 0; font-size:15.5px; }
+.jisseki-list .when{ display:inline-block; min-width:7.5em; font-weight:700; color:#3f4a55; }
+.cards2{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+@media (max-width:760px){ .cards2{ grid-template-columns:1fr; } }
+.cards2 > div{ border:1px solid #e1e8f0; border-radius:12px; padding:12px 14px; background:#fbfdff; }
+.cards2 h3{ margin:.1em 0 .3em; font-size:17px; }
+.cards2 p{ margin:0; font-size:15px; }
+.cards2 .for{ font-size:13.5px; color:#5d6673; margin-top:.4em; }
+.small-links{ font-size:14.5px; color:#3f4a55; }
+.small-links li{ margin:.3em 0; }
+.anchor{ display:block; position:relative; top:-10px; visibility:hidden; }
+</style>
 </head>
 <body>
-  <p>ご依頼のページは、遊べるお寺プロジェクトの全国版のサイトに移りました。</p>
-  <p><a href="https://asoberu-otera-works.pages.dev/irai/">ご依頼（全国版のサイト）はこちら</a></p>
-  <p>高島のお店の方の、公式LINE・ホームページづくりは<a href="/tsukuru/">こちら</a>です。</p>
+  <div class="container">
+    <!-- いちばん上：全国｜高島の切りかえ（2026-11-28） -->
+    <div class="topbar"><div class="switch" role="group" aria-label="サイトの切りかえ"><a href="https://asoberu-otera-works.pages.dev/">全国</a><a href="/" aria-current="true">高島</a></div></div>
+    <header><span class="visually-hidden">遊べるお寺プロジェクト</span></header>
+
+<nav aria-label="主なナビゲーション">
+  <div class="wrap">
+    <a href="/">ホーム</a>
+    <a href="/events/">参加する</a>
+    <a href="/seminar/">講座</a>
+    <a href="/tsukuru/">制作</a>
+    <a href="/project/">プロジェクト</a>
+    <a href="/contact/">お問い合わせ</a>
+  </div>
+</nav>
+
+    <main>
+      <section class="wrap" id="irai">
+        <div class="block svc-block">
+          <h2>高島の公民館・社協・市・施設の方へ</h2>
+          <div class="irai-hero">
+            <div>
+              <p class="lead"><span class="nb">高島で、</span><span class="nb">人が集まる場を、</span><span class="nb">一緒にひらきます</span></p>
+              <p>健康麻雀・講座・座禅・子どもの遊びで場をひらいている、高島市の住職です。1回の催しで終わらせず、担い手の方が自分たちで回せる形まで、一緒に考えます。</p>
+            </div>
+            <figure><img src="/images/request/seminar-lecture.jpg" width="1200" height="900" alt="講座の様子"></figure>
+          </div>
+          <div class="next-year">
+            <b>来年度の講座や行事を考えている段階から、ご相談ください</b>
+            <p>内容も日にちも決まっていなくて大丈夫です。お問い合わせは無料です。</p>
+          </div>
+          <div class="cta">
+            <a class="btn primary" href="#toiawase">相談する</a>
+            <a class="btn ghost" href="#jisseki">高島での実績を見る</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="jisseki">
+        <h2>高島での実績</h2>
+        <div class="block">
+          <div class="count-box"><span>2026年に高島で開いた会</span><span class="num">49回以上・のべ280人以上</span><span class="sub">2026年11月末。記録で日付が分かる回だけを数えています</span></div>
+          <h3>呼ばれて・一緒にひらいた会</h3>
+          <div class="make-grid">
+            <figure><span class="shot"><img src="/images/request/mahjong-play.jpg" loading="lazy" alt="公民館の健康麻雀講座（全5回）"></span><figcaption><b>公民館の健康麻雀講座（全5回）</b>市の広報での募集に、定員8名のところ40名以上の申し込み。12名に広げてひらき、いまも会場を移して月2回の講座として続いています（2026年）</figcaption></figure>
+            <figure><span class="shot"><img src="/images/results/nazotoki-kominkan.jpg" width="720" height="542" loading="lazy" alt="公民館の、子ども向け謎解き脱出ゲーム"></span><figcaption><b>公民館の、子ども向け謎解き</b>市と共催。定員30名に29名。中学生のボランティア8名と一緒に運営しました（2026年2月）</figcaption></figure>
+            <figure><span class="shot"><img src="/images/request/zazen-kids.jpg" width="1200" height="675" loading="lazy" alt="学童での座禅"></span><figcaption><b>学童での座禅</b>約90人の子どもを、20人弱ずつ5つの組に分けて（2025年8月）</figcaption></figure>
+          </div>
+          <ul class="jisseki-list">
+            <li><span class="when">2026年11月〜</span>市の施設と共催の健康麻雀講座（全8回・12名）。2027年1月から第2弾（全8回）</li>
+            <li><span class="when">2026年11月</span>地域のフェスタ（子ども・市民活動・福祉）に、たかしまーじゃんで出展</li>
+            <li><span class="when">2026年10月</span>団体の職員向けの公式LINE研修</li>
+            <li><span class="when">2026年6月</span>市の事業の謎解きイベント（委託を受けた団体から、企画・実施を担当）</li>
+          </ul>
+          <p class="small-links">お名前を出すのは、相手の方のOKのあとにします。</p>
+        </div>
+      </section>
+
+      <section class="wrap" id="tanomeru">
+        <span class="anchor" id="hiraku"></span><span class="anchor" id="tsuzuku"></span><span class="anchor" id="bazukuri"></span>
+        <h2>頼めること</h2>
+        <div class="block">
+          <div class="cards2">
+            <div>
+              <h3>講座・研修</h3>
+              <p>地域活動のはじめ方・チラシ作り・公式LINE・AIの使い方など。聞き取りをしてから、その団体に合わせて組みます。4〜8回の連続の講座を、一緒にひらく形もできます。</p>
+              <p class="for">職員・世話役・ボランティアの方へ／住民向けの講座に</p>
+            </div>
+            <div>
+              <h3>出張して、場をひらく</h3>
+              <p>健康麻雀（会・大会・初めての方の講座）、座禅・写経・仏教カフェ、子どもの遊び（ボードゲーム・謎解き）。卓と牌、座蒲や鐘を持って伺います。謎解きや地域の行事を、企画から当日までお受けすることもできます。</p>
+              <p class="for">公民館の講座・サロン・学童・子ども会・お祭りのブースに</p>
+            </div>
+            <div>
+              <h3>たかしまーじゃんの講習</h3>
+              <p>役なしで上がれる麻雀を、職員や世話役の方が、自分の場所で回せるところまで。ルールの紙のセットとハンドブックつき。紙は、そのあともだれでも無料で使えます。</p>
+              <p class="for">サロン・老人クラブ・通いの場で、麻雀を取り入れたいときに</p>
+            </div>
+            <div>
+              <h3>チラ置きを立てる</h3>
+              <p>町の催しのチラシを、スマホで1か所で見られる仕組みです。初期設定と、管理する方への講習を1回。そのあとの管理は、そちらで行う形です。</p>
+              <p class="for">催しの知らせが、一か所に集まらないときに</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="ryoukin">
+        <h2>料金の目安</h2>
+        <div class="block">
+          <table class="price">
+            <tr><th>研修（2時間）</th><td><b>30,000円から</b><span class="p-sub">職員・世話役の方へ。後日の質問1回つき</span></td></tr>
+            <tr><th>講演（60〜90分）</th><td><b>30,000円から</b><span class="p-sub">フォーラム・大会などで</span></td></tr>
+            <tr><th>連続の講座を一緒にひらく</th><td><b>10,000円×回数＋10,000円</b><span class="p-sub">1回あたり10,000円と、企画の分10,000円（例：4回で50,000円）。1回2時間×4〜8回。設計・チラシ・各回・記録まで</span></td></tr>
+            <tr><th>出張して、場をひらく</th><td><b>10,000円から</b><span class="p-sub">卓をたくさん運ぶ大会などは、別にお見積もりします</span></td></tr>
+            <tr><th>たかしまーじゃんの講習</th><td><b>30,000円から</b><span class="p-sub">2〜3時間。紙のセットとハンドブックつき</span></td></tr>
+            <tr><th>催しの企画</th><td><b>100,000円から</b><span class="p-sub">謎解き・地域の行事など。企画から当日まで</span></td></tr>
+            <tr><th>チラ置きを立てる</th><td><b>50,000円から</b><span class="p-sub">初期設定と、管理する方への講習1回</span></td></tr>
+          </table>
+          <ul class="price-notes">
+            <li>行政・学校・団体で講師料の規定がある場合は、その規定に合わせて中身を組み直します。</li>
+            <li>勉強会や集まりで「1コマ話してほしい」というときも、講師料の規定に合わせてお受けしています。</li>
+            <li>料金は目安です。ご予算などで合わないところがあれば、ご相談ください。</li>
+            <li>高島市外は、交通費を別にいただきます。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap" id="nagare">
+        <h2>ご依頼の流れ</h2>
+        <div class="block">
+          <ol class="flow">
+            <li><h4>お問い合わせ</h4><p>「こういうことはできますか」の一言で大丈夫です。お問い合わせは無料です。</p></li>
+            <li><h4>打ち合わせ（1回・1時間ほど）</h4><p>目的・対象の方・会場・時期をうかがいます。オンラインでもできます。</p></li>
+            <li><h4>できる形と費用をお伝えします</h4><p>A4 1枚の企画書にして、お送りします。合わないと思ったときは、そうお伝えします。</p></li>
+            <li><h4>当日</h4><p>道具を持って伺い、進行まで引き受けます。机・椅子・電源・駐車場は、主催者の方でご用意ください。</p></li>
+            <li><h4>そのあと</h4><p>終わったあとの1枚（人数・声・次の一手）をお渡しします。みなさんで続けられる形にして、お渡しします。</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="wrap" id="toiawase">
+        <h2>お問い合わせはこちらから</h2>
+        <div class="block">
+          <p>団体のお名前と、ご相談の内容を一言いただければ大丈夫です。内容も日にちも決まっていなくてかまいません。</p>
+          <div class="cta">
+            <a class="btn primary" href="/contact/">お問い合わせフォーム</a>
+            <a class="btn ghost" href="mailto:hoo263930@gmail.com">メールで問い合わせる</a>
+          </div>
+          <p>公式LINE（<a href="https://lin.ee/ZITRIHg" target="_blank" rel="noopener">遊べるお寺プロジェクト（高島）</a>）でも受け付けています。お電話は置いていません。</p>
+          <ul class="small-links">
+            <li>高島のお店・教室の方の、公式LINE・ホームページづくりは<a href="/tsukuru/">制作のページ</a>へ</li>
+            <li>高島の外の団体の方は、<a href="https://asoberu-otera-works.pages.dev/irai/">全国版のサイトのご依頼</a>へ</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 0 10px;">
+        <a href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener" style="display:inline-block;padding:6px 18px;border-radius:999px;background:#06C755;color:#fff;text-decoration:none;font-weight:700;font-size:.86rem;">公式LINE</a>
+        <a href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener" style="display:inline-block;padding:6px 18px;border-radius:999px;background:linear-gradient(100deg,#E8853C 0%,#D14C7A 55%,#9B4BC4 100%);color:#fff;text-decoration:none;font-weight:700;font-size:.86rem;">Instagram</a>
+        <a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener" style="display:inline-block;padding:6px 18px;border-radius:999px;background:#41C9B4;color:#fff;text-decoration:none;font-weight:700;font-size:.86rem;">活動報告（note）</a>
+        <a href="/ouen/" style="display:inline-block;padding:6px 18px;border-radius:999px;background:#f7ce52;color:#2b2b2b;text-decoration:none;font-weight:700;font-size:.86rem;">応援・お店</a>
+      </div>
+      © 2025 遊べるお寺プロジェクト
+    </footer>
+  </div>
 </body>
 </html>
