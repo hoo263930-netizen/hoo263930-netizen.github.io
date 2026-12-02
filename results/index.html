@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>/* 古い住所（github.io）で開かれたら、新しい住所の同じページへ移す（2026年10月24日、Cloudflare Pagesへ引っ越し） */if(/\.github\.io$/.test(location.hostname)){location.replace("https://asoberu-otera.pages.dev"+location.pathname+location.search+location.hash);}</script>
   <link rel="canonical" href="https://asoberu-otera.pages.dev/results/" />
-  <title>実績 | 遊べるお寺プロジェクト</title>
-  <meta name="description" content="健康麻雀・座禅・謎解き・子どもの遊び・講座・公式LINEやホームページづくりなど、これまでに開いた場とお受けした依頼。" />
+  <title>実績（年度ごと） | 遊べるお寺プロジェクト</title>
+  <meta name="description" content="遊べるお寺プロジェクト（滋賀県高島市）の実績を、年度ごとに。公民館・市・施設・団体と一緒にひらいた会、出店、自分で続けている会、作ったもの。" />
   <style>
     :root{
       --sky:#22a7ff;   /* 青の下線 */
@@ -123,8 +123,113 @@ a.gal:hover{ box-shadow:0 8px 22px rgba(0,0,0,.12); }
 .gal-body small{ font-size:14px; color:#4a5560; line-height:1.7; }
 .gal-body .go{ font-size:13px; font-weight:700; color:#2f8f5b; margin-top:4px; }
 
-.cat-title{ margin:26px 0 10px; font-size:clamp(18px,2.4vw,21px); }
-.cat-title:first-of-type{ margin-top:6px; }
+section.wrap + section.wrap{ margin-top:22px; }
+.hero-catch{ font-size:clamp(22px,3.4vw,32px); font-weight:800; line-height:1.5; margin:.2em 0 .3em; }
+.nb{ display:inline-block; }
+.lead{ font-size:clamp(16px,2vw,19px); font-weight:700; }
+.worries{ list-style:none; padding:0; margin:.4em 0; display:grid; gap:8px; }
+.worries li{ background:#fff7e0; border:1px solid #f0e3b0; border-radius:10px; padding:9px 12px 9px 2.2em; position:relative; font-weight:700; }
+.worries li::before{ content:"✓"; position:absolute; left:.8em; color:#c98a00; }
+.svc-grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+@media (max-width:980px){ .svc-grid{ grid-template-columns:repeat(3,1fr); } }
+@media (max-width:520px){ .svc-grid{ grid-template-columns:1fr 1fr; } }
+.svc{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:14px 8px; border:1px solid #dfe6ee; border-radius:14px; background:#fff; color:inherit; text-decoration:none; }
+.svc:hover{ background:#f6fbf7; }
+.svc-icon{ color:#2f8f5b; }
+.svc b{ font-size:15px; line-height:1.4; }
+.svc small{ font-size:12.5px; color:#5d6673; line-height:1.5; }
+.svc-block h3{ margin:1.1em 0 .3em; font-size:18px; }
+.svc-block h4{ margin:1em 0 .3em; font-size:16px; }
+.svc-block > h2, .svc-head{ margin:0 0 .5em; font-size:clamp(19px,2.6vw,23px); }
+.photo-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:10px 0; }
+.photo-row.one{ grid-template-columns:1fr; max-width:520px; }
+.photo-row figure{ margin:0; }
+.photo-row img{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-radius:10px; border:1px solid #e9eef3; }
+.photo-row figcaption{ font-size:13px; color:#5d6673; text-align:center; margin-top:4px; background:none; border:0; padding:0; }
+@media (max-width:560px){ .photo-row{ grid-template-columns:1fr 1fr; } .photo-row figure:last-child:nth-child(3){ grid-column:1 / -1; } }
+.tag-list{ display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:.4em 0; list-style:none; }
+.tag-list li{ background:#f6fbf7; border:1px solid #d9eedf; border-radius:999px; padding:4px 12px; font-size:14px; font-weight:700; }
+.note-box{ background:#f7f9fc; border:1px solid #e1e8f0; border-radius:10px; padding:10px 14px; margin:.8em 0; font-size:15px; }
+.price{ width:100%; border-collapse:collapse; margin:.6em 0; }
+.price th, .price td{ border-bottom:1px solid #e6ecf2; padding:10px 8px; text-align:left; vertical-align:top; }
+.price th{ width:38%; font-weight:700; color:#333; }
+.price td b{ font-size:18px; }
+.price .p-sub{ display:block; font-size:13px; color:#5d6673; }
+.price-notes{ font-size:14.5px; color:#3f4a55; padding-left:1.3em; }
+.price-notes li{ margin:.3em 0; }
+.cards3{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+@media (max-width:760px){ .cards3{ grid-template-columns:1fr; } }
+.cards3 > div{ border:1px solid #e1e8f0; border-radius:12px; padding:12px 14px; background:#fbfdff; }
+.cards3 .num{ display:inline-block; font-weight:800; color:#2f8f5b; }
+.cards3 h4{ margin:.2em 0 .3em; font-size:16px; }
+.cards3 p{ margin:0; font-size:15px; }
+.flow{ list-style:none; padding:0; margin:.4em 0; display:grid; gap:10px; counter-reset:f; }
+.flow li{ counter-increment:f; border:1px solid #e1e8f0; border-radius:12px; padding:10px 14px 10px 3.2em; position:relative; background:#fff; }
+.flow li::before{ content:counter(f); position:absolute; left:.9em; top:.7em; width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:#36b37e; color:#fff; font-weight:800; }
+.flow h4{ margin:0; font-size:16px; }
+.flow p{ margin:.1em 0 0; font-size:15px; }
+.faq details{ border:1px solid #e1e8f0; border-radius:12px; padding:10px 14px; background:#fff; margin:8px 0; }
+.faq summary{ font-weight:700; cursor:pointer; }
+.faq details p{ margin:.5em 0 0; }
+.person-mini{ display:grid; grid-template-columns:200px 1fr; gap:16px; align-items:start; }
+.person-mini img{ width:100%; height:auto; display:block; border-radius:10px; border:1px solid #e9eef3; }
+.person-mini h3{ margin:0 0 .1em; }
+.person-mini .sub{ color:#5d6673; margin:0 0 .4em; font-size:15px; }
+@media (max-width:560px){ .person-mini{ grid-template-columns:1fr; } .person-mini img{ max-width:320px; } }
+.more{ text-align:right; margin:.6em 0 0; }
+.more a{ font-weight:700; }
+#toiawase .block{ background:#f6fbf7; border-color:#cfe8d8; }
+/* 場づくりワークショップ（02の中の小さな枠。色は「03 相談にのる」の段取りのカードと同じ・2026-10-28） */
+.ws-box{ border:1px solid #e1e8f0; border-radius:12px; padding:4px 16px 14px; background:#fbfdff; margin:1em 0; }
+.ws-box ul:not(.tag-list){ padding-left:1.3em; }
+.ws-box ul:not(.tag-list) li{ margin:.3em 0; }
+@media (min-width:700px){ .svc-grid{ grid-template-columns:repeat(4,1fr); } } /* 場づくりワークショップを足して7つ＝4つと3つの2段に（7つ横並びは字が折れて読みにくい） */
+</style>
+<style>
+/* ===== 画像をちりばめた（2026-12-01・こーせん「画像がなくてわかりにくい」）。アイコンはサイトのいつもの線の絵・緑 ===== */
+.tk-hero{ margin:14px 0 8px; }
+.tk-hero img{ width:100%; height:auto; display:block; border-radius:12px; border:1px solid #e9eef3; }
+.ic{ color:#2f8f5b; display:inline-flex; }
+.ic svg{ width:40px; height:40px; }
+.cards3 .ic{ display:block; margin:2px 0 2px; }
+.make-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:.6em 0 .4em; }
+@media (max-width:760px){ .make-grid{ grid-template-columns:1fr; } }
+.make-grid figure{ margin:0; border:1px solid #dfe6ee; border-radius:12px; overflow:hidden; background:#fff; display:flex; flex-direction:column; }
+.make-grid a{ color:inherit; text-decoration:none; }
+.make-grid .shot{ display:block; aspect-ratio:4/3; background:#f4f1e8; overflow:hidden; }
+.make-grid .shot img{ width:100%; height:100%; object-fit:contain; display:block; }
+.make-grid figcaption{ font-size:14px; line-height:1.6; color:#3f4a55; padding:8px 12px 10px; margin:0; background:none; border:0; border-radius:0; }
+.make-grid figcaption b{ display:block; font-size:15px; color:#2b2b2b; }
+.make-grid .go{ font-size:13px; font-weight:700; color:#2f8f5b; }
+.howto{ display:grid; grid-template-columns:1fr 340px; gap:16px; align-items:start; }
+@media (max-width:760px){ .howto{ grid-template-columns:1fr; } }
+.howto figure img{ width:100%; height:auto; display:block; border-radius:10px; border:1px solid #e9eef3; }
+.howto figcaption{ font-size:13px; color:#5d6673; margin-top:4px; background:none; border:0; padding:0; }
+.flow li{ padding-right:4.4em; min-height:2.6em; }
+.flow li .ic{ position:absolute; right:12px; top:50%; transform:translateY(-50%); }
+.flow li .ic svg{ width:36px; height:36px; }
+.prep{ list-style:none; padding:0; margin:.5em 0; display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+.prep li{ border:1px solid #e1e8f0; border-radius:12px; background:#fbfdff; padding:12px 10px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; font-size:15px; line-height:1.6; }
+@media (max-width:900px){ .prep{ grid-template-columns:1fr; } .prep li{ flex-direction:row; text-align:left; gap:12px; padding:10px 14px; } .prep li .ic svg{ width:34px; height:34px; } }
+</style>
+<!-- 2026-12-02：実績のページを、高島のサイトに戻した（重いの278）。11/30〜12/2は _redirects で全国版の実績へ送っていた。
+     年度（4月〜3月）ごとに並べたのは、市・社協・公民館の方が、起案や報告に写しやすいように（AIの判断）。 -->
+<style>
+/* ===== 実績（年度ごと）だけの形（2026-12-02） ===== */
+.count-box{ display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; background:#f6fbf7; border:1px solid #cfe8d8; border-radius:12px; padding:10px 16px; margin:.6em 0 .8em; }
+.count-box .num{ font-size:clamp(20px,3vw,26px); font-weight:800; color:#2f8f5b; }
+.count-box .sub{ font-size:13px; color:#5d6673; }
+.jump{ display:flex; flex-wrap:wrap; gap:8px; margin:.4em 0 0; }
+.jump a{ text-decoration:none; font-weight:700; font-size:15px; padding:6px 14px; border-radius:999px; border:1px solid #cfe0ee; background:#fff; color:#0b6db3; }
+.make-grid .shot img{ object-fit:cover; }
+.jisseki-list{ list-style:none; padding:0; margin:.6em 0 1em; display:grid; gap:6px; }
+.jisseki-list li{ border-left:4px solid #36b37e; background:#fbfdff; padding:6px 12px; border-radius:0 8px 8px 0; font-size:15.5px; line-height:1.7; }
+.jisseki-list.jishu li{ border-left-color:#f0b93a; }
+.jisseki-list.mono li{ border-left-color:#7aa7d6; }
+.jisseki-list .when{ display:inline-block; min-width:7.5em; font-weight:700; color:#3f4a55; }
+.jisseki-list a{ font-size:14px; font-weight:700; white-space:nowrap; }
+.small-links{ font-size:14.5px; color:#3f4a55; }
+.small-links li{ margin:.3em 0; }
 </style>
 </head>
 <body>
@@ -137,43 +242,115 @@ a.gal:hover{ box-shadow:0 8px 22px rgba(0,0,0,.12); }
   <div class="wrap">
     <a href="/">ホーム</a>
     <a href="/events/">参加する</a>
-    <a href="/dougu/">地域の道具</a>
-    <a href="/consult/">相談・依頼</a>
-    <a href="/project/" aria-current="page">私たちについて</a>
+    <a href="/seminar/">講座</a>
+    <a href="/tsukuru/">制作</a>
+    <a href="/project/" aria-current="page">プロジェクト</a>
+    <a href="/contact/">お問い合わせ</a>
   </div>
 </nav>
 <div class="subnav"><div class="subwrap">
   <a href="/project/">プロジェクト</a>
-  <a href="/about/">やっている人</a>
+  <a href="https://asoberu-otera-works.pages.dev/about/">こーせんについて ↗</a>
   <a href="/results/" aria-current="page">実績</a>
-  <a href="/ouen/">応援・お店</a>
+  <a href="https://asoberu-otera-works.pages.dev/ouen/">お店・応援 ↗</a>
   <a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告 ↗</a>
 </div></div>
 
     <main>
-      <section class="wrap">
+      <section class="wrap" id="jisseki">
         <h2>実績</h2>
         <div class="block">
-          <p>開いてきた場と、お受けした依頼です。くわしい様子は、活動報告（note）に書いています。</p>
+          <p>高島の公民館・市・施設・団体の方と一緒にひらいた会と、自分で続けている会です。年度（4月〜3月）ごとに、新しい順に並べています。</p>
+          <div class="count-box"><span>2026年に高島で開いた会</span><span class="num">49回以上・のべ280人以上</span><span class="sub">2026年11月末。記録で日付が分かる回だけを数えています</span></div>
+          <p class="jump"><a href="#r2026">2026年度</a><a href="#r2025">2025年度</a><a href="#tsukutta">作ったもの</a></p>
         </div>
       </section>
 
-      <section class="wrap" style="margin-top:12px;">
-        <h3 class="cat-title">■ 健康麻雀</h3>
-        <div class="gal-grid"><a class="gal" href="https://note.com/loyal_dill1011/n/n5e70d0323a00" target="_blank" rel="noopener"><span class="gal-img"><img src="/images/request/mahjong-play.jpg" alt="公民館の健康麻雀講座（全5回）" loading="lazy"></span><span class="gal-body"><span class="cat">■ 健康麻雀</span><span class="date">2026年7〜9月</span><b>公民館の健康麻雀講座（全5回）</b><small>市の広報での募集に、定員8名のところ40名以上の申し込み。12名・3卓に広げて開き、いまは月2回の講座に。</small><span class="go">活動報告を読む →</span></span></a><div class="gal"><span class="gal-img"><img src="/images/results/mahjong-kai.jpg" alt="月1回の健康麻雀会（高島市今津町）" loading="lazy"></span><span class="gal-body"><span class="cat">■ 健康麻雀</span><span class="date">2026年9月</span><b>月1回の健康麻雀会（高島市今津町）</b><small>数人から始めて、1回で24人。会場に置ける5卓（20人分）を超えました。</small></span></div><a class="gal" href="https://note.com/loyal_dill1011/n/n868f7aded76b" target="_blank" rel="noopener"><span class="gal-img"><img src="/images/results/mahjong-taikai.jpg" alt="健康麻雀大会" loading="lazy"></span><span class="gal-body"><span class="cat">■ 健康麻雀</span><span class="date">2026年8月</span><b>健康麻雀大会</b><small>初めての大会の企画・運営。12名・3卓。</small><span class="go">活動報告を読む →</span></span></a><a class="gal" href="https://note.com/loyal_dill1011/n/nff7a4b1624c0" target="_blank" rel="noopener"><span class="gal-img"><img src="/images/results/festa.jpg" alt="フェスタのブース" loading="lazy"></span><span class="gal-body"><span class="cat">■ 健康麻雀</span><span class="date">2025年11月</span><b>フェスタのブース</b><small>麻雀を知らない方も遊べる「4人で4枚麻雀」。</small><span class="go">活動報告を読む →</span></span></a></div>
-        <h3 class="cat-title">■ 座禅</h3>
-        <div class="gal-grid"><a class="gal" href="https://note.com/loyal_dill1011/n/nba5500e91aa4" target="_blank" rel="noopener"><span class="gal-img"><img src="/images/request/zazen-kids.jpg" alt="学童での座禅" loading="lazy"></span><span class="gal-body"><span class="cat">■ 座禅</span><span class="date">2025年8月</span><b>学童での座禅</b><small>約90人の子どもを、20人弱ずつ5つの組に分けて。</small><span class="go">活動報告を読む →</span></span></a><a class="gal" href="https://note.com/loyal_dill1011/n/n64e0cf92b93e" target="_blank" rel="noopener"><span class="gal-img"><img src="/images/results/zazen-table.jpg" alt="多文化共生の団体からのご依頼" loading="lazy"></span><span class="gal-body"><span class="cat">■ 座禅</span><span class="date">2025年10月</span><b>多文化共生の団体からのご依頼</b><small>未就学児を中心に、親子で約20名。</small><span class="go">活動報告を読む →</span></span></a></div>
-        <h3 class="cat-title">■ 謎解き</h3>
-        <div class="gal-grid"><a class="gal" href="https://note.com/loyal_dill1011/n/n4468e913ce5d" target="_blank" rel="noopener"><span class="gal-img"><img src="/images/results/nazotoki-kominkan.jpg" alt="公民館の、子ども向け謎解き脱出ゲーム" loading="lazy"></span><span class="gal-body"><span class="cat">■ 謎解き</span><span class="date">2026年2月</span><b>公民館の、子ども向け謎解き脱出ゲーム</b><small>市と共催。定員30名に29名。中学生のボランティア8名と一緒に運営しました。</small><span class="go">活動報告を読む →</span></span></a><a class="gal" href="https://note.com/loyal_dill1011/n/nee20e873fe28" target="_blank" rel="noopener"><span class="gal-img"><img src="/images/results/nazotoki-hotel.jpg" alt="市の事業の、婚活謎解きイベント（ホテル会場）" loading="lazy"></span><span class="gal-body"><span class="cat">■ 謎解き</span><span class="date">2026年6月</span><b>市の事業の、婚活謎解きイベント（ホテル会場）</b><small>委託を受けた団体から、企画・実施を担当。</small><span class="go">活動報告を読む →</span></span></a></div>
-        <h3 class="cat-title">■ 子どもの遊び</h3>
-        <div class="gal-grid"><a class="gal" href="https://note.com/loyal_dill1011/n/n1e4b9bcd5b6c" target="_blank" rel="noopener"><span class="gal-img"><img src="/images/results/sc-plaza.jpg" alt="S・Cプラザ（米原市）の子ども向け教室の遊びの時間" loading="lazy"></span><span class="gal-body"><span class="cat">■ 子どもの遊び</span><span class="date">2026年7月</span><b>S・Cプラザ（米原市）の子ども向け教室の遊びの時間</b><small>小学生約20人を、低学年と高学年に分けてから合流させる形で。</small><span class="go">活動報告を読む →</span></span></a></div>
-        <h3 class="cat-title">■ 講座</h3>
-        <div class="gal-grid"><a class="gal" href="https://note.com/loyal_dill1011/n/nf34be5c42627" target="_blank" rel="noopener"><span class="gal-img"><img src="/images/request/seminar-lecture.jpg" alt="ChatGPTとCanvaのチラシ作り講座" loading="lazy"></span><span class="gal-body"><span class="cat">■ 講座</span><span class="date">2026年7月</span><b>ChatGPTとCanvaのチラシ作り講座</b><small>定員6名がすぐに埋まり、同じ内容で2回目を開きました。</small><span class="go">活動報告を読む →</span></span></a></div>
-        <h3 class="cat-title">■ つくる</h3>
-        <div class="gal-grid"><a class="gal" href="https://note.com/loyal_dill1011/n/n7ce9939c689e" target="_blank" rel="noopener"><span class="gal-img icon"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8c-10 0-18 6.3-18 14 0 6.9 6.3 12.6 14.8 13.8L19 41l7.5-5.2C35.8 34.6 42 29 42 22c0-7.7-8-14-18-14z"/><path d="M15 19v7h4M23 19v7M28 26v-7l5 7v-7"/></svg></span><span class="gal-body"><span class="cat">■ つくる</span><span class="date">2026年9月</span><b>地域のお店の公式LINE</b><small>開設からメニューまで、その日のうちに。</small><span class="go">活動報告を読む →</span></span></a><a class="gal" href="https://chozenji.pages.dev/" target="_blank" rel="noopener"><span class="gal-img phone"><img src="/images/results/site-chozenji.jpg" alt="長善寺のホームページ" loading="lazy"></span><span class="gal-body"><span class="cat">■ つくる</span><span class="date">2026年6月</span><b>長善寺のホームページ</b><small>お寺の案内・座禅体験・永代供養墓。英語版も。</small></span></a><div class="gal"><span class="gal-img paper"><img src="/images/results/flyer-course.jpg" alt="講座・催しのチラシ" loading="lazy"></span><span class="gal-body"><span class="cat">■ つくる</span><b>講座・催しのチラシ</b><small>ChatGPTとCanvaで、自分で作っています。</small></span></div></div>
-        <div class="cta" style="margin-top:22px;">
-          <a class="btn primary" href="/request.html">ご依頼のページ</a>
-          <a class="btn ghost" href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）</a>
+      <section class="wrap" id="r2026">
+        <h2>2026年度（2026年4月〜）</h2>
+        <div class="block">
+          <div class="make-grid">
+            <figure><span class="shot"><img src="/images/request/mahjong-play.jpg" loading="lazy" alt="公民館の健康麻雀講座（全5回）"></span><figcaption><b>公民館の健康麻雀講座（全5回）</b>2026年7〜9月</figcaption></figure>
+            <figure><span class="shot"><img src="/images/results/sc-plaza.jpg" loading="lazy" alt="子ども向け教室の遊びの時間"></span><figcaption><b>子ども向け教室の遊びの時間</b>2026年7月</figcaption></figure>
+            <figure><span class="shot"><img src="/images/results/nazotoki-hotel.jpg" loading="lazy" alt="市の事業の謎解きイベント"></span><figcaption><b>市の事業の謎解きイベント</b>2026年6月</figcaption></figure>
+          </div>
+          <h3>呼ばれて・一緒にひらいた会</h3>
+          <ul class="jisseki-list">
+            <li><span class="when">2026年11月〜</span>市の施設と共催の「ゼロから始める健康麻雀講座」（女性限定・毎週木曜の全8回）。定員8名に申込15名ほどで、12名に広げて満席。チラシの印刷と広報は施設が担当。2027年1月から第2弾（全8回）</li>
+            <li><span class="when">2026年11月</span>地域のフェスタ（子ども・市民活動・福祉）に、たかしまーじゃんで出展</li>
+            <li><span class="when">2026年10月</span>地域の団体の研修「公式LINEの講座」。自分たちで設定できるところまで</li>
+            <li><span class="when">2026年7〜9月</span>公民館の健康麻雀講座（全5回）。市の広報での募集に、定員8名のところ40名以上の申し込み。12名・3卓に広げて開きました <a href="https://note.com/loyal_dill1011/n/n5e70d0323a00" target="_blank" rel="noopener">活動報告 →</a></li>
+            <li><span class="when">2026年8月</span>地域の青年団のお化け屋敷のお手伝い。50組ほどが来ました</li>
+            <li><span class="when">2026年7月</span>夏祭りに出展。来場300人の祭り</li>
+            <li><span class="when">2026年7月</span>S・Cプラザ（米原市）の子ども向け教室の遊びの時間。小学生約20人を、低学年と高学年に分けてから合流 <a href="https://note.com/loyal_dill1011/n/n1e4b9bcd5b6c" target="_blank" rel="noopener">活動報告 →</a></li>
+            <li><span class="when">2026年6月</span>市の事業の、婚活謎解きイベント（ホテル会場）。委託を受けた団体から、企画・実施を担当 <a href="https://note.com/loyal_dill1011/n/nee20e873fe28" target="_blank" rel="noopener">活動報告 →</a></li>
+          </ul>
+          <h3>自分でひらいている会・講座</h3>
+          <ul class="jisseki-list jishu">
+            <li><span class="when">2026年10月〜</span>終活カフェ（全3回）。第1回6人</li>
+            <li><span class="when">2026年10月</span>多言語カフェ 第1回「台湾」。合わせて13人</li>
+            <li><span class="when">2026年10月〜</span>やりたいこと集まれカフェ（地域の青年団と共催）</li>
+            <li><span class="when">2026年9月〜</span>みんなの健康麻雀 IN 安曇川（第1・第3金曜）。初回9名</li>
+            <li><span class="when">2026年9月〜</span>健康麻雀講座（第2・第4金曜）。麻雀会の参加者の「学べる講座がほしい」から</li>
+            <li><span class="when">2026年9月</span>はじめてのAIセミナー。セミナー中に、AIにホームページを直してもらう実演</li>
+            <li><span class="when">2026年8月</span>健康麻雀大会。初めての大会の企画・運営。12名・3卓 <a href="https://note.com/loyal_dill1011/n/n868f7aded76b" target="_blank" rel="noopener">活動報告 →</a></li>
+            <li><span class="when">2026年8月〜</span>湖畔の朝 写経会。8月に9人（当日の飛び込み3人）</li>
+            <li><span class="when">2026年7月〜</span>ChatGPTとCanvaのチラシ作り講座。定員6名がすぐに埋まり、同じ内容で2回目を開きました <a href="https://note.com/loyal_dill1011/n/nf34be5c42627" target="_blank" rel="noopener">活動報告 →</a></li>
+            <li><span class="when">2026年5月〜</span>ボードゲーム会（月1回）</li>
+            <li><span class="when">2026年4月〜</span>仏教カフェ（隔月）</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap" id="r2025">
+        <h2>2025年度（2025年4月〜2026年3月）</h2>
+        <div class="block">
+          <div class="make-grid">
+            <figure><span class="shot"><img src="/images/results/nazotoki-kominkan.jpg" width="720" height="542" loading="lazy" alt="公民館の、子ども向け謎解き"></span><figcaption><b>公民館の、子ども向け謎解き</b>2026年2月</figcaption></figure>
+            <figure><span class="shot"><img src="/images/request/zazen-kids.jpg" width="1200" height="675" loading="lazy" alt="学童での座禅"></span><figcaption><b>学童での座禅</b>2025年8月</figcaption></figure>
+            <figure><span class="shot"><img src="/images/results/festa.jpg" loading="lazy" alt="フェスタのブース"></span><figcaption><b>フェスタのブース</b>2025年11月</figcaption></figure>
+          </div>
+          <h3>呼ばれて・一緒にひらいた会</h3>
+          <ul class="jisseki-list">
+            <li><span class="when">2026年2月</span>公民館の、子ども向け謎解き脱出ゲーム。市と共催・定員30名に29名。中学生のボランティア8名と一緒に運営しました <a href="https://note.com/loyal_dill1011/n/n4468e913ce5d" target="_blank" rel="noopener">活動報告 →</a></li>
+            <li><span class="when">2025年11月</span>フェスタのブース「4人で4枚麻雀」。15人以上が人生初の麻雀 <a href="https://note.com/loyal_dill1011/n/nff7a4b1624c0" target="_blank" rel="noopener">活動報告 →</a></li>
+            <li><span class="when">2025年10月</span>多文化共生の団体からのご依頼で、親子の座禅。未就学児を中心に約20名 <a href="https://note.com/loyal_dill1011/n/n64e0cf92b93e" target="_blank" rel="noopener">活動報告 →</a></li>
+            <li><span class="when">2025年10月</span>地元のフェスタに初出店（健康麻雀と射的）。射的に親子100組ほど</li>
+            <li><span class="when">2025年8月</span>学童での座禅。約90人の子どもを、20人弱ずつ5つの組に分けて <a href="https://note.com/loyal_dill1011/n/nba5500e91aa4" target="_blank" rel="noopener">活動報告 →</a></li>
+          </ul>
+          <h3>自分でひらいている会</h3>
+          <ul class="jisseki-list jishu">
+            <li><span class="when">2025年〜</span>健康麻雀会（月1回）。数人から始めて、2026年9月には1回で24人。会場に置ける5卓（20人分）を超えました</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap" id="tsukutta">
+        <h2>作ったもの</h2>
+        <div class="block">
+          <ul class="jisseki-list mono">
+            <li><span class="when">2026年10月</span><a href="https://asoberu-otera-works.pages.dev/takashimahjong/">たかしまーじゃん</a>（初級・中級・上級の紙とハンドブック）。だれでも無料で使えます</li>
+            <li><span class="when">2026年10月</span><a href="https://chiraoki.pages.dev/" target="_blank" rel="noopener">チラ置き</a>（町のチラシを1か所で見られるWebの置き場）</li>
+            <li><span class="when">2026年9月</span>地域のお店の公式LINE。開設からメニューまで、その日のうちに <a href="https://note.com/loyal_dill1011/n/n7ce9939c689e" target="_blank" rel="noopener">活動報告 →</a></li>
+            <li><span class="when">2026年6月</span><a href="https://chozenji.pages.dev/" target="_blank" rel="noopener">長善寺のホームページ</a>。お寺の案内・座禅体験・永代供養墓。英語版も</li>
+            <li><span class="when">2026年1月</span>本『<a href="https://asoberu-otera-works.pages.dev/manabu/#hon">個人で小さく始めて、コツコツ続ける活動のつくり方</a>』</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap" id="irai">
+        <h2>ご依頼・ご相談</h2>
+        <div class="block">
+          <p>来年度の講座や行事を考えている段階から、ご相談ください。内容も日にちも決まっていなくて大丈夫です。</p>
+          <div class="cta">
+            <a class="btn primary" href="/request">ご依頼のページ（団体・施設の方へ）</a>
+            <a class="btn ghost" href="/contact/">お問い合わせ</a>
+          </div>
+          <ul class="small-links">
+            <li>お名前を出すのは、相手の方のOKのあとにします。</li>
+            <li>くわしい様子は、<a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）</a>に書いています。</li>
+            <li>会のやり方まで知りたい方は、<a href="https://asoberu-otera-works.pages.dev/machi/takashima/">全国版のサイトの「高島の会の事例集」</a>へ。</li>
+          </ul>
         </div>
       </section>
     </main>
