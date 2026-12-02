@@ -185,6 +185,33 @@ section.wrap + section.wrap{ margin-top:22px; }
 .ws-box ul:not(.tag-list) li{ margin:.3em 0; }
 @media (min-width:700px){ .svc-grid{ grid-template-columns:repeat(4,1fr); } } /* 場づくりワークショップを足して7つ＝4つと3つの2段に（7つ横並びは字が折れて読みにくい） */
 </style>
+<style>
+/* ===== 画像をちりばめた（2026-12-01・こーせん「画像がなくてわかりにくい」）。アイコンはサイトのいつもの線の絵・緑 ===== */
+.tk-hero{ margin:14px 0 8px; }
+.tk-hero img{ width:100%; height:auto; display:block; border-radius:12px; border:1px solid #e9eef3; }
+.ic{ color:#2f8f5b; display:inline-flex; }
+.ic svg{ width:40px; height:40px; }
+.cards3 .ic{ display:block; margin:2px 0 2px; }
+.make-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:.6em 0 .4em; }
+@media (max-width:760px){ .make-grid{ grid-template-columns:1fr; } }
+.make-grid figure{ margin:0; border:1px solid #dfe6ee; border-radius:12px; overflow:hidden; background:#fff; display:flex; flex-direction:column; }
+.make-grid a{ color:inherit; text-decoration:none; }
+.make-grid .shot{ display:block; aspect-ratio:4/3; background:#f4f1e8; overflow:hidden; }
+.make-grid .shot img{ width:100%; height:100%; object-fit:contain; display:block; }
+.make-grid figcaption{ font-size:14px; line-height:1.6; color:#3f4a55; padding:8px 12px 10px; margin:0; background:none; border:0; border-radius:0; }
+.make-grid figcaption b{ display:block; font-size:15px; color:#2b2b2b; }
+.make-grid .go{ font-size:13px; font-weight:700; color:#2f8f5b; }
+.howto{ display:grid; grid-template-columns:1fr 340px; gap:16px; align-items:start; }
+@media (max-width:760px){ .howto{ grid-template-columns:1fr; } }
+.howto figure img{ width:100%; height:auto; display:block; border-radius:10px; border:1px solid #e9eef3; }
+.howto figcaption{ font-size:13px; color:#5d6673; margin-top:4px; background:none; border:0; padding:0; }
+.flow li{ padding-right:4.4em; min-height:2.6em; }
+.flow li .ic{ position:absolute; right:12px; top:50%; transform:translateY(-50%); }
+.flow li .ic svg{ width:36px; height:36px; }
+.prep{ list-style:none; padding:0; margin:.5em 0; display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+.prep li{ border:1px solid #e1e8f0; border-radius:12px; background:#fbfdff; padding:12px 10px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; font-size:15px; line-height:1.6; }
+@media (max-width:900px){ .prep{ grid-template-columns:1fr; } .prep li{ flex-direction:row; text-align:left; gap:12px; padding:10px 14px; } .prep li .ic svg{ width:34px; height:34px; } }
+</style>
 </head>
 <body>
   <div class="container">
@@ -211,6 +238,7 @@ section.wrap + section.wrap{ margin-top:22px; }
           <h2>つくる（公式LINE・ホームページ）</h2>
           <p class="lead"><span class="nb">公式LINE・ホームページ、</span><span class="nb">会って、</span><span class="nb">その場で作ります</span></p>
           <p>高島のお店・教室・小さな事業者のための、公式LINEとホームページづくりです。</p>
+          <figure class="tk-hero"><img src="/images/tsukuru/note-tsukutte.jpg" width="1280" height="670" alt="お店で、お店の方と一緒にパソコンで公式LINEを作っている絵。作って終わりにしない、自分で直せる形で渡す。1 相手のアカウントで、2 編集データごと、3 一度だけ一緒に"></figure>
           <h4>こんなこと、ありませんか</h4>
           <ul class="worries">
             <li>公式LINE、作りたいけど時間がない</li>
@@ -219,39 +247,47 @@ section.wrap + section.wrap{ margin-top:22px; }
           </ul>
           <h4>3つの特長</h4>
           <div class="cards3">
-            <div><span class="num">01</span><h4>その日に、できあがる</h4><p>お店に伺い、お話を聞きながら、その場で作ってお渡しします（公式LINEは目安2時間。ホームページは2〜3回伺います）。</p></div>
-            <div><span class="num">02</span><h4>自分で直せる形で渡す</h4><p>データごとお渡しし、直し方も一度いっしょにやります。あとから誰かに頼まなくてすみます。</p></div>
-            <div><span class="num">03</span><h4>「まだ決めていない」でも問い合わせできる</h4><p>作るかどうか迷っている段階でも大丈夫です。お問い合わせは無料です。</p></div>
+            <div><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 5"/></svg></span><span class="num">01</span><h4>その日に、できあがる</h4><p>お店に伺い、お話を聞きながら、その場で作ってお渡しします（公式LINEは目安2時間。ホームページは2〜3回伺います）。</p></div>
+            <div><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 42H12a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h16l8 8v8"/><path d="M28 6v8h8"/><path d="M39 27l4 4-12 12h-4v-4z"/></svg></span><span class="num">02</span><h4>自分で直せる形で渡す</h4><p>データごとお渡しし、直し方も一度いっしょにやります。あとから誰かに頼まなくてすみます。</p></div>
+            <div><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9h34v23H22l-8 7v-7H7z"/><path d="M20 16.5a4 4 0 1 1 5.6 3.7c-1 .5-1.6 1.3-1.6 2.3v.5"/><circle cx="24" cy="27" r="1" fill="currentColor"/></svg></span><span class="num">03</span><h4>「まだ決めていない」でも問い合わせできる</h4><p>作るかどうか迷っている段階でも大丈夫です。お問い合わせは無料です。</p></div>
           </div>
           <h4>作れるもの</h4>
           <ul>
             <li><b>公式LINE</b>：開設から、リッチメニュー（トーク画面の下に出るボタン）まで</li>
             <li><b>ホームページ</b>：1ページのホームページ</li>
           </ul>
+          <div class="make-grid">
+            <figure><span class="shot"><img src="/images/tsukuru/line-menu.jpg" width="1000" height="674" loading="lazy" alt="公式LINEのリッチメニューの例。イベント案内・インスタグラム・活動報告・講師依頼・講座・ホームページの6つのボタン"></span><figcaption><b>公式LINEのメニュー</b>トーク画面の下に出るボタン。遊べるお寺プロジェクトの公式LINE</figcaption></figure>
+            <figure><a href="https://chozenji.pages.dev/" target="_blank" rel="noopener"><span class="shot"><img src="/images/results/site-chozenji.jpg" width="562" height="1000" loading="lazy" alt="長善寺のホームページをスマホで見たところ"></span><figcaption><b>ホームページ（スマホ）</b>長善寺のホームページ <span class="go">見る →</span></figcaption></a></figure>
+            <figure><a href="https://asoberu-otera-works.pages.dev/" target="_blank" rel="noopener"><span class="shot"><img src="/images/tsukuru/site-zenkoku.jpg" width="1000" height="625" loading="lazy" alt="遊べるお寺プロジェクト 全国版のホームページをパソコンで見たところ"></span><figcaption><b>ホームページ（パソコン）</b>遊べるお寺プロジェクト 全国版 <span class="go">見る →</span></figcaption></a></figure>
+          </div>
           <h4>作り方</h4>
+          <div class="howto">
           <ul>
             <li>会って、聞いて、その場で作ります</li>
             <li>お店・団体のアカウントで作ります。こちらの手を離れても、そちらのものとして残ります</li>
             <li>画像は、編集できるデータごとお渡しします</li>
             <li>直し方を、その場で一度一緒にやります</li>
           </ul>
+          <figure><img src="/images/tsukuru/kouza-work.jpg" width="1200" height="900" loading="lazy" alt="講座で、それぞれのパソコンで手を動かしている様子"><figcaption>講座で、それぞれのパソコンで手を動かしているところ</figcaption></figure>
+          </div>
           <div class="note-box">2026年9月、地域のお店の公式LINEを、開設からメニューまで、その日のうちに作りました。<a href="https://note.com/loyal_dill1011/n/n7ce9939c689e" target="_blank" rel="noopener">そのときの様子（note）</a></div>
           <h4>流れ</h4>
           <ol class="flow">
-            <li><h4>ご連絡</h4><p>公式LINE・InstagramのDM・メールから。</p></li>
-            <li><h4>日程を決める</h4><p>作りたいものと、お店に伺う日を決めます。</p></li>
-            <li><h4>お店でお会いする</h4><p>お話を聞きながら、中身を決めます。</p></li>
-            <li><h4>その場で作る</h4><p>目の前で作っていきます。</p></li>
-            <li><h4>直し方を覚えて完成</h4><p>一度いっしょに直してみて、お渡しします。</p></li>
+            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h36v23H20l-8 7v-7H6z"/><path d="M14 17h20M14 24h12"/></svg></span><h4>ご連絡</h4><p>公式LINE・InstagramのDM・メールから。</p></li>
+            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="10" width="34" height="30" rx="3"/><path d="M7 18h34M16 6v8M32 6v8"/><path d="M17 29l5 5 9-9"/></svg></span><h4>日程を決める</h4><p>作りたいものと、お店に伺う日を決めます。</p></li>
+            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18l4-10h26l4 10"/><path d="M7 18c0 3 2.2 5 5.4 5s5.4-2 5.4-5c0 3 2.2 5 5.4 5s5.4-2 5.4-5c0 3 2.2 5 5.4 5S41 21 41 18"/><path d="M10 23v17h28V23"/><path d="M20 40V30h8v10"/></svg></span><h4>お店でお会いする</h4><p>お話を聞きながら、中身を決めます。</p></li>
+            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="28" height="20" rx="2"/><path d="M4 36h40l-3 4H7z"/></svg></span><h4>その場で作る</h4><p>目の前で作っていきます。</p></li>
+            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M16 24l6 6 11-12"/></svg></span><h4>直し方を覚えて完成</h4><p>一度いっしょに直してみて、お渡しします。</p></li>
           </ol>
           <h4>当日までにご用意いただくもの</h4>
           <p>ここがそろっていないと、当日は相談だけで終わることがあります。</p>
-          <ul>
-            <li>使うメールアドレスと、そのパスワードが分かる状態</li>
-            <li>SMS（ショートメール）が受け取れる携帯電話</li>
-            <li>お店のロゴ・写真（あれば）</li>
-            <li>メニュー・値段・営業時間の一覧（紙でもメモでも）</li>
-            <li>当日、一緒に見られるパソコンかタブレット（なければこちらで用意します）</li>
+          <ul class="prep">
+            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="3"/><path d="M6 14l18 13 18-13"/></svg></span><span>使うメールアドレスと、そのパスワードが分かる状態</span></li>
+            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6"/><path d="M18 12h12v9h-6l-3 3v-3h-3z"/></svg></span><span>SMS（ショートメール）が受け取れる携帯電話</span></li>
+            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="3"/><circle cx="17" cy="19" r="4"/><path d="M6 34l11-10 9 8 6-5 10 9"/></svg></span><span>お店のロゴ・写真（あれば）</span></li>
+            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="5" width="28" height="38" rx="3"/><path d="M16 14h10M16 21h10M16 28h10M31 14h1M31 21h1M31 28h1"/></svg></span><span>メニュー・値段・営業時間の一覧（紙でもメモでも）</span></li>
+            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="28" height="20" rx="2"/><path d="M4 36h40l-3 4H7z"/></svg></span><span>当日、一緒に見られるパソコンかタブレット（なければこちらで用意します）</span></li>
           </ul>
           <h4>料金</h4>
           <table class="price">
