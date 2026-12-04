@@ -213,11 +213,11 @@ section.wrap + section.wrap{ margin-top:22px; }
 @media (max-width:900px){ .prep{ grid-template-columns:1fr; } .prep li{ flex-direction:row; text-align:left; gap:12px; padding:10px 14px; } .prep li .ic svg{ width:34px; height:34px; } }
 </style>
 <!-- 2026-12-04：実績のページを、ひと目で分かる形に組み直した（重いの286・こーせん「やっぱり実績ページは作らないとね。分かりやすく」→「全部★で」）。
-     上から：3つの数／頼んでくれた相手の種類／テーマ／年度ごとの一覧（呼ばれた会だけ・1行の形をそろえた）／自分でひらいている会／講師と本／作ったもの／ご依頼。
+     上から：開いた会の数（12/4夕方、こーせん「出す内容じゃない」で、呼ばれた会の件数と相手の種類の数の2つを消した）／頼んでくれた相手の種類／テーマ／年度ごとの一覧（呼ばれた会だけ・1行の形をそろえた）／自分でひらいている会／講師と本／作ったもの／ご依頼。
      年度（4月〜3月）ごとに並べるのは12/2のまま（市・社協・公民館の方が、起案や報告に写しやすいように）。相手の名前は出さず、種類で書く。 -->
 <style>
 /* ===== 実績（2026-12-04） ===== */
-.st-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:.8em 0 .6em; }
+.st-grid{ display:grid; grid-template-columns:1fr; gap:10px; margin:.8em 0 .6em; max-width:520px; }
 .st{ background:#f6fbf7; border:1px solid #cfe8d8; border-radius:12px; padding:10px 14px; }
 .st .lab{ display:block; font-size:14px; font-weight:700; color:#3f4a55; }
 .st .num{ display:block; font-size:clamp(20px,3vw,26px); font-weight:800; color:#2f8f5b; line-height:1.35; margin:.15em 0; }
@@ -292,8 +292,6 @@ section.wrap + section.wrap{ margin-top:22px; }
           <p>高島の公民館・市・施設・団体と、2025年度から一緒に会をひらいています。</p>
           <div class="st-grid">
             <div class="st"><span class="lab">2026年に高島で開いた会</span><span class="num">49回以上<small>・のべ280人以上</small></span><span class="sub">2026年11月末。記録で日付が分かる回だけを数えています</span></div>
-            <div class="st"><span class="lab">呼ばれて・一緒にひらいた会</span><span class="num">5件<small> → </small>8件</span><span class="sub">2025年度 → 2026年度（2026年度は11月まで）</span></div>
-            <div class="st"><span class="lab">頼んでくれた相手</span><span class="num">5種類</span><span class="sub">公民館・市・学童と子ども教室・地域の団体・お祭り。高島の外からも1件</span></div>
           </div>
           <p class="jump"><a href="#aite">どこから頼まれたか</a><a href="#theme">テーマで見る</a><a href="#r2026">2026年度</a><a href="#r2025">2025年度</a><a href="#jishu">自分でひらいている会</a><a href="#koushi">講師と本</a><a href="#tsukutta">作ったもの</a></p>
         </div>
