@@ -211,6 +211,14 @@ section.wrap + section.wrap{ margin-top:22px; }
 .prep{ list-style:none; padding:0; margin:.5em 0; display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
 .prep li{ border:1px solid #e1e8f0; border-radius:12px; background:#fbfdff; padding:12px 10px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; font-size:15px; line-height:1.6; }
 @media (max-width:900px){ .prep{ grid-template-columns:1fr; } .prep li{ flex-direction:row; text-align:left; gap:12px; padding:10px 14px; } .prep li .ic svg{ width:34px; height:34px; } }
+/* ===== 自分でやりたい方へ（2026-12-06・重いの290の㋑）。「自分でやる／一緒に／任せる」の3つを、上の「3つの特長」と同じカードで並べる ===== */
+#jibunde .ways > div{ display:flex; flex-direction:column; gap:4px; }
+#jibunde .ways p{ font-size:15px; }
+#jibunde .ways ul{ margin:.3em 0; padding-left:1.2em; font-size:15px; }
+#jibunde .ways li{ margin:.3em 0; }
+#jibunde .ways .small{ font-size:13.5px; color:#5d6673; }
+#jibunde .ways .go{ font-size:14px; font-weight:700; margin-top:auto; padding-top:6px; }
+#jibunde .ways .go a{ color:#2f8f5b; }
 </style>
 </head>
 <body>
@@ -319,6 +327,45 @@ section.wrap + section.wrap{ margin-top:22px; }
             <a class="btn ghost" href="/contact/">お問い合わせフォーム</a>
           </div>
           <p>Instagramの<a href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">DM</a>、メール（<a href="mailto:hoo263930@gmail.com">hoo263930@gmail.com</a>）でも受け付けています。</p>
+        </div>
+      </section>
+
+      <!-- 2026-12-06：自分でやりたい方へ（重いの290の㋑・相談の記録 12/6夜（4）の続き1の①・こーせん「全部★で」）。
+           数を期待する置き方ではなく、「自分でやる／一緒に／任せる」の並びと、作り方を品にしている証拠として置く。
+           伴走のボタンは高島の短いリンク（/brain/banso?from=hp）＝押された数を数えてから Brain へ。
+           公式LINEの導入スキルは、Brainに出て住所が決まったら、伴走と同じ形のリンクにする（functions/brain/[name].js の TO に1行） -->
+      <section class="wrap" id="jibunde">
+        <h2>自分でやりたい方へ</h2>
+        <div class="block">
+          <p>制作で使っている作り方は、講座とAIのスキルにもしています。</p>
+          <div class="cards3 ways">
+            <div>
+              <span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="28" height="20" rx="2"/><path d="M4 36h40l-3 4H7z"/><path d="M19 17l-3 3 3 3M29 17l3 3-3 3"/></svg></span>
+              <span class="num">自分でやる</span>
+              <h4>AIのスキル</h4>
+              <p>作り方の手順を、AIに入れて使う形にしたものです。Brainで販売しています。</p>
+              <ul>
+                <li><a href="/brain/banso?from=hp" target="_blank" rel="noopener"><b>伴走</b></a>（1,980円）：イベント・教室・地域の会を開く人のための、AIの相棒。始めるところから、チラシ、記録、次の回まで</li>
+                <li><b>公式LINEの導入スキル</b>（準備中）：公式LINEに、メニューとお知らせまで入れるスキル</li>
+              </ul>
+              <p class="small">AIの有料のプランと、パソコンが要ります。</p>
+              <p class="go"><a href="/brain/banso?from=hp" target="_blank" rel="noopener">伴走をBrainで見る ↗</a></p>
+            </div>
+            <div>
+              <span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="15" r="5"/><circle cx="32" cy="15" r="5"/><path d="M6 38v-4a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v4"/><path d="M26 30a8 8 0 0 1 4-4h4a8 8 0 0 1 8 8v4"/></svg></span>
+              <span class="num">一緒に</span>
+              <h4>講座</h4>
+              <p>高島で、少人数の講座を開いています（コミュニティサロン Wan など）。公式LINE・ホームページ・チラシ・AI秘書。それぞれのパソコンで、手を動かしながら覚えます。</p>
+              <p class="go"><a href="/seminar/">講座のページへ →</a></p>
+            </div>
+            <div>
+              <span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18l4-10h26l4 10"/><path d="M7 18c0 3 2.2 5 5.4 5s5.4-2 5.4-5c0 3 2.2 5 5.4 5s5.4-2 5.4-5c0 3 2.2 5 5.4 5S41 21 41 18"/><path d="M10 23v17h28V23"/><path d="M20 40V30h8v10"/></svg></span>
+              <span class="num">任せる</span>
+              <h4>制作</h4>
+              <p>このページの制作です。会って、その場で作り、自分で直せる形でお渡しします。公式LINE 30,000円、ホームページ 50,000円から。</p>
+              <p class="go"><a href="#toiawase">お問い合わせへ ↑</a></p>
+            </div>
+          </div>
         </div>
       </section>
     </main>

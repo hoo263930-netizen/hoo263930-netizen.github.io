@@ -6,7 +6,9 @@
 // 資料を開いた数（takashimahjong/dl）も同じ形で数える。鍵の頭だけ dl にして、/go/count に混ざらないようにする（2026年11月4日）
 
 // 印の一覧。ここにない印は other、印なしは none にまとめる（へんな印で置き場が増えないように）
-const FROM = ["x", "threads", "notes", "post", "insta", "youtube", "note", "hp", "qr"];
+// 2026年12月6日（重いの290）：全国版の一覧にある zenkoku・substack・radio・meishi をそろえ、
+//   お寺の集まり（buddhao）と講座の場（koza）を足した。売り場への短いリンク（/brain/○○）を高島の住所で貼るため
+const FROM = ["x", "threads", "notes", "post", "insta", "youtube", "note", "hp", "qr", "zenkoku", "substack", "radio", "meishi", "buddhao", "koza"];
 // リンクの下見（Xやスレッズが投稿のときに読みにくるもの）・機械は数えない
 const BOT = /bot|crawl|spider|preview|facebookexternalhit|meta-external|embedly|headless|curl|wget|python|okhttp|go-http/i;
 

@@ -69,7 +69,7 @@
 
     form{ display:grid; gap:16px; max-width:720px; margin-top:12px; }
     label{ display:block; font-weight:700; margin-bottom:.3em; }
-    input,textarea{
+    input,textarea,select{
       width:100%; box-sizing:border-box;
       padding:12px;
       border:1px solid #cfd7e3;
@@ -206,6 +206,24 @@ nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
             <div>
               <label for="message">本文</label>
               <textarea id="message" name="message" required placeholder="例：〇月ごろに公民館で健康麻雀の体験会を検討しています。対象は高齢者向けで、参加人数は10〜20名程度の予定です。"></textarea>
+            </div>
+
+            <!-- 2026-12-06：何で知りましたか（重いの290の㋒・相談の記録 12/6夜（4）の続き1の④）。
+                 「スキル（Brain）がきっかけの問い合わせ」を数えるため。選ばなくても送れる。答えはメールに source として届く -->
+            <div>
+              <label for="source">何で知りましたか（任意）</label>
+              <select id="source" name="source">
+                <option value="">選んでください</option>
+                <option>講座・会に参加して</option>
+                <option>人から聞いて</option>
+                <option>チラシ・チラ置き</option>
+                <option>公式LINE</option>
+                <option>インスタ・スレッズ・X</option>
+                <option>note・Substack・ラジオ</option>
+                <option>Brainのスキルを見て</option>
+                <option>検索して</option>
+                <option>そのほか</option>
+              </select>
             </div>
 
             <input type="hidden" name="_subject" value="HPからのお問い合わせ">
