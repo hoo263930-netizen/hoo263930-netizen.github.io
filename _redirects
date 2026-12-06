@@ -6,24 +6,15 @@
 #    request.html そのものが、#を見て行き先を決めるページになっている
 # 戻すとき＝このファイルを消して出し直す（6ページの中身は残してある）
 
-# 地域の道具
-/dougu                       https://asoberu-otera-works.pages.dev/dougu/                 301
-/dougu/                      https://asoberu-otera-works.pages.dev/dougu/                 301
-/dougu/index.html            https://asoberu-otera-works.pages.dev/dougu/                 301
+# 地域の道具 → 2026年12月6日に、地域の道具・たかしまーじゃん・ことばみくじ・おしゃべりおみくじは高島に戻した
+#   （重いの288・こーせん「たかしまーじゃんとか。あの案内がHPから消えてたんだよ」→「★Aで戻す」）。
+#   11/30〜12/6は、ここで全国版の /dougu/・/takashimahjong/・おみくじ2つへ送っていた
+# 伴走は、売る版がBrain・全国版のお店なので、全国版へ送ったまま
 /dougu/banso                 https://asoberu-otera-works.pages.dev/dougu/banso/           301
 /dougu/banso/                https://asoberu-otera-works.pages.dev/dougu/banso/           301
 /dougu/banso/index.html      https://asoberu-otera-works.pages.dev/dougu/banso/           301
 # 伴走の試作版0.9の zip は、2026年11月30日で配布を終えた（12/1に外した・重いタスク194）。全国版の伴走のページの配布の段へ
 /dougu/banso/banso-0.9.zip   https://asoberu-otera-works.pages.dev/dougu/banso/#dl        301
-/dougu/kotobamikuji          https://asoberu-otera-works.pages.dev/dougu/kotobamikuji/    301
-/dougu/kotobamikuji/         https://asoberu-otera-works.pages.dev/dougu/kotobamikuji/    301
-/dougu/kotobamikuji/index.html https://asoberu-otera-works.pages.dev/dougu/kotobamikuji/  301
-/dougu/omikuji               https://asoberu-otera-works.pages.dev/dougu/omikuji/         301
-/dougu/omikuji/              https://asoberu-otera-works.pages.dev/dougu/omikuji/         301
-/dougu/omikuji/index.html    https://asoberu-otera-works.pages.dev/dougu/omikuji/         301
-/takashimahjong              https://asoberu-otera-works.pages.dev/takashimahjong/        301
-/takashimahjong/             https://asoberu-otera-works.pages.dev/takashimahjong/        301
-/takashimahjong/index.html   https://asoberu-otera-works.pages.dev/takashimahjong/        301
 
 # 相談 → 全国版の「学ぶ・相談する」の相談の段
 /consult                     https://asoberu-otera-works.pages.dev/manabu/#soudan         301

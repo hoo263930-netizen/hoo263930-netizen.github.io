@@ -146,6 +146,10 @@
     .goto-title{ display:block; font-weight:700; font-size:clamp(18px,2.2vw,21px); margin:0 0 4px; }
     .goto-text{ display:block; font-size:.95rem; color:#555; line-height:1.6; }
     .goto-card.main{ background:#e9f6ff; border-color:var(--sky); }
+    /* たかしまーじゃん・チラ置きの入口（2026-12-06・重いの288）。上のカードとのすき間を、カードどうしと同じ14pxにする */
+    .goto + .goto-dougu{ margin-top:-16px; }
+    @media (min-width:720px){ .goto-dougu{ grid-template-columns:repeat(2,1fr); } }
+    .goto-card.dougu{ background:#f1faf4; border-color:#36b37e; }
 
     /* ===== 公式LINE・Instagram（小さくまとめた。2026-09-28） ===== */
     .follow{ background:#f6f7f4; border-radius:18px; padding:20px clamp(16px,3vw,28px); margin:0 0 28px; }
@@ -240,6 +244,7 @@ nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
     <a href="/" aria-current="page">ホーム</a>
     <a href="/events/">参加する</a>
     <a href="/seminar/">講座</a>
+    <a href="/dougu/">地域の道具</a>
     <a href="/tsukuru/">制作</a>
     <a href="/project/">プロジェクト</a>
     <a href="/contact/">お問い合わせ</a>
@@ -306,6 +311,22 @@ nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
         <a class="goto-card" href="/events/past.html">
           <span class="goto-title"><span aria-hidden="true">🗂</span> これまでの活動</span>
           <span class="goto-text">これまでに開いたイベントの様子</span>
+        </a>
+      </section>
+
+      <!-- ✅ 地域の道具への入口（2026-12-06・重いの288）
+           11/30に地域の道具を全国版へ送ったら、トップとメニューから、たかしまーじゃん・チラ置きの入口が消えていた
+           （こーせん 12/6「在原でしゃべってた時に紹介したかったんだけど、たかしまーじゃんとか。あの案内がHPから消えてたんだよ」→「★Aで戻す」）。
+           スマホでは、上の3枚のすぐ下に続く -->
+      <section class="goto goto-dougu" aria-labelledby="dougu-heading">
+        <h2 id="dougu-heading" class="visually-hidden">地域の道具</h2>
+        <a class="goto-card dougu" href="/takashimahjong/">
+          <span class="goto-title"><span aria-hidden="true">🀄</span> たかしまーじゃん</span>
+          <span class="goto-text">牌だけあればOK。3〜5人で遊べる、高島生まれの新しい麻雀。ルールの紙は無料です</span>
+        </a>
+        <a class="goto-card dougu" href="https://chiraoki.pages.dev/" target="_blank" rel="noopener">
+          <span class="goto-title"><span aria-hidden="true">📋</span> チラ置き ↗</span>
+          <span class="goto-text">高島の講座・イベント・集まりのチラシを、スマホでカレンダーのように見られるページ</span>
         </a>
       </section>
 
