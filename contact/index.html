@@ -124,27 +124,35 @@ nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
 .subnav a{ text-decoration:none; color:#333; font-weight:700; font-size:15px; line-height:1.4; padding:6px 14px; border-radius:999px; border:1px solid #e6d9a6; background:#fff; white-space:nowrap; }
 .subnav a[aria-current="page"]{ background:#f7ce52; border-color:#f7ce52; }
 @media (max-width:420px){ .subnav a{ font-size:14px; padding:5px 11px; } }
-/* ===== いちばん上：全国｜高島の切りかえ（2026-11-28・全国版HPのいちばん上と同じ形。こちらは「高島」が選ばれている） ===== */
-.topbar{ display:flex; justify-content:flex-end; align-items:center; padding:6px var(--rail,16px); background:#fff; font-size:13px; letter-spacing:.02em; }
-.switch{ display:flex; border:3px solid #2b2b2b; border-radius:999px; overflow:hidden; background:#fff; font-weight:700; line-height:1.7; }
-.switch a{ padding:2px 16px; text-decoration:none; color:#2b2b2b; white-space:nowrap; }
-.switch a[aria-current]{ background:#ffde59; }
+</style>
+<style>
+/* ===== フッター（2026-12-08・重いの299）。トップの「高島の会のお知らせ」の段をここへ移した ===== */
+footer.foot{ background:#f7f7f7; border-top:1px solid #eee; padding:18px var(--rail,16px) 16px; text-align:center; font-size:.9rem; color:#666; }
+.foot-news{ display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:center; align-items:center; margin:0 0 14px; }
+.foot-news b{ color:#2b2b2b; width:100%; font-size:.95rem; }
+.foot-item{ display:inline-flex; align-items:center; gap:10px; }
+.fbtn{ display:inline-block; padding:7px 20px; border-radius:999px; color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; box-shadow:0 3px 8px rgba(0,0,0,.12); }
+.fbtn.line{ background:#06C755; }
+.fbtn.insta{ background:linear-gradient(100deg,#E8853C 0%,#D14C7A 55%,#9B4BC4 100%); }
+.foot-qr{ width:84px; height:84px; background:#fff; border-radius:6px; padding:3px; box-shadow:0 1px 4px rgba(0,0,0,.12); }
+@media (max-width:700px){ .foot-qr{ display:none; } }
+.foot-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 4px; margin:0 auto 10px; max-width:760px; }
+.foot-links a{ color:#3f4a55; text-decoration:none; padding:3px 10px; border-radius:999px; border:1px solid #e3e3e3; background:#fff; font-size:.85rem; white-space:nowrap; }
+.foot-links a:hover{ background:#fffbea; }
+.foot-copy{ font-size:.85rem; }
 </style>
 </head>
 <body>
   <div class="container">
-    <!-- いちばん上：全国｜高島の切りかえ（2026-11-28） -->
-    <div class="topbar"><div class="switch" role="group" aria-label="サイトの切りかえ"><a href="https://asoberu-otera-works.pages.dev/">全国</a><a href="/" aria-current="true">高島</a></div></div>
     <header><span class="visually-hidden">遊べるお寺プロジェクト</span></header>
 
-    <nav aria-label="主なナビゲーション">
+    <!-- メニュー＝入口3つ＋お問い合わせ（2026-12-08・重いの299・流れの1枚の2.。言い方はAIの仮） -->
+<nav aria-label="主なナビゲーション">
   <div class="wrap">
     <a href="/">ホーム</a>
-    <a href="/events/">参加する</a>
-    <a href="/seminar/">講座</a>
-    <a href="/dougu/">地域の道具</a>
-    <a href="/tsukuru/">制作</a>
-    <a href="/project/">プロジェクト</a>
+    <a href="/events/">会に参加する</a>
+    <a href="/tsukuru/">講座・制作</a>
+    <a href="/request">団体・施設の方へ</a>
     <a href="/contact/" aria-current="page">お問い合わせ</a>
   </div>
 </nav>
@@ -169,7 +177,7 @@ nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
             「こういうことはできますか？」という段階でも構いません。内容、場所、対象者、予算、時期などを伺って、お受けできる形と費用をお伝えします。
           </p>
           <p class="lead">
-            やり方のご相談は、個別相談としてお受けしています（<a href="/consult/#online">相談のページへ</a>）。
+            やり方のご相談は、個別相談としてお受けしています（<a href="#soudan">個別相談へ</a>）。
           </p>
 
           <div class="cta">
@@ -234,7 +242,7 @@ nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
             <button type="submit">送信する</button>
 
             <p class="muted">
-              ※個人情報は返信目的のみに使用します。<br>
+              ※個人情報は返信目的のみに使用します（<a href="/privacy/">個人情報の扱い</a>）。<br>
               ※返信がない場合は、メールアドレスの入力間違いの可能性があります。数日たっても返信が届かない場合は、再度お問い合わせください。
             </p>
           </form>
@@ -255,28 +263,55 @@ nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
           </p>
         </section>
 
-        <h2>個別相談</h2>
+        <!-- 個別相談（2026-12-08・重いの299）。前は「相談のページ（/consult/）」へのボタンだけだった（/consult/ は11/30から全国版の学ぶ・相談するへ送っていた）。
+             全国版の「相談する」と、前の高島の相談のページの中身をここにまとめた。/consult/ は、ここ（#soudan）へ送る（_redirects） -->
+        <h2 id="soudan">個別相談</h2>
         <section class="block">
-          <p class="muted">
-            個別相談（オンライン1時間3,000円）は、相談のページからお申し込みください。
-            地域活動のこと、公式LINEやホームページ、チラシ、AIの使い方、スマホ・パソコンの困りごとまで。
-          </p>
+          <p>1対1でお話しします。地域活動のこと、公式LINEやホームページ、チラシ、AIなど道具のこと、スマホ・パソコンの困りごと、仏教のこと。あなたの活動に合わせて一緒に考えます。</p>
+          <ul>
+            <li>オンライン（Google Meet）：<b>1時間 3,000円</b></li>
+            <li>こちらから伺う場合（高島市内）：<b>1時間 5,000円</b></li>
+            <li>1時間をこえる場合は、1時間ごとに同じ料金です</li>
+          </ul>
+          <ol>
+            <li><b>フォームから申し込む</b>：2分で書けます。課題が固まっていなくて大丈夫です。オンラインか伺うか、希望日時の候補をお知らせください。</li>
+            <li><b>日時を決める</b>：日程の候補と振込先をお送りします。返事は3日以内。ご入金を確認した時点で日程が確定します。</li>
+            <li><b>1時間、話す</b>：オンラインの場合は Google Meet のリンクをお送りします。合わないときは、そうお伝えします。</li>
+          </ol>
           <div class="cta">
-            <a class="btn ghost" href="/consult/#online">個別相談のご案内</a>
+            <a class="btn primary" href="https://forms.gle/dgeZapgDKke5YiAk6" target="_blank" rel="noopener">個別相談を申し込む（フォーム）↗</a>
           </div>
+          <p class="muted">
+            公式LINEからは「個別相談」とお送りください。フォームのご案内をお返しします。<br>
+            相談の内容を、こちらから外に話すことはありません。お支払いとキャンセルのことは、<a href="/tokushoho/">特定商取引法に基づく表記</a>に書いています。
+          </p>
+          <p class="muted">
+            仏教のこと・生き方のことを文字で送る相談（無料・匿名）は、<a href="https://forms.gle/tbbjNfi5PgkwRNdHA" target="_blank" rel="noopener">お坊さんへの相談フォーム ↗</a>から。返信は、できる範囲で行います。<br>
+            ※ 命に関わる急ぎのご相談は、よりそいホットライン（0120-279-338・24時間・通話無料）へおかけください。
+          </p>
         </section>
 
       </div>
     </main>
 
-    <footer>
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 0 10px;">
-        <a href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener" style="display:inline-block;padding:6px 18px;border-radius:999px;background:#06C755;color:#fff;text-decoration:none;font-weight:700;font-size:.86rem;">公式LINE</a>
-        <a href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener" style="display:inline-block;padding:6px 18px;border-radius:999px;background:linear-gradient(100deg,#E8853C 0%,#D14C7A 55%,#9B4BC4 100%);color:#fff;text-decoration:none;font-weight:700;font-size:.86rem;">Instagram</a>
-        <a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener" style="display:inline-block;padding:6px 18px;border-radius:999px;background:#41C9B4;color:#fff;text-decoration:none;font-weight:700;font-size:.86rem;">活動報告（note）</a>
-        <a href="/ouen/" style="display:inline-block;padding:6px 18px;border-radius:999px;background:#f7ce52;color:#2b2b2b;text-decoration:none;font-weight:700;font-size:.86rem;">応援・お店</a>
+    <footer class="foot">
+      <!-- フッター（2026-12-08・重いの299）：お知らせ（公式LINE・インスタ）／実績／やっている人／応援・お店／note・Substack／個人情報・特商法 -->
+      <div class="foot-news">
+        <b>高島の会のお知らせ</b>
+        <span class="foot-item"><a class="fbtn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a><img class="foot-qr" src="/images/line_qr.png" alt="公式LINE友だち追加用QR" width="84" height="84" loading="lazy" decoding="async"></span>
+        <span class="foot-item"><a class="fbtn insta" href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram</a><img class="foot-qr" src="/images/insta_qr.png" alt="Instagramフォロー用QR" width="84" height="84" loading="lazy" decoding="async"></span>
       </div>
-      © 2025 遊べるお寺プロジェクト
+      <div class="foot-links" role="navigation" aria-label="そのほかのページ">
+        <a href="/results/">実績</a>
+        <a href="/about/">やっている人</a>
+        <a href="/project/">プロジェクトについて</a>
+        <a href="/ouen/">応援・お店</a>
+        <a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a>
+        <a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a>
+        <a href="/privacy/">個人情報の扱い</a>
+        <a href="/tokushoho/">特定商取引法に基づく表記</a>
+      </div>
+      <div class="foot-copy">© 2025 遊べるお寺プロジェクト</div>
     </footer>
   </div>
 </body>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>/* 古い住所（github.io）で開かれたら、新しい住所の同じページへ移す（2026年10月24日、Cloudflare Pagesへ引っ越し） */if(/\.github\.io$/.test(location.hostname)){location.replace("https://asoberu-otera.pages.dev"+location.pathname+location.search+location.hash);}</script>
+  <link rel="canonical" href="https://asoberu-otera.pages.dev/privacy/" />
+  <title>個人情報の扱い | 遊べるお寺プロジェクト</title>
+  <meta name="description" content="遊べるお寺プロジェクトのサイトでお預かりするお名前やメールアドレスの扱い、使っている外のサービス、数えているもの。" />
+  <style>
+    :root{
+      --sky:#22a7ff;   /* 青の下線 */
+      --sand:#f7ce52;  /* 両脇の黄 */
+      --ink:#2b2b2b;
+      --paper:#fff;
+      --maxw:1100px;
+      --rail:16px;
+    }
+    @media (min-width:900px){ :root{ --rail:24px; } }
+
+    /* ベース（トップ/イベントと同じ） */
+    html,body{ margin:0; padding:0; color:var(--ink); line-height:1.75; font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif; }
+    body{ background:var(--sand); }
+    .container{ max-width:var(--maxw); margin:0 auto; background:var(--paper); min-height:100vh; box-shadow:0 0 6px rgba(0,0,0,.05); }
+
+    header{ background:#fff; border-bottom:2px solid var(--sand); padding:0 var(--rail); }
+    .visually-hidden{ position:absolute; left:-9999px; }
+
+    /* ナビ（共通スタイル） */
+    nav{ background:#fff; position:relative; border-bottom:2px solid var(--sand); }
+    nav::after{ content:""; position:absolute; left:0; right:0; bottom:-2px; height:3px; background:var(--sky); }
+    nav .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 var(--rail); display:flex; gap:0; justify-content:center; overflow:auto; }
+    nav a{
+      color:#333; text-decoration:none;
+      padding:18px clamp(14px,2.6vw,28px);
+      font-weight:700; font-size:clamp(18px,2.2vw,22px);
+      white-space:nowrap;
+    }
+    nav a + a{ border-left:2px solid #ddd; }
+    nav a:hover{ background:#fafafa; }
+
+    /* 本文レイアウト */
+    main{ padding:28px var(--rail) 56px; }
+    h2{ margin:.2em 0 .6em; font-size:clamp(20px,2.8vw,26px); }
+    p{ margin:.6em 0; }
+
+    /* ブロック */
+    .wrap{ max-width:var(--maxw); margin:0 auto; }
+    .block{ border:1px solid #dfe6ee; border-radius:14px; padding:18px; background:#fff; box-shadow:0 6px 18px rgba(0,0,0,.05); }
+
+    /* バッジ */
+    .badges{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 8px; }
+    .badge{ display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:#ffeaa8; color:#523e00; }
+
+    /* 画像 */
+    .media-1{ margin:10px 0; }
+    .media-1 img, .media-2 img{ width:100%; height:auto; display:block; border-radius:12px; background:#f4f7ff; border:1px solid #e9eef3; }
+    .media-1.small{ max-width:520px; }
+    .media-2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:10px 0; }
+    figure{ margin:0; }
+    figcaption{ font-size:13px; color:#5d6673; margin-top:6px; background:#fcfdff; padding:6px 8px; border-radius:8px; border:1px dashed #e6ecf7; }
+    @media (max-width:760px){ .media-2{ grid-template-columns:1fr; } .media-1.small{ max-width:100%; } }
+
+    /* ボタン */
+    .cta{ display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+    .btn{ display:inline-block; text-decoration:none; font-weight:700; padding:.7rem 1.1rem; border-radius:999px; }
+    .btn.primary{ background:#36b37e; color:#fff; }
+    .btn.ghost{ background:#fff; color:#222; border:1px solid #ddd; }
+    .btn.dark{ background:#222; color:#fff; }
+
+    /* フッター */
+    footer{ background:#111; color:#ddd; padding:16px var(--rail); text-align:center; font-size:.9rem; }
+    footer a{ color:#fff; }
+  
+    /* ===== ナビ：項目が7つになり、中央寄せのままだと先頭が画面外へ切れて
+       スクロールでも戻れなくなるため修正（2026-08-24） ===== */
+    nav .wrap{ justify-content:flex-start; }
+    nav .wrap > :first-child{ margin-left:auto; }
+    nav .wrap > :last-child{ margin-right:auto; }
+    /* 7項目だと元の文字サイズ・余白では枠（1100px）に収まらず右が切れるため詰める */
+    nav a{ padding:18px clamp(10px,1.6vw,20px); font-size:clamp(16px,1.6vw,20px); }
+    @media (max-width:860px){
+      /* 狭い画面では横スクロールにせず、折り返して7項目すべてを見せる。
+         隠れた項目はスクロールできることに気づかれないため。 */
+      nav .wrap{ flex-wrap:wrap; justify-content:center; overflow:visible; }
+      nav .wrap > :first-child{ margin-left:0; }
+      nav .wrap > :last-child{ margin-right:0; }
+      nav a{ padding:12px 14px; font-size:16px; }
+      nav a + a{ border-left:0; }
+    }
+    @media (max-width:420px){
+      nav a{ padding:9px 8px; font-size:14px; }
+    }
+</style>
+<style>
+/* ===== メニューを5つ＋小さな2段目にした（2026-10-21） ===== */
+nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
+.subnav{ background:#fffdf3; border-bottom:1px solid #f0e3b0; }
+.subnav .subwrap{ max-width:1100px; margin:0 auto; padding:8px 12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+.subnav a{ text-decoration:none; color:#333; font-weight:700; font-size:15px; line-height:1.4; padding:6px 14px; border-radius:999px; border:1px solid #e6d9a6; background:#fff; white-space:nowrap; }
+.subnav a[aria-current="page"]{ background:#f7ce52; border-color:#f7ce52; }
+@media (max-width:420px){ .subnav a{ font-size:14px; padding:5px 11px; } }
+</style>
+<style>
+.lead{ font-size:clamp(16px,2vw,18px); }
+.person{ display:grid; grid-template-columns:280px 1fr; gap:22px; align-items:start; }
+.person img{ width:100%; height:auto; display:block; border-radius:12px; border:1px solid #e9eef3; }
+.person h3{ margin:0 0 .1em; font-size:clamp(20px,2.6vw,24px); }
+.person .sub{ color:#5d6673; margin:0 0 .8em; }
+.person h4{ margin:.6em 0 .2em; font-size:17px; }
+.person ul{ margin:.2em 0; padding-left:1.3em; }
+.person li{ margin:.2em 0; }
+@media (max-width:760px){ .person{ grid-template-columns:1fr; } .person img{ max-width:420px; } }
+.tags{ display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:.6em 0; list-style:none; }
+.tags li{ background:#f6fbf7; border:1px solid #d9eedf; border-radius:999px; padding:5px 14px; font-weight:700; }
+section.wrap + section.wrap{ margin-top:20px; }
+/* 大事にしていること｜三方よし（2026-10-27）：左に絵・右に文。スマホでは絵の下に文 */
+.sanpou{ display:grid; grid-template-columns:300px 1fr; gap:22px; align-items:center; }
+.sanpou img{ width:100%; height:auto; display:block; }
+.yoshi{ list-style:none; padding:0; margin:.8em 0; display:grid; gap:8px; }
+.yoshi li{ display:flex; gap:12px; align-items:baseline; background:#fffdf3; border:1px solid #f0e3b0; border-radius:12px; padding:8px 14px; }
+.yoshi b{ flex:none; color:#8a5a00; }
+.note-s{ font-size:14px; color:#5d6673; }
+@media (max-width:760px){ .sanpou{ grid-template-columns:1fr; } .sanpou img{ max-width:320px; margin:0 auto; } .yoshi li{ flex-direction:column; gap:2px; } }
+</style>
+<style>
+/* ===== フッター（2026-12-08・重いの299）。トップの「高島の会のお知らせ」の段をここへ移した ===== */
+footer.foot{ background:#f7f7f7; border-top:1px solid #eee; padding:18px var(--rail,16px) 16px; text-align:center; font-size:.9rem; color:#666; }
+.foot-news{ display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:center; align-items:center; margin:0 0 14px; }
+.foot-news b{ color:#2b2b2b; width:100%; font-size:.95rem; }
+.foot-item{ display:inline-flex; align-items:center; gap:10px; }
+.fbtn{ display:inline-block; padding:7px 20px; border-radius:999px; color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; box-shadow:0 3px 8px rgba(0,0,0,.12); }
+.fbtn.line{ background:#06C755; }
+.fbtn.insta{ background:linear-gradient(100deg,#E8853C 0%,#D14C7A 55%,#9B4BC4 100%); }
+.foot-qr{ width:84px; height:84px; background:#fff; border-radius:6px; padding:3px; box-shadow:0 1px 4px rgba(0,0,0,.12); }
+@media (max-width:700px){ .foot-qr{ display:none; } }
+.foot-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 4px; margin:0 auto 10px; max-width:760px; }
+.foot-links a{ color:#3f4a55; text-decoration:none; padding:3px 10px; border-radius:999px; border:1px solid #e3e3e3; background:#fff; font-size:.85rem; white-space:nowrap; }
+.foot-links a:hover{ background:#fffbea; }
+.foot-copy{ font-size:.85rem; }
+</style>
+<style>
+/* 表記・個人情報の扱い（2026-12-08・全国版から移した・重いの299） */
+.kv-table{ width:100%; border-collapse:collapse; margin:.4em 0; }
+.kv-table th, .kv-table td{ text-align:left; vertical-align:top; padding:10px 8px; border-bottom:1px solid #e9eef3; font-size:15.5px; }
+.kv-table th{ width:30%; color:#3f4a55; font-weight:700; }
+@media (max-width:560px){ .kv-table th, .kv-table td{ display:block; width:auto; border:0; padding:4px 2px; } .kv-table th{ padding-top:12px; } .kv-table tr{ display:block; border-bottom:1px solid #e9eef3; padding-bottom:8px; } }
+.page-note{ font-size:14px; color:#5d6673; }
+section.wrap + section.wrap{ margin-top:20px; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header><span class="visually-hidden">遊べるお寺プロジェクト</span></header>
+
+<!-- メニュー＝入口3つ＋お問い合わせ（2026-12-08・重いの299・流れの1枚の2.。言い方はAIの仮） -->
+<nav aria-label="主なナビゲーション">
+  <div class="wrap">
+    <a href="/">ホーム</a>
+    <a href="/events/">会に参加する</a>
+    <a href="/tsukuru/">講座・制作</a>
+    <a href="/request">団体・施設の方へ</a>
+    <a href="/contact/">お問い合わせ</a>
+  </div>
+</nav>
+
+    <main>
+      <!-- 2026-12-08：全国版の「個人情報の扱い」（11/29）を、高島のサイトへ移した（重いの299・流れの1枚の3.）。
+           高島のサイトに合わせて直したところ：フォームの並び（何で知りましたか・たかしまーじゃんの感想）／数えているもの（高島はページを開いた数は数えていない）／外の読みこみ -->
+      <section class="wrap">
+        <h2>個人情報の扱い</h2>
+        <div class="block">
+          <p>このサイトでお預かりするお名前やメールアドレスなどを、どう扱うかを書いています。</p>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <h2>お預かりするもの</h2>
+        <div class="block">
+          <ul>
+            <li>お問い合わせのフォーム：お名前・メールアドレス・題名・本文と、何で知ったか（答えた方だけ）</li>
+            <li>個別相談のフォーム：お名前・ご連絡先・ご相談の内容など、フォームに書いていただいたこと</li>
+            <li>お坊さんへの相談フォーム（匿名）：ご相談の内容</li>
+            <li>伴走の感想のフォーム：感想と、返事がほしい方のメールアドレス</li>
+            <li>たかしまーじゃんの感想のフォーム：感想（お名前や連絡先は要りません）</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <h2>使い道</h2>
+        <div class="block">
+          <p>お返事と、ご依頼・ご相談のやりとりのためだけに使います。</p>
+          <p>ご本人の同意があるときと、法令で求められたときのほかは、外の方にお渡ししません。ご相談の内容を、こちらから外に話すこともありません。</p>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <h2>使っている外のサービス</h2>
+        <div class="block">
+          <p>フォームやメールの受け取りに、次のサービスを使っています。書いていただいた内容は、それぞれのサービスにも保存されます。</p>
+          <ul>
+            <li>お問い合わせ・伴走の感想のフォーム：Formspree（アメリカの会社のサービス）</li>
+            <li>個別相談・お坊さんへの相談・たかしまーじゃんの感想のフォーム：Googleフォーム</li>
+            <li>メールのやりとり：Gmail</li>
+            <li>メールの配信：Substack（ご自身で登録された方だけです。いつでも、メールの下のリンクから解除できます）</li>
+            <li>サイトの置き場：Cloudflare（どのサイトにもある、一般的なアクセスの記録が残ります）</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <h2>このサイトで数えているもの</h2>
+        <div class="block">
+          <p>公式LINE・Substack・Brainへのリンクが押された回数と、資料が開かれた回数を、日ごとに数えています。どこから来たかは、種類（SNSの名前など）だけを数えます。残すのは数だけで、だれが押したか（IPアドレス・端末・お名前）は残しません。このサイト自身は、広告や追跡のためのCookieを使っていません。</p>
+          <p>YouTubeの動画、Substackの登録欄、Googleの字（フォント）を読みこむページでは、表示のために、それぞれのサービスに接続します。</p>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <h2>見たい・直したい・消したいとき</h2>
+        <div class="block">
+          <p>お預かりしている内容を見たい、直したい、消してほしいときは、<a href="/contact/">お問い合わせ</a>からご連絡ください。ご本人であることを確かめたうえで、対応します。</p>
+          <p class="page-note">遊べるお寺プロジェクト（個人事業）　久我 光聖　｜　2026年12月</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <!-- フッター（2026-12-08・重いの299）：お知らせ（公式LINE・インスタ）／実績／やっている人／応援・お店／note・Substack／個人情報・特商法 -->
+      <div class="foot-news">
+        <b>高島の会のお知らせ</b>
+        <span class="foot-item"><a class="fbtn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a><img class="foot-qr" src="/images/line_qr.png" alt="公式LINE友だち追加用QR" width="84" height="84" loading="lazy" decoding="async"></span>
+        <span class="foot-item"><a class="fbtn insta" href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram</a><img class="foot-qr" src="/images/insta_qr.png" alt="Instagramフォロー用QR" width="84" height="84" loading="lazy" decoding="async"></span>
+      </div>
+      <div class="foot-links" role="navigation" aria-label="そのほかのページ">
+        <a href="/results/">実績</a>
+        <a href="/about/">やっている人</a>
+        <a href="/project/">プロジェクトについて</a>
+        <a href="/ouen/">応援・お店</a>
+        <a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a>
+        <a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a>
+        <a href="/privacy/">個人情報の扱い</a>
+        <a href="/tokushoho/">特定商取引法に基づく表記</a>
+      </div>
+      <div class="foot-copy">© 2025 遊べるお寺プロジェクト</div>
+    </footer>
+  </div>
+</body>
+</html>

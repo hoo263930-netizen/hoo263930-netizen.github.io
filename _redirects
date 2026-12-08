@@ -1,35 +1,21 @@
-# 道具・相談・応援・実績・やっている人を、全国版HPの同じページへ送る（2026年11月30日・重いタスク253）
-# もと＝45_HP/全国版HP（2026年11月6日）/移すもの_高島のサイトから全国版へ（2026年11月28日）.md の表（本人「全部★で」・棚のK107）
+# 2026年12月8日（重いの299・HPを1つに）：全国版へ送っていた4つ（伴走・相談・応援・やっている人）を外した。
+#   もと＝45_HP/案_HPを1つに_流れの1枚（2026年12月8日）.md の4.のA（こーせん「全部★で」・棚のK181）。
+#   伴走（/dougu/banso/）・応援・お店（/ouen/）・やっている人（/about/）は、全国版の中身を高島のページへ移した。
+#   相談（/consult/）は、高島のお問い合わせの「個別相談」の段へ送る（前の相談のページの中身は、git の履歴とファイルに残してある）。
 # ⚠️ 住所は1つずつ書く。/takashimahjong/* のようにまとめると、声の入口（/takashimahjong/koe/）と
 #    ダウンロードの口（/takashimahjong/dl/…）・資料（/takashimahjong/handbook.pdf など）まで飛んでしまう
 # ⚠️ ご依頼（/request.html）はここに書かない。#tsukuru（制作の段）で来た人を /tsukuru/ へ分けるため、
 #    request.html そのものが、#を見て行き先を決めるページになっている
-# 戻すとき＝このファイルを消して出し直す（6ページの中身は残してある）
+#
+# 11/30〜12/8 のあいだの形（全国版へ送っていたもの）は git の履歴に：
+#   地域の道具・たかしまーじゃん・ことばみくじ・おしゃべりおみくじ → 12/6に高島に戻した（重いの288）
+#   実績 → 12/2に高島に戻した（重いの278）
+#   伴走・相談・応援・やっている人 → 12/8に高島に戻した（この直し）
 
-# 地域の道具 → 2026年12月6日に、地域の道具・たかしまーじゃん・ことばみくじ・おしゃべりおみくじは高島に戻した
-#   （重いの288・こーせん「たかしまーじゃんとか。あの案内がHPから消えてたんだよ」→「★Aで戻す」）。
-#   11/30〜12/6は、ここで全国版の /dougu/・/takashimahjong/・おみくじ2つへ送っていた
-# 伴走は、売る版がBrain・全国版のお店なので、全国版へ送ったまま
-/dougu/banso                 https://asoberu-otera-works.pages.dev/dougu/banso/           301
-/dougu/banso/                https://asoberu-otera-works.pages.dev/dougu/banso/           301
-/dougu/banso/index.html      https://asoberu-otera-works.pages.dev/dougu/banso/           301
-# 伴走の試作版0.9の zip は、2026年11月30日で配布を終えた（12/1に外した・重いタスク194）。全国版の伴走のページの配布の段へ
-/dougu/banso/banso-0.9.zip   https://asoberu-otera-works.pages.dev/dougu/banso/#dl        301
+# 相談 → お問い合わせの個別相談の段
+/consult                     /contact/#soudan             301
+/consult/                    /contact/#soudan             301
+/consult/index.html          /contact/#soudan             301
 
-# 相談 → 全国版の「学ぶ・相談する」の相談の段
-/consult                     https://asoberu-otera-works.pages.dev/manabu/#soudan         301
-/consult/                    https://asoberu-otera-works.pages.dev/manabu/#soudan         301
-/consult/index.html          https://asoberu-otera-works.pages.dev/manabu/#soudan         301
-
-# 応援・お店
-/ouen                        https://asoberu-otera-works.pages.dev/ouen/                  301
-/ouen/                       https://asoberu-otera-works.pages.dev/ouen/                  301
-/ouen/index.html             https://asoberu-otera-works.pages.dev/ouen/                  301
-
-# 実績 → 2026年12月2日に高島に戻した（年度ごとの形・重いの278・こーせん「実績ページも欲しいね」→「出そうと思ったらもうだしてみて」）。
-#        11/30〜12/2は、ここで全国版の /results/ へ送っていた
-
-# やっている人 → こーせんについて
-/about                       https://asoberu-otera-works.pages.dev/about/                 301
-/about/                      https://asoberu-otera-works.pages.dev/about/                 301
-/about/index.html            https://asoberu-otera-works.pages.dev/about/                 301
+# 伴走の試作版0.9の zip は、2026年11月30日で配布を終えた（12/1に外した・重いタスク194）。伴走のページの配布の段へ
+/dougu/banso/banso-0.9.zip   /dougu/banso/#dl             301

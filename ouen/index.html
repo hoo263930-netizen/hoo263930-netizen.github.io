@@ -6,7 +6,7 @@
   <script>/* 古い住所（github.io）で開かれたら、新しい住所の同じページへ移す（2026年10月24日、Cloudflare Pagesへ引っ越し） */if(/\.github\.io$/.test(location.hostname)){location.replace("https://asoberu-otera.pages.dev"+location.pathname+location.search+location.hash);}</script>
   <link rel="canonical" href="https://asoberu-otera.pages.dev/ouen/" />
   <title>応援・お店 | 遊べるお寺プロジェクト</title>
-  <meta name="description" content="遊べるお寺プロジェクト（滋賀県高島市）を応援していただける方へ。本（Kindle・紙）、寄付の振込先、メールのお知らせ、無料の配布物、つながる窓口をまとめています。" />
+  <meta name="description" content="遊べるお寺プロジェクト（滋賀県高島市）のお店と応援。本（Kindle・紙）、個別相談、たかしまーじゃんの講習、AIのスキル「伴走」、準備中の品、無料の配布物、寄付の振込先。" />
   <style>
     :root{
       --sky:#22a7ff;   /* 青の下線 */
@@ -101,11 +101,6 @@ nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
 .subnav a{ text-decoration:none; color:#333; font-weight:700; font-size:15px; line-height:1.4; padding:6px 14px; border-radius:999px; border:1px solid #e6d9a6; background:#fff; white-space:nowrap; }
 .subnav a[aria-current="page"]{ background:#f7ce52; border-color:#f7ce52; }
 @media (max-width:420px){ .subnav a{ font-size:14px; padding:5px 11px; } }
-/* ===== いちばん上：全国｜高島の切りかえ（2026-11-28・全国版HPのいちばん上と同じ形。こちらは「高島」が選ばれている） ===== */
-.topbar{ display:flex; justify-content:flex-end; align-items:center; padding:6px var(--rail,16px); background:#fff; font-size:13px; letter-spacing:.02em; }
-.switch{ display:flex; border:3px solid #2b2b2b; border-radius:999px; overflow:hidden; background:#fff; font-weight:700; line-height:1.7; }
-.switch a{ padding:2px 16px; text-decoration:none; color:#2b2b2b; white-space:nowrap; }
-.switch a[aria-current]{ background:#ffde59; }
 </style>
 <style>
 /* 応援・お店（2026-10-29） */
@@ -133,20 +128,38 @@ nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
 .links a span{ font-size:14px; color:#5d6673; }
 .links a:hover{ background:#fafafa; }
 </style>
+<style>
+/* ===== フッター（2026-12-08・重いの299）。トップの「高島の会のお知らせ」の段をここへ移した ===== */
+footer.foot{ background:#f7f7f7; border-top:1px solid #eee; padding:18px var(--rail,16px) 16px; text-align:center; font-size:.9rem; color:#666; }
+.foot-news{ display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:center; align-items:center; margin:0 0 14px; }
+.foot-news b{ color:#2b2b2b; width:100%; font-size:.95rem; }
+.foot-item{ display:inline-flex; align-items:center; gap:10px; }
+.fbtn{ display:inline-block; padding:7px 20px; border-radius:999px; color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; box-shadow:0 3px 8px rgba(0,0,0,.12); }
+.fbtn.line{ background:#06C755; }
+.fbtn.insta{ background:linear-gradient(100deg,#E8853C 0%,#D14C7A 55%,#9B4BC4 100%); }
+.foot-qr{ width:84px; height:84px; background:#fff; border-radius:6px; padding:3px; box-shadow:0 1px 4px rgba(0,0,0,.12); }
+@media (max-width:700px){ .foot-qr{ display:none; } }
+.foot-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 4px; margin:0 auto 10px; max-width:760px; }
+.foot-links a{ color:#3f4a55; text-decoration:none; padding:3px 10px; border-radius:999px; border:1px solid #e3e3e3; background:#fff; font-size:.85rem; white-space:nowrap; }
+.foot-links a:hover{ background:#fffbea; }
+.foot-copy{ font-size:.85rem; }
+</style>
+<style>
+.anchor{ display:block; position:relative; top:-10px; visibility:hidden; }
+</style>
 </head>
 <body>
   <div class="container">
-    <!-- いちばん上：全国｜高島の切りかえ（2026-11-28） -->
-    <div class="topbar"><div class="switch" role="group" aria-label="サイトの切りかえ"><a href="https://asoberu-otera-works.pages.dev/">全国</a><a href="/" aria-current="true">高島</a></div></div>
     <header><span class="visually-hidden">遊べるお寺プロジェクト</span></header>
 
+<!-- メニュー＝入口3つ＋お問い合わせ（2026-12-08・重いの299・流れの1枚の2.。言い方はAIの仮） -->
 <nav aria-label="主なナビゲーション">
   <div class="wrap">
     <a href="/">ホーム</a>
-    <a href="/events/">参加する</a>
-    <a href="/dougu/">地域の道具</a>
-    <a href="/consult/">相談・依頼</a>
-    <a href="/project/" aria-current="page">私たちについて</a>
+    <a href="/events/">会に参加する</a>
+    <a href="/tsukuru/">講座・制作</a>
+    <a href="/request">団体・施設の方へ</a>
+    <a href="/contact/">お問い合わせ</a>
   </div>
 </nav>
 <div class="subnav"><div class="subwrap">
@@ -158,19 +171,22 @@ nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
 </div></div>
 
     <main>
+      <!-- 2026-12-08：全国版の「お店・応援」（11/29に品が先に並ぶ形にしたもの）を、高島のこのページへ移した（重いの299・流れの1枚の3.）。
+           並び＝今すぐ買えるもの → 準備中 → 無料 → 寄付 → つながる。見た目は、このページの前の形のまま。
+           「つながる」から全国版の公式LINEを外した（新しい案内をしないため・流れの1枚の5.） -->
       <section class="wrap">
         <h2>応援・お店</h2>
         <div class="block">
-          <p class="lead">遊べるお寺プロジェクトを、応援していただける方へ。</p>
-          <p>地域の担い手が疲れてしまい、地域の活動が小さくなっています。だからこそ、個人の活動で、小さくコツコツと続けて、地域を元気にしていきたい。滋賀県高島市で、健康麻雀や、いろんな国の文化にふれるカフェ、チラシ作りの講座などを開いています。</p>
-          <p>本を手に取っていただくこと、寄付、そしてメールの登録や、会に来ていただくこと。どれも、この活動を続ける力になります。</p>
+          <p class="lead">本、相談、講習と、これから出る道具を、ここに並べています。</p>
+          <p>手に取っていただくこと、寄付、メールの登録、会に来ていただくこと。どれも、この活動を続ける力になります。</p>
         </div>
       </section>
 
       <section class="wrap" style="margin-top:20px;" id="shikata">
-        <h2>応援のしかた</h2>
+        <span class="anchor" id="hon"></span>
+        <h2>今すぐ買えるもの</h2>
         <div class="cards">
-          <div class="card" id="hon">
+          <div class="card" id="book">
             <span class="cat">本</span>
             <h3>個人で小さく始めて、コツコツ続ける活動のつくり方</h3>
             <p class="note-s">――地域で疲れないための設計と思考（久我光聖）</p>
@@ -179,32 +195,70 @@ nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
               <a class="btn primary" href="https://www.amazon.co.jp/dp/B0GJNP4N2N" target="_blank" rel="noopener">Kindle（480円）</a>
               <a class="btn ghost" href="https://www.amazon.co.jp/dp/B0GJPKBFMV" target="_blank" rel="noopener">紙の本（1,000円）</a>
             </div>
-            <p class="note-s">どちらもAmazonのページが開きます。</p>
           </div>
           <div class="card" id="handbook">
             <span class="cat">本</span>
             <h3>たかしまーじゃん ハンドブック</h3>
             <p class="note-s">――4枚からはじめる、いちばんやさしい麻雀（久我光聖）</p>
-            <p>高島で生まれた、麻雀をもとにした遊び「たかしまーじゃん」の、遊び方と教え方をまとめた本です。中身は、<a href="/takashimahjong/#handbook">たかしまーじゃんのページ</a>から無料のPDFでも読めます。</p>
+            <p>高島で生まれた、麻雀をもとにした遊び「たかしまーじゃん」の、遊び方と教え方をまとめた本です。中身は、<a href="/takashimahjong/#handbook">無料のPDF</a>でも読めます。</p>
             <div class="cta">
               <a class="btn primary" href="https://www.amazon.co.jp/dp/B0HPR6ZK54" target="_blank" rel="noopener">Kindle（500円）</a>
               <a class="btn ghost" href="https://www.amazon.co.jp/dp/B0HPTMT1JJ" target="_blank" rel="noopener">紙の本（1,650円）</a>
             </div>
-            <p class="note-s">どちらもAmazonのページが開きます。</p>
           </div>
-          <div class="card" id="kifu-card">
-            <span class="cat">寄付</span>
-            <h3>寄付で応援する</h3>
-            <p>金額は自由です。下の振込先へお願いします。名義は「遊べるお寺プロジェクト」（個人事業）です。</p>
-            <div class="cta"><a class="btn primary" href="#kifu">振込先を見る</a></div>
+          <div class="card" id="soudan">
+            <span class="cat">相談</span>
+            <h3>個別相談</h3>
+            <p>地域活動のこと、AIなど道具のこと、仏教のこと。あなたの活動に合わせて一緒に考えます。</p>
+            <p><b>オンライン 1時間 3,000円</b>／高島市内にうかがう場合 1時間 5,000円</p>
+            <div class="cta"><a class="btn primary" href="/contact/#soudan">申し込みの流れを見る</a></div>
           </div>
-          <div class="card">
-            <span class="cat">無料</span>
-            <h3>お知らせをメールで受け取る</h3>
-            <p>活動の話や、新しい配布物のお知らせを、メール（Substack）でお届けします。読んでいただけることも、大きな応援です。</p>
-            <div class="cta"><a class="btn primary" href="https://kosen3.substack.com/subscribe" target="_blank" rel="noopener">メールで受け取る</a></div>
+          <div class="card" id="koshu">
+            <span class="cat">講習</span>
+            <h3>たかしまーじゃんの講習</h3>
+            <p>たかしまーじゃんを、自分の場所で回せるようになる講習です。個人の方は、こーせんが開く回にどうぞ。</p>
+            <p><b>個人 1人 5,000円</b></p>
+            <p class="note-s">施設・サロンなどからのご依頼は、<a href="/request#koshu">団体・施設の方へ</a>のページに。</p>
+          </div>
+          <div class="card" id="banso">
+            <span class="cat">AIのスキル</span>
+            <h3>伴走</h3>
+            <p>イベント・教室・地域の会を開く人のための、AIの相棒です。始めるところから、チラシ、記録、次の回まで付き合います。Claude Code と ChatGPT で使えます。</p>
+            <p><b>1,980円</b>（Brainで販売）</p>
+            <div class="cta">
+              <a class="btn primary" href="/brain/banso?from=hp" target="_blank" rel="noopener">Brainで見る ↗</a>
+              <a class="btn ghost" href="/dougu/banso/">くわしく</a>
+            </div>
+          </div>
+        </div>
+        <p class="note-s">研修・講演・場づくりワークショップなど、団体・施設からのご依頼の料金は、<a href="/request#ryoukin">団体・施設の方へ</a>のページにまとめています。相談・講習のお支払いとキャンセルのことは、<a href="/tokushoho/">特定商取引法に基づく表記</a>に書いています。</p>
+      </section>
+
+      <section class="wrap" style="margin-top:20px;" id="dougu">
+        <h2>準備中</h2>
+        <p>できたものから、順に並べます。道具そのものは<a href="/dougu/">無料で置いています</a>。ここに並べるのは、手間を省く完成品です。</p>
+        <div class="cards">
+          <div class="card wait">
+            <span class="cat">AIのスキル</span>
+            <h3>公式LINEの導入スキル <span class="soon">準備中</span></h3>
+            <p>地域の会の公式LINEに、メニューとお知らせまで入れるAIのスキルです。</p>
           </div>
           <div class="card wait">
+            <span class="cat">AIのフォルダ</span>
+            <h3>AI秘書のフォルダ <span class="soon">準備中</span></h3>
+            <p>「おはよう」と送ると、今日やること・予定・締切が1画面で出ます。AIに毎回同じ説明をしなくて済むフォルダです。</p>
+          </div>
+          <div class="card wait">
+            <span class="cat">一式</span>
+            <h3>チラ置きの一式 <span class="soon">2027年1月から</span></h3>
+            <p>あなたの町のチラシ置き場を立てる一式です。高島の<a href="https://chiraoki.pages.dev/" target="_blank" rel="noopener">チラ置き ↗</a>と同じ形です。</p>
+          </div>
+          <div class="card wait">
+            <span class="cat">アプリ</span>
+            <h3>終活の箱（仮） <span class="soon">準備中</span></h3>
+            <p>もしものとき、家族が困らないように。遺影の写真やお葬式の希望など5つのことを、鍵つきの箱にしまえるAndroidのアプリです。</p>
+          </div>
+          <div class="card wait" id="goods">
             <span class="cat">グッズ</span>
             <h3>遊べるお寺のグッズ <span class="soon">準備中</span></h3>
             <p>仏さまのキャラクターたちのグッズを、SUZURIで準備しています。並んだら、ここからご案内します。</p>
@@ -212,9 +266,22 @@ nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
         </div>
       </section>
 
-      <section class="wrap" style="margin-top:20px;" id="kifu">
-        <h2>寄付の振込先</h2>
+      <section class="wrap" style="margin-top:20px;" id="haifu">
+        <span class="anchor" id="muryo"></span>
+        <h2>無料で配っているもの</h2>
         <div class="block">
+          <p>高島の会で実際に使っている道具を、無料・登録なしで置いています。たかしまーじゃんのルール資料（ハンドブックも、無料のPDFで置いています）、集まりで使えるおみくじ、会の始め方など。</p>
+          <div class="cta">
+            <a class="btn primary" href="/dougu/">地域の道具を見る</a>
+            <a class="btn ghost" href="/takashimahjong/">たかしまーじゃん</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" style="margin-top:20px;" id="kifu">
+        <h2>寄付で応援する</h2>
+        <div class="block">
+          <p>金額は自由です。下の振込先へお願いします。名義は「遊べるお寺プロジェクト」（個人事業）です。</p>
           <table class="bank">
             <tr><th>銀行</th><td>GMOあおぞらネット銀行<span class="kana">金融機関コード 0310</span><span class="kana">※「あおぞら銀行」とは別の銀行です</span></td></tr>
             <tr><th>支店</th><td>ビジネス第二支店<span class="kana">支店番号 202</span></td></tr>
@@ -230,24 +297,12 @@ nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
         </div>
       </section>
 
-      <section class="wrap" style="margin-top:20px;" id="haifu">
-        <h2>無料で使える配布物</h2>
-        <div class="block">
-          <p>高島の会で実際に使っている道具を、無料・登録なしで置いています。たかしまーじゃんのルール資料（遊び方のハンドブックも、無料のPDFで置いています）、イベントの始め方からチラシ・記録まで付き合うAIの手引き「伴走」、集まりで使えるおみくじなど。</p>
-          <div class="cta">
-            <a class="btn primary" href="/dougu/">地域の道具を見る</a>
-            <a class="btn ghost" href="/takashimahjong/">たかしまーじゃん</a>
-          </div>
-        </div>
-      </section>
-
       <section class="wrap" style="margin-top:20px;" id="tsunagaru">
         <h2>つながる</h2>
         <div class="block">
           <div class="links">
-            <a href="https://kosen3.substack.com/subscribe" target="_blank" rel="noopener"><b>メール（Substack）</b><span>活動の話・新しい配布物のお知らせ</span></a>
-            <a href="https://lin.ee/Z4hBJBe" target="_blank" rel="noopener"><b>全国版の公式LINE</b><span>こーせんAIに、地域活動のことを聞ける</span></a>
-            <a href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener"><b>高島の公式LINE</b><span>高島の会のお知らせ・お申し込み</span></a>
+            <a href="/substack?from=hp" target="_blank" rel="noopener"><b>メール（Substack）</b><span>活動の話・新しい配布物のお知らせ</span></a>
+            <a href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener"><b>公式LINE</b><span>高島の会のお知らせ・お申し込み</span></a>
             <a href="https://www.youtube.com/@KosenCH" target="_blank" rel="noopener"><b>YouTube</b><span>会の様子・やり方の動画</span></a>
             <a href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener"><b>Instagram</b><span>高島の会の告知と写真</span></a>
           </div>
@@ -256,14 +311,24 @@ nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
 
     </main>
 
-    <footer>
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 0 10px;">
-        <a href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener" style="display:inline-block;padding:6px 18px;border-radius:999px;background:#06C755;color:#fff;text-decoration:none;font-weight:700;font-size:.86rem;">公式LINE</a>
-        <a href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener" style="display:inline-block;padding:6px 18px;border-radius:999px;background:linear-gradient(100deg,#E8853C 0%,#D14C7A 55%,#9B4BC4 100%);color:#fff;text-decoration:none;font-weight:700;font-size:.86rem;">Instagram</a>
-        <a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener" style="display:inline-block;padding:6px 18px;border-radius:999px;background:#41C9B4;color:#fff;text-decoration:none;font-weight:700;font-size:.86rem;">活動報告（note）</a>
-        <a href="/ouen/" style="display:inline-block;padding:6px 18px;border-radius:999px;background:#f7ce52;color:#2b2b2b;text-decoration:none;font-weight:700;font-size:.86rem;">応援・お店</a>
+    <footer class="foot">
+      <!-- フッター（2026-12-08・重いの299）：お知らせ（公式LINE・インスタ）／実績／やっている人／応援・お店／note・Substack／個人情報・特商法 -->
+      <div class="foot-news">
+        <b>高島の会のお知らせ</b>
+        <span class="foot-item"><a class="fbtn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a><img class="foot-qr" src="/images/line_qr.png" alt="公式LINE友だち追加用QR" width="84" height="84" loading="lazy" decoding="async"></span>
+        <span class="foot-item"><a class="fbtn insta" href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram</a><img class="foot-qr" src="/images/insta_qr.png" alt="Instagramフォロー用QR" width="84" height="84" loading="lazy" decoding="async"></span>
       </div>
-      © 2025 遊べるお寺プロジェクト
+      <div class="foot-links" role="navigation" aria-label="そのほかのページ">
+        <a href="/results/">実績</a>
+        <a href="/about/">やっている人</a>
+        <a href="/project/">プロジェクトについて</a>
+        <a href="/ouen/">応援・お店</a>
+        <a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a>
+        <a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a>
+        <a href="/privacy/">個人情報の扱い</a>
+        <a href="/tokushoho/">特定商取引法に基づく表記</a>
+      </div>
+      <div class="foot-copy">© 2025 遊べるお寺プロジェクト</div>
     </footer>
   </div>
 </body>
