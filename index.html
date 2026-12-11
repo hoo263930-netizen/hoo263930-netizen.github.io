@@ -6,381 +6,200 @@
   <script>/* 古い住所（github.io）で開かれたら、新しい住所の同じページへ移す（2026年10月24日、Cloudflare Pagesへ引っ越し） */if(/\.github\.io$/.test(location.hostname)){location.replace("https://asoberu-otera.pages.dev"+location.pathname+location.search+location.hash);}</script>
   <link rel="canonical" href="https://asoberu-otera.pages.dev/" />
   <title>遊べるお寺プロジェクト</title>
-  <meta name="description" content="楽しく学び、遊んでつながる。遊べるお寺プロジェクトの公式サイト。イベント情報・活動報告・お問い合わせはこちら。" />
-
-  <style>
-    :root{
-      --sky:#22a7ff;
-      --sand:#f7ce52;
-      --ink:#2b2b2b;
-      --paper:#fff;
-      --maxw:1100px;
-      --rail:16px;
-      --deep-green:#2E7D32;
-      --line-green:#06C755;
-    }
-    @media(min-width:900px){ :root{ --rail:24px; } }
-
-    html,body{
-      margin:0; padding:0; color:var(--ink); line-height:1.75;
-      font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
-    }
-    body{ background:var(--sand); }
-    .container{
-      max-width:var(--maxw);
-      margin:0 auto;
-      background:var(--paper);
-      min-height:100vh;
-      box-shadow:0 0 6px rgba(0,0,0,.05);
-    }
-
-    header{ background:#fff; border-bottom:2px solid var(--sand); padding:0 var(--rail); }
-    .visually-hidden{ position:absolute; left:-9999px; }
-
-    nav{ background:#fff; position:relative; border-bottom:2px solid var(--sand); }
-    nav::after{ content:""; position:absolute; left:0; right:0; bottom:-2px; height:3px; background:var(--sky); }
-    nav .wrap{
-      max-width:var(--maxw); margin:0 auto; padding:0 var(--rail);
-      display:flex; justify-content:center; overflow:auto;
-    }
-    nav a{
-      color:#333; text-decoration:none;
-      padding:18px clamp(14px,2.6vw,28px);
-      font-weight:700; font-size:clamp(18px,2.2vw,22px);
-      white-space:nowrap;
-    }
-    nav a + a{ border-left:2px solid #ddd; }
-    nav a:hover{ color:#111; background:#fafafa; }
-
-    /* ===== ヒーロー（季節の画像をランダムに1枚。その月の画像がなければ hero1.jpg）2026-09-28 ===== */
-    .hero{
-      margin:0;
-      background:#fff;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      border-bottom:1px solid #eee;
-      padding: 0; /* 余白なし */
-    }
-    .hero-img{
-      width:100%;
-      height:auto;
-      display:block;
-      max-width:var(--maxw);
-    }
-
-    /* 本文 */
-    main{ padding:28px var(--rail) 56px; }
-
-    /* ===== 遊べるお寺プロジェクトとは：左に文・右に紹介画像（2026-10-24） ===== */
-    .about-top{ display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:center; }
-    .about-top .lead{ margin-bottom:0; }
-    .about-top-media img{ width:100%; height:auto; display:block; border-radius:12px; border:1px solid #eee; }
-    @media(max-width:800px){ .about-top{ grid-template-columns:1fr; gap:14px; } }
-    h2{ margin:.2em 0 .5em; font-size:clamp(20px,2.8vw,26px); }
-    .lead{ margin:0 0 1rem; opacity:.9; }
-
-    /* コラボ募集 */
-    .collab{ margin:28px 0 8px; }
-    .collab-inner{
-      background:#2f7d3a; color:#fff; border-radius:20px;
-      padding:clamp(20px,3vw,36px);
-      display:grid; gap:clamp(16px,2.5vw,28px);
-      align-items:center;
-      box-shadow:0 8px 20px rgba(0,0,0,.12);
-    }
-    .collab-media img{
-      width:100%; max-width:360px; height:auto; display:block; margin:0 auto; border-radius:12px;
-    }
-    .collab-copy h2{ margin:0 0 .6em; font-size:clamp(22px,3.6vw,34px); }
-    .collab-copy p{ margin:0 0 1.1em; font-size:clamp(15px,2.4vw,17px); opacity:.95; }
-    .collab-btn{
-      display:inline-block; background:#7ee081; color:#0b3d0f;
-      text-decoration:none; font-weight:700;
-      padding:.9rem 1.6rem; border-radius:999px;
-      box-shadow:0 6px 0 rgba(0,0,0,.12), 0 12px 22px rgba(0,0,0,.18);
-      transition:transform .04s ease, filter .15s ease;
-    }
-    .collab-btn:hover{ filter:brightness(.96); }
-    .collab-btn:active{ transform:translateY(1px); }
-    @media(min-width:880px){ .collab-inner{ grid-template-columns:380px 1fr; padding:clamp(28px,4vw,44px);} }
-
-    /* ★追加：collab ボタン2つ並び（ここは <style> の中に置く） */
-    .collab-actions{
-      display:flex;
-      gap:12px;
-      flex-wrap:wrap;
-      margin-top:14px;
-    }
-    .collab-actions .collab-btn{
-      box-sizing:border-box; /* 2026-09-28：幅100%＋余白でスマホ幅からはみ出していた */
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-    }
-    .collab-btn-sub{
-      opacity:0.95;
-      transform: translateY(0);
-    }
-    @media (max-width: 700px){
-      .collab-actions{
-        flex-direction:column;
-        align-items:flex-start;
-      }
-      .collab-actions .collab-btn{
-        width:100%;
-        max-width: 320px;
-      }
-    }
-
-    /* ===== イベント・講座への入口（2026-09-28） ===== */
-    .goto{ display:grid; gap:14px; grid-template-columns:1fr; margin:26px 0 30px; }
-    @media (min-width:720px){ .goto{ grid-template-columns:repeat(3,1fr); } }
-    .goto-card{
-      display:block; text-decoration:none; color:var(--ink);
-      background:#fffbea; border:2px solid var(--sand); border-radius:18px;
-      padding:18px 20px; box-shadow:0 4px 12px rgba(0,0,0,.06);
-      transition:transform .15s, box-shadow .15s;
-    }
-    .goto-card:hover{ transform:translateY(-3px); box-shadow:0 8px 18px rgba(0,0,0,.10); }
-    .goto-title{ display:block; font-weight:700; font-size:clamp(18px,2.2vw,21px); margin:0 0 4px; }
-    .goto-text{ display:block; font-size:.95rem; color:#555; line-height:1.6; }
-    .goto-card.main{ background:#e9f6ff; border-color:var(--sky); }
-    /* たかしまーじゃん・チラ置きの入口（2026-12-06・重いの288）。上のカードとのすき間を、カードどうしと同じ14pxにする */
-    .goto + .goto-dougu{ margin-top:-16px; }
-    @media (min-width:720px){ .goto-dougu{ grid-template-columns:repeat(2,1fr); } }
-    .goto-card.dougu{ background:#f1faf4; border-color:#36b37e; }
-
-    /* ===== 公式LINE・Instagram（小さくまとめた。2026-09-28） ===== */
-    .follow{ background:#f6f7f4; border-radius:18px; padding:20px clamp(16px,3vw,28px); margin:0 0 28px; }
-    .follow h2{ font-size:clamp(18px,2.4vw,22px); margin:0 0 .3em; }
-    .follow p{ margin:0 0 14px; color:#444; }
-    .follow-row{ display:flex; gap:18px; flex-wrap:wrap; }
-    .follow-item{ display:flex; align-items:center; gap:12px; }
-    .follow-btn{
-      display:inline-block; padding:.7rem 1.3rem; border-radius:999px;
-      color:#fff; text-decoration:none; font-weight:700; white-space:nowrap;
-      box-shadow:0 4px 10px rgba(0,0,0,.15);
-    }
-    .follow-btn.line{ background:var(--line-green); }
-    .follow-btn.insta{ background:linear-gradient(100deg,#E8853C 0%,#D14C7A 55%,#9B4BC4 100%); }
-    .follow-qr{ width:110px; height:110px; background:#fff; border-radius:8px; padding:4px; box-shadow:0 2px 6px rgba(0,0,0,.12); }
-    @media (max-width:700px){ .follow-qr{ display:none; } } /* スマホではQRを読めないので出さない */
-
-    /* ===== あなたの町でも、開けます（受け皿の入口。色は入口カード・地域の道具のボタンと同じ。2026-10-28） ===== */
-    .machi{ background:#fffbea; border:2px solid var(--sand); border-radius:18px; padding:20px clamp(16px,3vw,28px); margin:0 0 28px; }
-    .machi h2{ margin:0 0 .4em; }
-    .machi-lines{ margin:0 0 16px; font-weight:700; line-height:1.9; }
-    .machi-lines .nb{ display:inline-block; } /* スマホで「へ」だけが次の行に落ちないよう、読点で折り返す */
-    .machi-lines .l{ display:block; }
-    @media (max-width:700px){ .machi-lines .l + .l{ margin-top:.5em; } } /* スマホでは3行の区切りが見えるように */
-    .machi-row{ display:flex; gap:12px; flex-wrap:wrap; }
-    .machi-btn{
-      display:inline-block; padding:.7rem 1.3rem; border-radius:999px;
-      text-decoration:none; font-weight:700; white-space:nowrap;
-      box-shadow:0 4px 10px rgba(0,0,0,.15);
-    }
-    .machi-btn.dougu{ background:#36b37e; color:#fff; }
-    .machi-btn.line{ background:var(--line-green); color:#fff; }
-    .machi-btn.yomu{ background:#fff; color:#222; border:1px solid #ddd; }
-    @media (max-width:700px){
-      .machi-row{ flex-direction:column; align-items:flex-start; }
-      .machi-btn{ box-sizing:border-box; width:100%; max-width:320px; text-align:center; }
-    }
-
-    footer{
-      background:#f7f7f7;
-      border-top:1px solid #eee;
-      padding:14px var(--rail);
-      text-align:center;
-      font-size:.9rem;
-      color:#666;
-    }
-  
-    /* ===== ナビ：項目が7つになり、中央寄せのままだと先頭が画面外へ切れて
-       スクロールでも戻れなくなるため修正（2026-08-24） ===== */
-    nav .wrap{ justify-content:flex-start; }
-    nav .wrap > :first-child{ margin-left:auto; }
-    nav .wrap > :last-child{ margin-right:auto; }
-    /* 7項目だと元の文字サイズ・余白では枠（1100px）に収まらず右が切れるため詰める */
-    nav a{ padding:18px clamp(10px,1.6vw,20px); font-size:clamp(16px,1.6vw,20px); }
-    @media (max-width:860px){
-      /* 狭い画面では横スクロールにせず、折り返して7項目すべてを見せる。
-         隠れた項目はスクロールできることに気づかれないため。 */
-      nav .wrap{ flex-wrap:wrap; justify-content:center; overflow:visible; }
-      nav .wrap > :first-child{ margin-left:0; }
-      nav .wrap > :last-child{ margin-right:0; }
-      nav a{ padding:12px 14px; font-size:16px; }
-      nav a + a{ border-left:0; }
-    }
-    @media (max-width:420px){
-      nav a{ padding:9px 8px; font-size:14px; }
-    }
-</style>
-<style>
-/* ===== メニューを5つ＋小さな2段目にした（2026-10-21） ===== */
-nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
-.subnav{ background:#fffdf3; border-bottom:1px solid #f0e3b0; }
-.subnav .subwrap{ max-width:1100px; margin:0 auto; padding:8px 12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
-.subnav a{ text-decoration:none; color:#333; font-weight:700; font-size:15px; line-height:1.4; padding:6px 14px; border-radius:999px; border:1px solid #e6d9a6; background:#fff; white-space:nowrap; }
-.subnav a[aria-current="page"]{ background:#f7ce52; border-color:#f7ce52; }
-@media (max-width:420px){ .subnav a{ font-size:14px; padding:5px 11px; } }
-</style>
-<style>
-/* ===== フッター（2026-12-08・重いの299）。トップの「高島の会のお知らせ」の段をここへ移した ===== */
-footer.foot{ background:#f7f7f7; border-top:1px solid #eee; padding:18px var(--rail,16px) 16px; text-align:center; font-size:.9rem; color:#666; }
-.foot-news{ display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:center; align-items:center; margin:0 0 14px; }
-.foot-news b{ color:#2b2b2b; width:100%; font-size:.95rem; }
-.foot-item{ display:inline-flex; align-items:center; gap:10px; }
-.fbtn{ display:inline-block; padding:7px 20px; border-radius:999px; color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; box-shadow:0 3px 8px rgba(0,0,0,.12); }
-.fbtn.line{ background:#06C755; }
-.fbtn.insta{ background:linear-gradient(100deg,#E8853C 0%,#D14C7A 55%,#9B4BC4 100%); }
-.foot-qr{ width:84px; height:84px; background:#fff; border-radius:6px; padding:3px; box-shadow:0 1px 4px rgba(0,0,0,.12); }
-@media (max-width:700px){ .foot-qr{ display:none; } }
-.foot-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 4px; margin:0 auto 10px; max-width:760px; }
-.foot-links a{ color:#3f4a55; text-decoration:none; padding:3px 10px; border-radius:999px; border:1px solid #e3e3e3; background:#fff; font-size:.85rem; white-space:nowrap; }
-.foot-links a:hover{ background:#fffbea; }
-.foot-copy{ font-size:.85rem; }
-</style>
-<style>
-/* ===== トップ：名前とひとこと・入口3つ・小さなボタン2つ（2026-12-08・重いの299） ===== */
-.top-name{ margin:.1em 0 .35em; font-size:clamp(24px,3.6vw,32px); line-height:1.4; }
-.top-hitokoto{ font-weight:700; font-size:clamp(16px,2vw,19px); margin:0 0 .4em; }
-.top-who{ margin:0; color:#555; font-size:15px; }
-.top-who a{ font-weight:700; color:#0b6db3; white-space:nowrap; }
-.nb{ display:inline-block; }
-.doors{ display:grid; gap:14px; grid-template-columns:1fr; margin:26px 0 16px; }
-@media (min-width:760px){ .doors{ grid-template-columns:repeat(3,1fr); } }
-.door{ display:flex; flex-direction:column; gap:4px; text-decoration:none; color:var(--ink); border:2px solid; border-radius:18px; padding:16px 18px 16px; box-shadow:0 4px 12px rgba(0,0,0,.06); }
-a.door{ transition:transform .15s, box-shadow .15s; }
-a.door:hover{ transform:translateY(-3px); box-shadow:0 8px 18px rgba(0,0,0,.10); }
-.door.d1{ background:#e9f6ff; border-color:var(--sky); }
-.door.d2{ background:#fffbea; border-color:var(--sand); }
-.door.d3{ background:#f1faf4; border-color:#36b37e; }
-.door-who{ font-weight:800; font-size:clamp(18px,2.2vw,21px); line-height:1.45; }
-.door-sub{ font-size:13.5px; color:#5d6673; font-weight:700; }
-.door-text{ font-size:15px; color:#444; line-height:1.65; flex:1; }
-.door-go{ font-weight:700; color:#0b6db3; margin-top:6px; }
-.door.d3 .door-go{ color:#1f7a4d; }
-.door-go2{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
-.door-go2 a{ display:inline-block; text-decoration:none; font-weight:700; color:#2b2b2b; background:#fff; border:1px solid #e6d9a6; border-radius:999px; padding:6px 14px; }
-.door-go2 a:hover{ background:#fff3c4; }
-.minis{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:6px 0 8px; }
-.mini-btn{ display:inline-block; text-decoration:none; font-weight:700; font-size:15px; color:#0b3d0f; background:#f1faf4; border:1px solid #36b37e; border-radius:999px; padding:7px 16px; }
-.mini-btn:hover{ background:#e1f4e8; }
-</style>
+  <meta name="description" content="楽しい、面白いを入口に、豊かなつながりを。滋賀県高島市で、健康麻雀・ボードゲーム・終活カフェなど、だれでも来られる会をひらいています。会の日程・講座や制作のご依頼・道具と本はこちら。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <!-- 新しい見た目「生成りと墨」（2026-12-11・重いの330）。前のトップ（季節の絵が最初・入口3つ）は git の履歴に -->
+  <link rel="stylesheet" href="/css/v2.css">
 </head>
-
 <body>
-  <div class="container">
-    <header><span class="visually-hidden">遊べるお寺プロジェクト</span></header>
 
-<!-- メニュー＝入口3つ＋お問い合わせ（2026-12-08・重いの299・流れの1枚の2.。言い方はAIの仮） -->
-<nav aria-label="主なナビゲーション">
-  <div class="wrap">
-    <a href="/" aria-current="page">ホーム</a>
+<header class="site">
+  <a class="logo" href="/">遊べるお寺プロジェクト<small>滋賀県高島市で、遊びの会をひらいています</small></a>
+  <nav class="gnav" aria-label="主なナビゲーション">
     <a href="/events/">会に参加する</a>
-    <a href="/tsukuru/">講座・制作</a>
-    <a href="/request">団体・施設の方へ</a>
-    <a href="/contact/">お問い合わせ</a>
+    <a href="/tsukuru/">頼む</a>
+    <a href="/dougu/">自分でやる</a>
+    <a href="/tsukuru/">作ったもの</a>
+    <a href="/about/">やっている人</a>
+  </nav>
+  <div class="btns">
+    <a class="btn ln" href="/contact/">お問い合わせ</a>
+    <a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a>
   </div>
-</nav>
+</header>
 
-    <!-- ✅ ヒーロー：季節の画像をランダムに1枚（2026-09-28）
-         画像ができたら、下の HERO のその月の行にファイル名を足すだけでよい。
-         その月の画像がなければ /images/top/hero1.jpg を出す（空白にならない） -->
-    <section class="hero" aria-label="メインビジュアル">
-      <img id="hero-img" class="hero-img"
-           alt="遊べるお寺プロジェクト｜遊びでつながり、豊かに学ぶ"
-           width="1536" height="1024" decoding="async">
-      <script>
-        (function () {
-          var HERO = {
-            10: ["banner1.jpg", "banner2.jpg", "banner3.jpg", "banner4.jpg", "banner5.jpg"],
-            11: ["banner6.jpg", "banner7.jpg", "banner8.jpg"],
-            12: ["banner9.jpg", "banner10.jpg", "banner11.jpg"]
-          };
-          var m = new Date().getMonth() + 1;
-          var list = HERO[m] || [];
-          var img = document.getElementById("hero-img");
-          img.onerror = function () { img.onerror = null; img.src = "/images/top/hero1.jpg"; };
-          img.src = list.length
-            ? "/images/top/" + m + "/" + list[Math.floor(Math.random() * list.length)]
-            : "/images/top/hero1.jpg";
-        })();
-      </script>
-      <noscript><style>#hero-img{display:none}</style><img class="hero-img" src="/images/top/hero1.jpg" alt="遊べるお寺プロジェクト｜遊びでつながり、豊かに学ぶ"></noscript>
-    </section>
-
-    <main>
-      <!-- ✅ 名前とひとこと（2026-12-08・重いの299・流れの1枚の2.の1）。
-           前の「遊べるお寺プロジェクトとは」の3段落を2行に縮めた（言葉はAIの仮・こーせんが直す。前の文は git の履歴に）。
-           右の紹介画像（hero1.jpg・10/22 こーせん「毎回変わる画像の下に、遊べるお寺プロジェクトの紹介が一つ欲しい」）は、そのまま -->
-      <section class="about-top">
-        <div class="about-top-copy">
-          <h1 class="top-name">遊べるお寺プロジェクト</h1>
-          <p class="lead top-hitokoto"><span class="nb">「楽しい」「面白い」を入口に、</span><span class="nb">ちがう人どうしが自然に出会える場を、</span><span class="nb">滋賀県高島市でひらいています。</span></p>
-          <p class="top-who"><span class="nb">住職・社会福祉士・保育士の</span><span class="nb">こーせん（久我光聖）の活動です。</span> <a href="/project/">くわしく →</a></p>
-        </div>
-        <div class="about-top-media">
-          <img src="/images/top/hero1.jpg"
-               alt="遊べるお寺プロジェクト〜遊びでつながり、豊かに学ぶ〜 楽しい、面白い。そんな遊びを入口に、人と地域の関係を育てています。代表：こうせん　住職｜社会福祉士｜保育士"
-               width="1920" height="1080" loading="lazy" decoding="async">
-        </div>
-      </section>
-
-      <!-- ✅ 入口3つ（2026-12-08・重いの299・流れの1枚の2.の2。言い方はAIの仮＝こーせんが決める）。
-           前は「これからのイベント・講座のご案内・これまでの活動」の3枚と、「会を開きたい方・ご依頼の方へ（全国版のサイトへ）」の段だった -->
-      <section class="doors" aria-labelledby="doors-heading">
-        <h2 id="doors-heading" class="visually-hidden">ご用件から選ぶ</h2>
-        <a class="door d1" href="/events/">
-          <span class="door-who">会に参加したい方</span>
-          <span class="door-text">健康麻雀・ボードゲーム・写経会・カフェ・講座など、高島で開いている会の日程とお申し込み</span>
-          <span class="door-go">これからの会を見る →</span>
-        </a>
-        <div class="door d2">
-          <span class="door-who">講座・制作を頼みたい方</span>
-          <span class="door-sub">お店・教室・個人の方へ</span>
-          <span class="door-text"><span class="nb">公式LINE・ホームページ・</span><span class="nb">チラシ・AIの講座と、</span><span class="nb">公式LINE・ホームページの制作</span><span class="nb">（公式LINE 30,000円・</span><span class="nb">ホームページ 50,000円から）</span></span>
-          <span class="door-go2"><a href="/seminar/">講座を見る →</a><a href="/tsukuru/">制作を見る →</a></span>
-        </div>
-        <a class="door d3" href="/request">
-          <span class="door-who">研修・講演を頼みたい団体の方</span>
-          <span class="door-sub">施設・社協・行政・お寺・会社の方へ</span>
-          <span class="door-text">高島で実際に回している会をもとに、研修・講演・出張で伺います。実績・講師・料金の目安</span>
-          <span class="door-go">団体・施設の方へ →</span>
-        </a>
-      </section>
-
-      <!-- ✅ たかしまーじゃん・チラ置き（12/6にカード2枚で戻した入口＝話している相手に、すぐ見せられるように・重いの288）。
-           2026-12-08、入口3つの下の小さなボタンにした（流れの1枚の2.の3・こーせん「全部★で」） -->
-      <div class="minis" role="group" aria-label="すぐ見せたいもの">
-        <a class="mini-btn" href="/takashimahjong/"><span aria-hidden="true">🀄</span> たかしまーじゃん</a>
-        <a class="mini-btn" href="https://chiraoki.pages.dev/" target="_blank" rel="noopener"><span aria-hidden="true">📋</span> チラ置き ↗</a>
+<main>
+  <!-- ① 最初の画面：会の写真4枚が6秒ごとに入れかわる（こーせん 12/11「トップの写真はいくつか入れ替えられたら」）。
+       最初の1枚だけ先に読み、ほかはあとから読む。写真を足すときは、下の slides に img を1行足すだけ -->
+  <section class="top" aria-label="はじめに">
+    <div class="slides" id="slides">
+      <img class="on" src="/images/top/photo/takibi.jpg" alt="焚き火を囲んで、子どもたちがおもちを焼いている" width="1280" height="670" fetchpriority="high">
+      <img src="/images/top/photo/mahjong.jpg" alt="健康麻雀の会。いくつもの卓で打っている" width="1477" height="1108" loading="lazy">
+      <img src="/images/top/photo/shukatsu.jpg" alt="終活カフェ。スライドを見ながら話している" width="1477" height="1108" loading="lazy">
+      <img src="/images/top/photo/otakiage.jpg" alt="湖のそばでのお焚き上げ会" width="1108" height="831" loading="lazy">
+    </div>
+    <div class="tx">
+      <h1><span class="nb">楽しい、面白いを</span><span class="nb">入口に、</span><br><span class="nb">豊かなつながりを。</span></h1>
+      <p>遊びを通して、高島で、人と地域の関係を育てています。健康麻雀・ボードゲーム・終活カフェなど、だれでも来られる会をひらいています。</p>
+      <div class="btns">
+        <a class="btn" href="/events/">これからの会を見る</a>
+        <a class="btn ln" href="/tsukuru/">頼みたい方へ</a>
       </div>
-      <!-- 「高島の会のお知らせ」（公式LINE・インスタ）は、どのページにも出るフッターへ移した（2026-12-08） -->
-    </main>
+    </div>
+    <div class="dots" id="dots" role="group" aria-label="写真を選ぶ"></div>
+  </section>
 
-    <footer class="foot">
-      <!-- フッター（2026-12-08・重いの299）：お知らせ（公式LINE・インスタ）／実績／やっている人／応援・お店／note・Substack／個人情報・特商法 -->
-      <div class="foot-news">
-        <b>高島の会のお知らせ</b>
-        <span class="foot-item"><a class="fbtn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a><img class="foot-qr" src="/images/line_qr.png" alt="公式LINE友だち追加用QR" width="84" height="84" loading="lazy" decoding="async"></span>
-        <span class="foot-item"><a class="fbtn insta" href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram</a><img class="foot-qr" src="/images/insta_qr.png" alt="Instagramフォロー用QR" width="84" height="84" loading="lazy" decoding="async"></span>
+  <!-- ② 今月の会：近い日から3つ。⚠️ 会が終わったら、/events/ と一緒にここも入れかえる -->
+  <section class="band">
+    <div class="wrap">
+      <h2><img src="/images/chara/kioni.png" alt="">今月の会</h2>
+      <p class="lead">近い日から3つ。お申し込みは公式LINEから。</p>
+      <div class="grid3">
+        <a class="ev" href="/events/"><img src="/images/events/bodoge-cocohouse-20261212.jpg" alt="みんなのボドゲ会 IN ココハウスのチラシ" loading="lazy"><b>みんなのボドゲ会 IN ココハウス</b><span>12月12日（土）13:00〜16:30</span></a>
+        <a class="ev" href="/events/"><img src="/images/events/oterajio-20261216.jpg" alt="遊べるおてらじお 2回目のチラシ" loading="lazy"><b>遊べるおてらじお 2回目</b><span>12月16日（水）夜・オンライン</span></a>
+        <a class="ev" href="/events/"><img src="/images/events/ai-salon-20261218.jpg" alt="AIサロンのチラシ" loading="lazy"><b>AIサロン</b><span>12月18日（金）10:00〜12:00</span></a>
       </div>
-      <div class="foot-links" role="navigation" aria-label="そのほかのページ">
-        <a href="/results/">実績</a>
-        <a href="/about/">やっている人</a>
-        <a href="/project/">プロジェクトについて</a>
-        <a href="/ouen/">応援・お店</a>
-        <a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a>
-        <a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a>
-        <a href="/privacy/">個人情報の扱い</a>
-        <a href="/tokushoho/">特定商取引法に基づく表記</a>
-      </div>
-      <div class="foot-copy">© 2025 遊べるお寺プロジェクト</div>
-    </footer>
-  </div>
+      <a class="more" href="/events/">ぜんぶの会を見る →</a>
+    </div>
+  </section>
 
+  <!-- ③ 入口4つ（K270の★：来る／頼む／自分でやる／作ったもの。応援は下の帯） -->
+  <section class="band alt" aria-labelledby="doors-h">
+    <div class="wrap">
+      <h2 id="doors-h"><img src="/images/chara/hotei.png" alt="">どれから見ますか</h2>
+      <p class="lead">来る人も、頼む人も、自分でやってみたい人も。</p>
+      <div class="grid4">
+        <a class="door" href="/events/"><b>会に参加する</b><span>健康麻雀・ボードゲーム・写経会・カフェ・講座。高島の会とオンラインの会</span><img src="/images/chara/jizo.png" alt=""></a>
+        <div class="door"><b>頼む</b><span>講座・制作（公式LINE・ホームページ）・研修や講演</span><span class="sub"><a href="/seminar/">講座</a><a href="/tsukuru/">制作</a><a href="/request">団体・施設の方へ</a></span><img src="/images/chara/hotei.png" alt=""></div>
+        <a class="door" href="/dougu/"><b>自分でやる</b><span>無料の道具・本・スキル。あなたの町でも開けます</span><img src="/images/chara/buddha.png" alt=""></a>
+        <a class="door" href="/tsukuru/"><b>作ったものを見る</b><span>チラシ・ホームページ・公式LINEの見本</span><img src="/images/chara/akaoni.png" alt=""></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 高島でこうやっている。数（少なくとも○回・○か所）は、こーせんが決めてから入れる（9/1の決まり：人数の合計は出さない） -->
+  <section class="band">
+    <div class="wrap">
+      <h2><img src="/images/chara/aooni.png" alt="">高島で、こうやっています</h2>
+      <p class="lead">健康麻雀・終活カフェ・お焚き上げ会・講座。高島で実際に回している会です。</p>
+      <div class="pics">
+        <img src="/images/top/photo/mahjong.jpg" alt="健康麻雀の会" loading="lazy">
+        <img src="/images/top/photo/otakiage.jpg" alt="お焚き上げ会" loading="lazy">
+        <img src="/images/top/photo/shukatsu.jpg" alt="終活カフェ" loading="lazy">
+        <img src="/images/top/photo/festa.jpg" alt="市民活動フェスタ" loading="lazy">
+        <img src="/images/top/photo/kouza.jpg" alt="麻雀の講座で話すこーせん" loading="lazy">
+      </div>
+      <a class="more" href="/results/">実績を見る →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ 作ったもの。見本帳のページ（新しく作る）ができたら、行き先をそこへ。今は制作のページ -->
+  <section class="band alt">
+    <div class="wrap">
+      <h2><img src="/images/chara/akaoni.png" alt="">作ったもの</h2>
+      <p class="lead">高島の会のために作ったものを、そのまま見本にしています。</p>
+      <div class="grid4">
+        <div class="work"><img src="/images/tsukuru/site-zenkoku.jpg" alt="ホームページの見本" loading="lazy"><b>ホームページ</b><div class="btns"><a class="btn" href="/tsukuru/">これを頼む</a><a class="btn ln" href="/seminar/">自分で作る</a></div></div>
+        <div class="work"><img src="/images/tsukuru/line-menu.jpg" alt="公式LINEのメニューの見本" loading="lazy"><b>公式LINEのメニュー</b><div class="btns"><a class="btn" href="/tsukuru/">これを頼む</a><a class="btn ln" href="/seminar/">自分で作る</a></div></div>
+        <div class="work"><img src="/images/events/bodoge-cocohouse-20261212.jpg" alt="チラシの見本" loading="lazy" style="object-position:top"><b>チラシ</b><div class="btns"><a class="btn" href="/contact/">これを頼む</a><a class="btn ln" href="/seminar/">自分で作る</a></div></div>
+        <div class="work"><img src="/images/tsukuru/kouza-work.jpg" alt="講座でいっしょに作っているところ" loading="lazy"><b>講座で、いっしょに作る</b><div class="btns"><a class="btn" href="/seminar/">講座を見る</a></div></div>
+      </div>
+      <a class="more" href="/tsukuru/">制作のページを見る →</a>
+    </div>
+  </section>
+
+  <!-- ⑥ 自分でやる（本・スキル・無料の道具） -->
+  <section class="band">
+    <div class="wrap">
+      <h2><img src="/images/chara/buddha.png" alt="">自分でやる</h2>
+      <p class="lead">高島でやっているやり方を、あなたの町でも使えるように置いています。</p>
+      <div class="shelf">
+        <a href="/dougu/"><b>無料の道具</b><span>たかしまーじゃん・チラ置き・ことばみくじ ほか</span></a>
+        <a href="/ouen/"><b>こーせんの本</b><span>Kindle・紙の本</span></a>
+        <a href="/brain/banso?from=hp"><b>スキル</b><span>AIに会の準備を手伝わせる「伴走」</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑦ 今月の仏さま（季節の絵。前は最初の画面だった。月の絵が足りなければ hero1.jpg） -->
+  <section class="band alt">
+    <div class="wrap butsu">
+      <img id="butsu-img" alt="今月の仏さまの絵" width="1536" height="1024" loading="lazy">
+      <div>
+        <h2><img src="/images/chara/benzaiten.png" alt="">今月の仏さま</h2>
+        <p>季節ごとに、仏さまたちの絵を描いています。お寺の仏さまの、ちょっと身近な姿です。</p>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var HERO = {
+        10: ["banner1.jpg", "banner2.jpg", "banner3.jpg", "banner4.jpg", "banner5.jpg"],
+        11: ["banner6.jpg", "banner7.jpg", "banner8.jpg"],
+        12: ["banner9.jpg", "banner10.jpg", "banner11.jpg"]
+      };
+      var m = new Date().getMonth() + 1, list = HERO[m] || [], img = document.getElementById("butsu-img");
+      img.onerror = function () { img.onerror = null; img.src = "/images/top/hero1.jpg"; };
+      img.src = list.length ? "/images/top/" + m + "/" + list[Math.floor(Math.random() * list.length)] : "/images/top/hero1.jpg";
+    })();
+  </script>
+
+  <!-- ⑧ つくっている人。経歴3行は、こーせんが書く -->
+  <section class="band">
+    <div class="wrap me">
+      <img src="/images/top/photo/kouza.jpg" alt="こーせん" loading="lazy">
+      <div>
+        <h2>つくっている人</h2>
+        <p><b>こーせん（久我光聖）</b>　住職｜社会福祉士｜保育士</p>
+        <a class="more" href="/about/">やっている人を見る →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑨ お知らせを受け取る -->
+  <section class="band alt">
+    <div class="wrap">
+      <h2><img src="/images/chara/jizo.png" alt="">お知らせを受け取る</h2>
+      <div class="recv">
+        <div><b>公式LINE</b><p>高島の会のお知らせと、お申し込み</p><div class="qr"><a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">友だち追加</a><img src="/images/line_qr.png" alt="公式LINE友だち追加用QR" loading="lazy"></div></div>
+        <div><b>Substack</b><p>メールで届く読みもの</p><div class="qr"><a class="btn" href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る</a></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ⑩ 応援の帯（入口にはせず、どのページにも同じ1行） -->
+<div class="ouen">無料で置いている道具は、応援で続いています<a class="btn" href="/ouen/">応援する</a></div>
+
+<!-- ⑪ 下の地図 -->
+<footer class="foot">
+  <nav aria-label="そのほかのページ">
+    <a href="/events/">会に参加する</a><a href="/seminar/">講座</a><a href="/tsukuru/">制作</a><a href="/request">団体・施設の方へ</a><a href="/dougu/">道具</a><a href="/results/">実績</a><a href="/about/">やっている人</a><a href="/project/">プロジェクトについて</a><a href="/ouen/">応援・お店</a><a href="/contact/">お問い合わせ</a><a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a><a href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram ↗</a><a href="/privacy/">個人情報の扱い</a><a href="/tokushoho/">特定商取引法に基づく表記</a>
+  </nav>
+  <small>© 2025 遊べるお寺プロジェクト（滋賀県高島市）</small>
+</footer>
+
+<script>
+  (function () {
+    var ims = document.querySelectorAll("#slides img"), dots = document.getElementById("dots"), n = 0, t;
+    if (ims.length < 2) return;
+    function show(i) {
+      n = i;
+      ims.forEach(function (m, k) { m.classList.toggle("on", k === n); });
+      dots.querySelectorAll("button").forEach(function (d, k) { d.classList.toggle("on", k === n); d.setAttribute("aria-pressed", k === n); });
+    }
+    ims.forEach(function (m, k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.setAttribute("aria-label", (k + 1) + "枚目の写真");
+      b.addEventListener("click", function () { show(k); clearInterval(t); t = setInterval(next, 6000); });
+      dots.appendChild(b);
+    });
+    function next() { show((n + 1) % ims.length); }
+    show(0);
+    t = setInterval(next, 6000);
+  })();
+</script>
 </body>
 </html>
