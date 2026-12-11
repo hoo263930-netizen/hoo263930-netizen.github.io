@@ -5,404 +5,168 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>/* 古い住所（github.io）で開かれたら、新しい住所の同じページへ移す（2026年10月24日、Cloudflare Pagesへ引っ越し） */if(/\.github\.io$/.test(location.hostname)){location.replace("https://asoberu-otera.pages.dev"+location.pathname+location.search+location.hash);}</script>
   <link rel="canonical" href="https://asoberu-otera.pages.dev/tsukuru/" />
-  <title>公式LINE・ホームページづくり | 遊べるお寺プロジェクト</title>
-  <meta name="description" content="高島のお店・教室・小さな事業者のための、公式LINEとホームページづくり。会って、その場で作ります。作れるもの・流れ・料金。" />
-  <style>
-    :root{
-      --sky:#22a7ff;   /* 青の下線 */
-      --sand:#f7ce52;  /* 両脇の黄 */
-      --ink:#2b2b2b;
-      --paper:#fff;
-      --maxw:1100px;
-      --rail:16px;
-    }
-    @media (min-width:900px){ :root{ --rail:24px; } }
-
-    /* ベース（トップ/イベントと同じ） */
-    html,body{ margin:0; padding:0; color:var(--ink); line-height:1.75; font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif; }
-    body{ background:var(--sand); }
-    .container{ max-width:var(--maxw); margin:0 auto; background:var(--paper); min-height:100vh; box-shadow:0 0 6px rgba(0,0,0,.05); }
-
-    header{ background:#fff; border-bottom:2px solid var(--sand); padding:0 var(--rail); }
-    .visually-hidden{ position:absolute; left:-9999px; }
-
-    /* ナビ（共通スタイル） */
-    nav{ background:#fff; position:relative; border-bottom:2px solid var(--sand); }
-    nav::after{ content:""; position:absolute; left:0; right:0; bottom:-2px; height:3px; background:var(--sky); }
-    nav .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 var(--rail); display:flex; gap:0; justify-content:center; overflow:auto; }
-    nav a{
-      color:#333; text-decoration:none;
-      padding:18px clamp(14px,2.6vw,28px);
-      font-weight:700; font-size:clamp(18px,2.2vw,22px);
-      white-space:nowrap;
-    }
-    nav a + a{ border-left:2px solid #ddd; }
-    nav a:hover{ background:#fafafa; }
-
-    /* 本文レイアウト */
-    main{ padding:28px var(--rail) 56px; }
-    h2{ margin:.2em 0 .6em; font-size:clamp(20px,2.8vw,26px); }
-    p{ margin:.6em 0; }
-
-    /* ブロック */
-    .wrap{ max-width:var(--maxw); margin:0 auto; }
-    .block{ border:1px solid #dfe6ee; border-radius:14px; padding:18px; background:#fff; box-shadow:0 6px 18px rgba(0,0,0,.05); }
-
-    /* バッジ */
-    .badges{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 8px; }
-    .badge{ display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:#ffeaa8; color:#523e00; }
-
-    /* 画像 */
-    .media-1{ margin:10px 0; }
-    .media-1 img, .media-2 img{ width:100%; height:auto; display:block; border-radius:12px; background:#f4f7ff; border:1px solid #e9eef3; }
-    .media-1.small{ max-width:520px; }
-    .media-2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:10px 0; }
-    figure{ margin:0; }
-    figcaption{ font-size:13px; color:#5d6673; margin-top:6px; background:#fcfdff; padding:6px 8px; border-radius:8px; border:1px dashed #e6ecf7; }
-    @media (max-width:760px){ .media-2{ grid-template-columns:1fr; } .media-1.small{ max-width:100%; } }
-
-    /* ボタン */
-    .cta{ display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
-    .btn{ display:inline-block; text-decoration:none; font-weight:700; padding:.7rem 1.1rem; border-radius:999px; }
-    .btn.primary{ background:#36b37e; color:#fff; }
-    .btn.ghost{ background:#fff; color:#222; border:1px solid #ddd; }
-    .btn.dark{ background:#222; color:#fff; }
-
-    /* フッター */
-    footer{ background:#111; color:#ddd; padding:16px var(--rail); text-align:center; font-size:.9rem; }
-    footer a{ color:#fff; }
-  
-    /* ===== ナビ：項目が7つになり、中央寄せのままだと先頭が画面外へ切れて
-       スクロールでも戻れなくなるため修正（2026-08-24） ===== */
-    nav .wrap{ justify-content:flex-start; }
-    nav .wrap > :first-child{ margin-left:auto; }
-    nav .wrap > :last-child{ margin-right:auto; }
-    /* 7項目だと元の文字サイズ・余白では枠（1100px）に収まらず右が切れるため詰める */
-    nav a{ padding:18px clamp(10px,1.6vw,20px); font-size:clamp(16px,1.6vw,20px); }
-    @media (max-width:860px){
-      /* 狭い画面では横スクロールにせず、折り返して7項目すべてを見せる。
-         隠れた項目はスクロールできることに気づかれないため。 */
-      nav .wrap{ flex-wrap:wrap; justify-content:center; overflow:visible; }
-      nav .wrap > :first-child{ margin-left:0; }
-      nav .wrap > :last-child{ margin-right:0; }
-      nav a{ padding:12px 14px; font-size:16px; }
-      nav a + a{ border-left:0; }
-    }
-    @media (max-width:420px){
-      nav a{ padding:9px 8px; font-size:14px; }
-    }
-</style>
-<style>
-/* ===== メニューを5つ＋小さな2段目にした（2026-10-21） ===== */
-nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
-.subnav{ background:#fffdf3; border-bottom:1px solid #f0e3b0; }
-.subnav .subwrap{ max-width:1100px; margin:0 auto; padding:8px 12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
-.subnav a{ text-decoration:none; color:#333; font-weight:700; font-size:15px; line-height:1.4; padding:6px 14px; border-radius:999px; border:1px solid #e6d9a6; background:#fff; white-space:nowrap; }
-.subnav a[aria-current="page"]{ background:#f7ce52; border-color:#f7ce52; }
-@media (max-width:420px){ .subnav a{ font-size:14px; padding:5px 11px; } }
-</style>
-<style>
-.gal-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-@media (max-width:900px){ .gal-grid{ grid-template-columns:1fr 1fr; } }
-@media (max-width:560px){ .gal-grid{ grid-template-columns:1fr; } }
-.gal{ display:flex; flex-direction:column; border:1px solid #dfe6ee; border-radius:14px; overflow:hidden; background:#fff; color:inherit; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.05); }
-a.gal:hover{ box-shadow:0 8px 22px rgba(0,0,0,.12); }
-.gal-img{ display:block; aspect-ratio:4/3; background:#f4f7ff; overflow:hidden; }
-.gal-img img{ width:100%; height:100%; object-fit:cover; display:block; }
-.gal-img.phone img, .gal-img.paper img{ object-fit:contain; background:#f4f1e8; }
-.gal-img.icon{ display:flex; align-items:center; justify-content:center; color:#06C755; background:#f3fbf5; }
-.gal-body{ padding:12px 14px 14px; display:flex; flex-direction:column; gap:4px; }
-.gal-body .cat{ font-size:13px; font-weight:700; color:#0b6db3; }
-.gal-body .date{ font-size:13px; color:#5d6673; }
-.gal-body b{ font-size:17px; line-height:1.5; }
-.gal-body small{ font-size:14px; color:#4a5560; line-height:1.7; }
-.gal-body .go{ font-size:13px; font-weight:700; color:#2f8f5b; margin-top:4px; }
-
-section.wrap + section.wrap{ margin-top:22px; }
-.hero-catch{ font-size:clamp(22px,3.4vw,32px); font-weight:800; line-height:1.5; margin:.2em 0 .3em; }
-.nb{ display:inline-block; }
-.lead{ font-size:clamp(16px,2vw,19px); font-weight:700; }
-.worries{ list-style:none; padding:0; margin:.4em 0; display:grid; gap:8px; }
-.worries li{ background:#fff7e0; border:1px solid #f0e3b0; border-radius:10px; padding:9px 12px 9px 2.2em; position:relative; font-weight:700; }
-.worries li::before{ content:"✓"; position:absolute; left:.8em; color:#c98a00; }
-.svc-grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
-@media (max-width:980px){ .svc-grid{ grid-template-columns:repeat(3,1fr); } }
-@media (max-width:520px){ .svc-grid{ grid-template-columns:1fr 1fr; } }
-.svc{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:14px 8px; border:1px solid #dfe6ee; border-radius:14px; background:#fff; color:inherit; text-decoration:none; }
-.svc:hover{ background:#f6fbf7; }
-.svc-icon{ color:#2f8f5b; }
-.svc b{ font-size:15px; line-height:1.4; }
-.svc small{ font-size:12.5px; color:#5d6673; line-height:1.5; }
-.svc-block h3{ margin:1.1em 0 .3em; font-size:18px; }
-.svc-block h4{ margin:1em 0 .3em; font-size:16px; }
-.svc-block > h2, .svc-head{ margin:0 0 .5em; font-size:clamp(19px,2.6vw,23px); }
-.photo-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:10px 0; }
-.photo-row.one{ grid-template-columns:1fr; max-width:520px; }
-.photo-row figure{ margin:0; }
-.photo-row img{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-radius:10px; border:1px solid #e9eef3; }
-.photo-row figcaption{ font-size:13px; color:#5d6673; text-align:center; margin-top:4px; background:none; border:0; padding:0; }
-@media (max-width:560px){ .photo-row{ grid-template-columns:1fr 1fr; } .photo-row figure:last-child:nth-child(3){ grid-column:1 / -1; } }
-.tag-list{ display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:.4em 0; list-style:none; }
-.tag-list li{ background:#f6fbf7; border:1px solid #d9eedf; border-radius:999px; padding:4px 12px; font-size:14px; font-weight:700; }
-.note-box{ background:#f7f9fc; border:1px solid #e1e8f0; border-radius:10px; padding:10px 14px; margin:.8em 0; font-size:15px; }
-.price{ width:100%; border-collapse:collapse; margin:.6em 0; }
-.price th, .price td{ border-bottom:1px solid #e6ecf2; padding:10px 8px; text-align:left; vertical-align:top; }
-.price th{ width:38%; font-weight:700; color:#333; }
-.price td b{ font-size:18px; }
-.price .p-sub{ display:block; font-size:13px; color:#5d6673; }
-.price-notes{ font-size:14.5px; color:#3f4a55; padding-left:1.3em; }
-.price-notes li{ margin:.3em 0; }
-.cards3{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-@media (max-width:760px){ .cards3{ grid-template-columns:1fr; } }
-.cards3 > div{ border:1px solid #e1e8f0; border-radius:12px; padding:12px 14px; background:#fbfdff; }
-.cards3 .num{ display:inline-block; font-weight:800; color:#2f8f5b; }
-.cards3 h4{ margin:.2em 0 .3em; font-size:16px; }
-.cards3 p{ margin:0; font-size:15px; }
-.flow{ list-style:none; padding:0; margin:.4em 0; display:grid; gap:10px; counter-reset:f; }
-.flow li{ counter-increment:f; border:1px solid #e1e8f0; border-radius:12px; padding:10px 14px 10px 3.2em; position:relative; background:#fff; }
-.flow li::before{ content:counter(f); position:absolute; left:.9em; top:.7em; width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:#36b37e; color:#fff; font-weight:800; }
-.flow h4{ margin:0; font-size:16px; }
-.flow p{ margin:.1em 0 0; font-size:15px; }
-.faq details{ border:1px solid #e1e8f0; border-radius:12px; padding:10px 14px; background:#fff; margin:8px 0; }
-.faq summary{ font-weight:700; cursor:pointer; }
-.faq details p{ margin:.5em 0 0; }
-.person-mini{ display:grid; grid-template-columns:200px 1fr; gap:16px; align-items:start; }
-.person-mini img{ width:100%; height:auto; display:block; border-radius:10px; border:1px solid #e9eef3; }
-.person-mini h3{ margin:0 0 .1em; }
-.person-mini .sub{ color:#5d6673; margin:0 0 .4em; font-size:15px; }
-@media (max-width:560px){ .person-mini{ grid-template-columns:1fr; } .person-mini img{ max-width:320px; } }
-.more{ text-align:right; margin:.6em 0 0; }
-.more a{ font-weight:700; }
-#toiawase .block{ background:#f6fbf7; border-color:#cfe8d8; }
-/* 場づくりワークショップ（02の中の小さな枠。色は「03 相談にのる」の段取りのカードと同じ・2026-10-28） */
-.ws-box{ border:1px solid #e1e8f0; border-radius:12px; padding:4px 16px 14px; background:#fbfdff; margin:1em 0; }
-.ws-box ul:not(.tag-list){ padding-left:1.3em; }
-.ws-box ul:not(.tag-list) li{ margin:.3em 0; }
-@media (min-width:700px){ .svc-grid{ grid-template-columns:repeat(4,1fr); } } /* 場づくりワークショップを足して7つ＝4つと3つの2段に（7つ横並びは字が折れて読みにくい） */
-</style>
-<style>
-/* ===== 画像をちりばめた（2026-12-01・こーせん「画像がなくてわかりにくい」）。アイコンはサイトのいつもの線の絵・緑 ===== */
-.tk-hero{ margin:14px 0 8px; }
-.tk-hero img{ width:100%; height:auto; display:block; border-radius:12px; border:1px solid #e9eef3; }
-.ic{ color:#2f8f5b; display:inline-flex; }
-.ic svg{ width:40px; height:40px; }
-.cards3 .ic{ display:block; margin:2px 0 2px; }
-.make-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:.6em 0 .4em; }
-@media (max-width:760px){ .make-grid{ grid-template-columns:1fr; } }
-.make-grid figure{ margin:0; border:1px solid #dfe6ee; border-radius:12px; overflow:hidden; background:#fff; display:flex; flex-direction:column; }
-.make-grid a{ color:inherit; text-decoration:none; }
-.make-grid .shot{ display:block; aspect-ratio:4/3; background:#f4f1e8; overflow:hidden; }
-.make-grid .shot img{ width:100%; height:100%; object-fit:contain; display:block; }
-.make-grid figcaption{ font-size:14px; line-height:1.6; color:#3f4a55; padding:8px 12px 10px; margin:0; background:none; border:0; border-radius:0; }
-.make-grid figcaption b{ display:block; font-size:15px; color:#2b2b2b; }
-.make-grid .go{ font-size:13px; font-weight:700; color:#2f8f5b; }
-.howto{ display:grid; grid-template-columns:1fr 340px; gap:16px; align-items:start; }
-@media (max-width:760px){ .howto{ grid-template-columns:1fr; } }
-.howto figure img{ width:100%; height:auto; display:block; border-radius:10px; border:1px solid #e9eef3; }
-.howto figcaption{ font-size:13px; color:#5d6673; margin-top:4px; background:none; border:0; padding:0; }
-.flow li{ padding-right:4.4em; min-height:2.6em; }
-.flow li .ic{ position:absolute; right:12px; top:50%; transform:translateY(-50%); }
-.flow li .ic svg{ width:36px; height:36px; }
-.prep{ list-style:none; padding:0; margin:.5em 0; display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
-.prep li{ border:1px solid #e1e8f0; border-radius:12px; background:#fbfdff; padding:12px 10px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; font-size:15px; line-height:1.6; }
-@media (max-width:900px){ .prep{ grid-template-columns:1fr; } .prep li{ flex-direction:row; text-align:left; gap:12px; padding:10px 14px; } .prep li .ic svg{ width:34px; height:34px; } }
-/* ===== 自分でやりたい方へ（2026-12-06・重いの290の㋑）。「自分でやる／一緒に／任せる」の3つを、上の「3つの特長」と同じカードで並べる ===== */
-#jibunde .ways > div{ display:flex; flex-direction:column; gap:4px; }
-#jibunde .ways p{ font-size:15px; }
-#jibunde .ways ul{ margin:.3em 0; padding-left:1.2em; font-size:15px; }
-#jibunde .ways li{ margin:.3em 0; }
-#jibunde .ways .small{ font-size:13.5px; color:#5d6673; }
-#jibunde .ways .go{ font-size:14px; font-weight:700; margin-top:auto; padding-top:6px; }
-#jibunde .ways .go a{ color:#2f8f5b; }
-</style>
-<style>
-/* ===== フッター（2026-12-08・重いの299）。トップの「高島の会のお知らせ」の段をここへ移した ===== */
-footer.foot{ background:#f7f7f7; border-top:1px solid #eee; padding:18px var(--rail,16px) 16px; text-align:center; font-size:.9rem; color:#666; }
-.foot-news{ display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:center; align-items:center; margin:0 0 14px; }
-.foot-news b{ color:#2b2b2b; width:100%; font-size:.95rem; }
-.foot-item{ display:inline-flex; align-items:center; gap:10px; }
-.fbtn{ display:inline-block; padding:7px 20px; border-radius:999px; color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; box-shadow:0 3px 8px rgba(0,0,0,.12); }
-.fbtn.line{ background:#06C755; }
-.fbtn.insta{ background:linear-gradient(100deg,#E8853C 0%,#D14C7A 55%,#9B4BC4 100%); }
-.foot-qr{ width:84px; height:84px; background:#fff; border-radius:6px; padding:3px; box-shadow:0 1px 4px rgba(0,0,0,.12); }
-@media (max-width:700px){ .foot-qr{ display:none; } }
-.foot-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 4px; margin:0 auto 10px; max-width:760px; }
-.foot-links a{ color:#3f4a55; text-decoration:none; padding:3px 10px; border-radius:999px; border:1px solid #e3e3e3; background:#fff; font-size:.85rem; white-space:nowrap; }
-.foot-links a:hover{ background:#fffbea; }
-.foot-copy{ font-size:.85rem; }
-</style>
+  <title>制作（公式LINE・ホームページ） | 遊べるお寺プロジェクト</title>
+  <meta name="description" content="高島のお店・教室・小さな事業者のための、公式LINEとホームページづくり。会って、その場で作り、自分で直せる形でお渡しします。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <!-- 新しい見た目「生成りと墨」（2026-12-11・重いの330）。構成と文の正本＝司令塔の 45_HP/見直し（2026年12月）/ほかのページの構成と文（正本）.md。前の形は git の履歴に -->
+  <link rel="stylesheet" href="/css/v2.css">
 </head>
 <body>
-  <div class="container">
-    <header><span class="visually-hidden">遊べるお寺プロジェクト</span></header>
 
-<!-- メニュー＝入口3つ＋お問い合わせ（2026-12-08・重いの299・流れの1枚の2.。言い方はAIの仮） -->
-<nav aria-label="主なナビゲーション">
-  <div class="wrap">
-    <a href="/">ホーム</a>
+<header class="site">
+  <a class="logo" href="/">遊べるお寺プロジェクト<small>滋賀県高島市で、遊びの会をひらいています</small></a>
+  <nav class="gnav" aria-label="主なナビゲーション">
     <a href="/events/">会に参加する</a>
-    <a href="/tsukuru/" aria-current="page">講座・制作</a>
-    <a href="/request">団体・施設の方へ</a>
-    <a href="/contact/">お問い合わせ</a>
+    <a href="/tanomu/" aria-current="page">頼む</a>
+    <a href="/jibun/">自分でやる</a>
+    <a href="/mihon/">制作の見本</a>
+    <a href="/about/">やっている人</a>
+  </nav>
+  <div class="btns">
+    <a class="btn ln" href="/contact/">お問い合わせ</a>
+    <a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a>
   </div>
-</nav>
-<div class="subnav"><div class="subwrap">
-  <a href="/seminar/">講座</a>
-  <a href="/tsukuru/" aria-current="page">制作</a>
-  <a href="/dougu/">地域の道具</a>
-  <a href="/dougu/banso/">伴走</a>
-</div></div>
+</header>
 
-    <!-- 2026-11-30：ご依頼のページ（/request.html）の「04 つくる（公式LINE・ホームページ）」の段を、そのままこのページに分けた（重いタスク253）。
-         ご依頼のほかの段は、全国版HPの「ご依頼」へ移した。下の「お問い合わせ」の段は、ご依頼のページのお問い合わせの段から、制作に要るところだけ -->
-    <main>
-      <section class="wrap" id="tsukuru">
-        <div class="block svc-block">
-          <h2>つくる（公式LINE・ホームページ）</h2>
-          <p class="lead"><span class="nb">公式LINE・ホームページ、</span><span class="nb">会って、</span><span class="nb">その場で作ります</span></p>
-          <p>高島のお店・教室・小さな事業者のための、公式LINEとホームページづくりです。</p>
-          <figure class="tk-hero"><img src="/images/tsukuru/note-tsukutte.jpg" width="1280" height="670" alt="お店で、お店の方と一緒にパソコンで公式LINEを作っている絵。作って終わりにしない、自分で直せる形で渡す。1 相手のアカウントで、2 編集データごと、3 一度だけ一緒に"></figure>
-          <h4>こんなこと、ありませんか</h4>
-          <ul class="worries">
-            <li>公式LINE、作りたいけど時間がない</li>
-            <li>ホームページ、頼むと高そう</li>
-            <li>作ったあと、自分で直せるか不安</li>
-          </ul>
-          <h4>3つの特長</h4>
-          <div class="cards3">
-            <div><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 5"/></svg></span><span class="num">01</span><h4>その日に、できあがる</h4><p>お店に伺い、お話を聞きながら、その場で作ってお渡しします（公式LINEは目安2時間。ホームページは2〜3回伺います）。</p></div>
-            <div><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 42H12a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h16l8 8v8"/><path d="M28 6v8h8"/><path d="M39 27l4 4-12 12h-4v-4z"/></svg></span><span class="num">02</span><h4>自分で直せる形で渡す</h4><p>データごとお渡しし、直し方も一度いっしょにやります。あとから誰かに頼まなくてすみます。</p></div>
-            <div><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9h34v23H22l-8 7v-7H7z"/><path d="M20 16.5a4 4 0 1 1 5.6 3.7c-1 .5-1.6 1.3-1.6 2.3v.5"/><circle cx="24" cy="27" r="1" fill="currentColor"/></svg></span><span class="num">03</span><h4>「まだ決めていない」でも問い合わせできる</h4><p>作るかどうか迷っている段階でも大丈夫です。お問い合わせは無料です。</p></div>
-          </div>
-          <h4>作れるもの</h4>
-          <ul>
-            <li><b>公式LINE</b>：開設から、リッチメニュー（トーク画面の下に出るボタン）まで</li>
-            <li><b>ホームページ</b>：1ページのホームページ</li>
-          </ul>
-          <div class="make-grid">
-            <figure><span class="shot"><img src="/images/tsukuru/line-menu.jpg" width="1000" height="674" loading="lazy" alt="公式LINEのリッチメニューの例。イベント案内・インスタグラム・活動報告・講師依頼・講座・ホームページの6つのボタン"></span><figcaption><b>公式LINEのメニュー</b>トーク画面の下に出るボタン。遊べるお寺プロジェクトの公式LINE</figcaption></figure>
-            <figure><a href="https://chozenji.pages.dev/" target="_blank" rel="noopener"><span class="shot"><img src="/images/results/site-chozenji.jpg" width="562" height="1000" loading="lazy" alt="長善寺のホームページをスマホで見たところ"></span><figcaption><b>ホームページ（スマホ）</b>長善寺のホームページ <span class="go">見る →</span></figcaption></a></figure>
-            <figure><a href="https://asoberu-otera-works.pages.dev/" target="_blank" rel="noopener"><span class="shot"><img src="/images/tsukuru/site-zenkoku.jpg" width="1000" height="625" loading="lazy" alt="遊べるお寺プロジェクト 全国版のホームページをパソコンで見たところ"></span><figcaption><b>ホームページ（パソコン）</b>遊べるお寺プロジェクト 全国版 <span class="go">見る →</span></figcaption></a></figure>
-          </div>
-          <h4>作り方</h4>
-          <div class="howto">
-          <ul>
-            <li>会って、聞いて、その場で作ります</li>
-            <li>お店・団体のアカウントで作ります。こちらの手を離れても、そちらのものとして残ります</li>
-            <li>画像は、編集できるデータごとお渡しします</li>
-            <li>直し方を、その場で一度一緒にやります</li>
-          </ul>
-          <figure><img src="/images/tsukuru/kouza-work.jpg" width="1200" height="900" loading="lazy" alt="講座で、それぞれのパソコンで手を動かしている様子"><figcaption>講座で、それぞれのパソコンで手を動かしているところ</figcaption></figure>
-          </div>
-          <div class="note-box">2026年9月、地域のお店の公式LINEを、開設からメニューまで、その日のうちに作りました。<a href="https://note.com/loyal_dill1011/n/n7ce9939c689e" target="_blank" rel="noopener">そのときの様子（note）</a></div>
-          <h4>流れ</h4>
-          <ol class="flow">
-            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h36v23H20l-8 7v-7H6z"/><path d="M14 17h20M14 24h12"/></svg></span><h4>ご連絡</h4><p>公式LINE・InstagramのDM・メールから。</p></li>
-            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="10" width="34" height="30" rx="3"/><path d="M7 18h34M16 6v8M32 6v8"/><path d="M17 29l5 5 9-9"/></svg></span><h4>日程を決める</h4><p>作りたいものと、お店に伺う日を決めます。</p></li>
-            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18l4-10h26l4 10"/><path d="M7 18c0 3 2.2 5 5.4 5s5.4-2 5.4-5c0 3 2.2 5 5.4 5s5.4-2 5.4-5c0 3 2.2 5 5.4 5S41 21 41 18"/><path d="M10 23v17h28V23"/><path d="M20 40V30h8v10"/></svg></span><h4>お店でお会いする</h4><p>お話を聞きながら、中身を決めます。</p></li>
-            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="28" height="20" rx="2"/><path d="M4 36h40l-3 4H7z"/></svg></span><h4>その場で作る</h4><p>目の前で作っていきます。</p></li>
-            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M16 24l6 6 11-12"/></svg></span><h4>直し方を覚えて完成</h4><p>一度いっしょに直してみて、お渡しします。</p></li>
-          </ol>
-          <h4>当日までにご用意いただくもの</h4>
-          <p>ここがそろっていないと、当日は相談だけで終わることがあります。</p>
-          <ul class="prep">
-            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="3"/><path d="M6 14l18 13 18-13"/></svg></span><span>使うメールアドレスと、そのパスワードが分かる状態</span></li>
-            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6"/><path d="M18 12h12v9h-6l-3 3v-3h-3z"/></svg></span><span>SMS（ショートメール）が受け取れる携帯電話</span></li>
-            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="3"/><circle cx="17" cy="19" r="4"/><path d="M6 34l11-10 9 8 6-5 10 9"/></svg></span><span>お店のロゴ・写真（あれば）</span></li>
-            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="5" width="28" height="38" rx="3"/><path d="M16 14h10M16 21h10M16 28h10M31 14h1M31 21h1M31 28h1"/></svg></span><span>メニュー・値段・営業時間の一覧（紙でもメモでも）</span></li>
-            <li><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="28" height="20" rx="2"/><path d="M4 36h40l-3 4H7z"/></svg></span><span>当日、一緒に見られるパソコンかタブレット（なければこちらで用意します）</span></li>
-          </ul>
-          <h4>料金</h4>
-          <table class="price">
-            <tr><th>公式LINE</th><td><b>30,000円</b><span class="p-sub">開設・基本設定（2026年12月までのお申し込み）</span></td></tr>
-            <tr><th>＋リッチメニュー</th><td><b>5,000円</b><span class="p-sub">トーク画面の下のボタン</span></td></tr>
-            <tr><th>＋アイコン</th><td><b>5,000円</b></td></tr>
-            <tr><th>ホームページ（一緒に作る）</th><td><b>50,000円から</b><span class="p-sub">1ページから。ご自身で手を動かし、こちらが横でお教えします（2時間×3回まで）</span></td></tr>
-            <tr><th>ホームページ（おまかせ）</th><td><b>50,000円から</b><span class="p-sub">1ページから。こちらで作ってお渡しします</span></td></tr>
-            <tr><th>ホームページ（実績として紹介）</th><td><b>40,000円から</b><span class="p-sub">1ページから。こちらで作ります。活動の実績として紹介させていただける場合の料金です</span></td></tr>
-          </table>
-          <ul class="price-notes">
-            <li>ホームページは、ページ数やお買い物のページなど、中身によって値段が変わる場合があります。内容をうかがってから、お見積りをお送りします。</li>
-            <li>公式LINEは、作る日にお店で一緒に作る時間（2時間まで）を料金に含みます。2時間を超えた分は、1時間3,000円です。</li>
-            <li>作るかどうかを決める前の相談で伺う場合は、1回5,000円です。</li>
-            <li>ホームページの渡し方は、2つから選べます。Canvaで直せる形：あとからご自身でCanvaで直せます。公開は無料のアドレス（〇〇.my.canva.site）です。お店独自のアドレスにする場合は、Canvaの有料プランとドメイン代（年1,000〜3,000円ほど）が、お店側でかかります。</li>
-            <li>AIで直せる形：ページのファイル一式を、お店のアカウント（Cloudflare）に置いてお渡しします。直すときは、ChatGPTなどのAIに頼んで直します。</li>
-            <li>ホームページの直しは1回まで。文章と写真は、お店側でご用意ください。</li>
-          </ul>
-        </div>
-      </section>
+<main>
+  <!-- 正本：ほかのページの構成と文（正本）.md の G。中身・料金は前のページのまま。閉じた全国版の見本（重いの302）は外した -->
+  <section class="phead" id="tsukuru">
+    <div class="wrap">
+      <p class="crumb"><a href="/">トップ</a> ＞ <a href="/tanomu/">頼む</a> ＞ 制作</p>
+      <h1>制作（公式LINE・ホームページ）</h1>
+      <p><b>公式LINE・ホームページ、会って、その場で作ります。</b>高島のお店・教室・小さな事業者のための、公式LINEとホームページづくりです。</p>
+      <div class="btns"><a class="btn" href="#toiawase">問い合わせる</a><a class="btn ln" href="/mihon/">制作の見本を見る</a></div>
+    </div>
+  </section>
 
-      <section class="wrap" id="toiawase">
-        <h2>お問い合わせはこちらから</h2>
-        <div class="block">
-          <p>作るかどうか迷っている段階でも大丈夫です。お問い合わせは無料です。</p>
-          <div class="cta">
-            <a class="btn primary" href="https://lin.ee/ZITRIHg" target="_blank" rel="noopener">公式LINEで問い合わせる</a>
-            <a class="btn ghost" href="/contact/">お問い合わせフォーム</a>
-          </div>
-          <p>Instagramの<a href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">DM</a>、メール（<a href="mailto:hoo263930@gmail.com">hoo263930@gmail.com</a>）でも受け付けています。</p>
-        </div>
-      </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>こんなこと、ありませんか</h2>
+      <ul class="list" style="margin-top:12px">
+        <li>公式LINE、作りたいけど時間がない</li>
+        <li>ホームページ、頼むと高そう</li>
+        <li>作ったあと、自分で直せるか不安</li>
+      </ul>
+    </div>
+  </section>
 
-      <!-- 2026-12-06：自分でやりたい方へ（重いの290の㋑・相談の記録 12/6夜（4）の続き1の①・こーせん「全部★で」）。
-           数を期待する置き方ではなく、「自分でやる／一緒に／任せる」の並びと、作り方を品にしている証拠として置く。
-           伴走のボタンは高島の短いリンク（/brain/banso?from=hp）＝押された数を数えてから Brain へ。
-           公式LINEの導入スキルは、Brainに出て住所が決まったら、伴走と同じ形のリンクにする（functions/brain/[name].js の TO に1行） -->
-      <section class="wrap" id="jibunde">
-        <h2>自分でやりたい方へ</h2>
-        <div class="block">
-          <p>制作で使っている作り方は、講座とAIのスキルにもしています。</p>
-          <div class="cards3 ways">
-            <div>
-              <span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="28" height="20" rx="2"/><path d="M4 36h40l-3 4H7z"/><path d="M19 17l-3 3 3 3M29 17l3 3-3 3"/></svg></span>
-              <span class="num">自分でやる</span>
-              <h4>AIのスキル</h4>
-              <p>作り方の手順を、AIに入れて使う形にしたものです。Brainで販売しています。</p>
-              <ul>
-                <li><a href="/brain/banso?from=hp" target="_blank" rel="noopener"><b>伴走</b></a>（1,980円）：イベント・教室・地域の会を開く人のための、AIの相棒。始めるところから、チラシ、記録、次の回まで</li>
-                <li><b>公式LINEの導入スキル</b>（準備中）：公式LINEに、メニューとお知らせまで入れるスキル</li>
-              </ul>
-              <p class="small">AIの有料のプランと、パソコンが要ります。</p>
-              <p class="go"><a href="/brain/banso?from=hp" target="_blank" rel="noopener">伴走をBrainで見る ↗</a></p>
-            </div>
-            <div>
-              <span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="15" r="5"/><circle cx="32" cy="15" r="5"/><path d="M6 38v-4a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v4"/><path d="M26 30a8 8 0 0 1 4-4h4a8 8 0 0 1 8 8v4"/></svg></span>
-              <span class="num">一緒に</span>
-              <h4>講座</h4>
-              <p>高島で、少人数の講座を開いています（コミュニティサロン Wan など）。公式LINE・ホームページ・チラシ・AI秘書。それぞれのパソコンで、手を動かしながら覚えます。</p>
-              <p class="go"><a href="/seminar/">講座のページへ →</a></p>
-            </div>
-            <div>
-              <span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18l4-10h26l4 10"/><path d="M7 18c0 3 2.2 5 5.4 5s5.4-2 5.4-5c0 3 2.2 5 5.4 5s5.4-2 5.4-5c0 3 2.2 5 5.4 5S41 21 41 18"/><path d="M10 23v17h28V23"/><path d="M20 40V30h8v10"/></svg></span>
-              <span class="num">任せる</span>
-              <h4>制作</h4>
-              <p>このページの制作です。会って、その場で作り、自分で直せる形でお渡しします。公式LINE 30,000円、ホームページ 50,000円から。</p>
-              <p class="go"><a href="#toiawase">お問い合わせへ ↑</a></p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="foot">
-      <!-- フッター（2026-12-08・重いの299）：お知らせ（公式LINE・インスタ）／実績／やっている人／応援・お店／note・Substack／個人情報・特商法 -->
-      <div class="foot-news">
-        <b>高島の会のお知らせ</b>
-        <span class="foot-item"><a class="fbtn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a><img class="foot-qr" src="/images/line_qr.png" alt="公式LINE友だち追加用QR" width="84" height="84" loading="lazy" decoding="async"></span>
-        <span class="foot-item"><a class="fbtn insta" href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram</a><img class="foot-qr" src="/images/insta_qr.png" alt="Instagramフォロー用QR" width="84" height="84" loading="lazy" decoding="async"></span>
+  <section class="band alt">
+    <div class="wrap">
+      <h2>3つの特長</h2>
+      <div class="shelf" style="margin-top:18px">
+        <div class="box"><h3>01　その日に、できあがる</h3><p>お店に伺い、お話を聞きながら、その場で作ってお渡しします（公式LINEは目安2時間。ホームページは2〜3回伺います）。</p></div>
+        <div class="box"><h3>02　自分で直せる形で渡す</h3><p>データごとお渡しし、直し方も一度いっしょにやります。あとから誰かに頼まなくてすみます。</p></div>
+        <div class="box"><h3>03　「まだ決めていない」でも問い合わせできる</h3><p>作るかどうか迷っている段階でも大丈夫です。お問い合わせは無料です。</p></div>
       </div>
-      <div class="foot-links" role="navigation" aria-label="そのほかのページ">
-        <a href="/results/">実績</a>
-        <a href="/about/">やっている人</a>
-        <a href="/project/">プロジェクトについて</a>
-        <a href="/ouen/">応援・お店</a>
-        <a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a>
-        <a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a>
-        <a href="/privacy/">個人情報の扱い</a>
-        <a href="/tokushoho/">特定商取引法に基づく表記</a>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>作れるもの</h2>
+      <ul class="list" style="margin:12px 0 20px">
+        <li>公式LINE：開設から、リッチメニュー（トーク画面の下に出るボタン）まで</li>
+        <li>ホームページ：1ページのホームページ</li>
+      </ul>
+      <div class="mihon">
+        <div><img src="/images/tsukuru/line-menu.jpg" alt="公式LINEのメニューの見本" loading="lazy"><div class="in"><b>公式LINEのメニュー</b><p>トーク画面の下に出るボタン。遊べるお寺プロジェクトの公式LINE</p></div></div>
+        <div><div class="ph">ホームページの画面（撮って入れる）</div><div class="in"><b>ホームページ（スマホ）</b><p>長善寺のホームページ</p><div class="btns"><a class="btn ln" href="https://chozenji.pages.dev/" target="_blank" rel="noopener">見る ↗</a></div></div></div>
+        <div><div class="ph">写真（使える会が決まってから）</div><div class="in"><b>作り方</b><p>2026年9月、地域のお店の公式LINEを、開設からメニューまで、その日のうちに作りました。</p><div class="btns"><a class="btn ln" href="https://note.com/loyal_dill1011/n/n7ce9939c689e" target="_blank" rel="noopener">そのときの様子（note）</a></div></div></div>
       </div>
-      <div class="foot-copy">© 2025 遊べるお寺プロジェクト</div>
-    </footer>
-  </div>
+      <a class="more" href="/mihon/">ほかの見本を見る →</a>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <h2>作り方</h2>
+      <p class="lead">会って、聞いて、その場で作ります</p>
+      <ul class="list">
+        <li>お店・団体のアカウントで作ります。こちらの手を離れても、そちらのものとして残ります</li>
+        <li>画像は、編集できるデータごとお渡しします</li>
+        <li>直し方を、その場で一度一緒にやります</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>流れ</h2>
+      <ol class="steps" style="margin-top:18px">
+        <li><b>ご連絡</b>公式LINE・InstagramのDM・メールから。</li>
+        <li><b>日程を決める</b>作りたいものと、お店に伺う日を決めます。</li>
+        <li><b>お店でお会いする</b>お話を聞きながら、中身を決めます。</li>
+        <li><b>その場で作る</b>目の前で作っていきます。</li>
+        <li><b>直し方を覚えて完成</b>一度いっしょに直してみて、お渡しします。</li>
+      </ol>
+      <h3 style="margin-top:28px">当日までにご用意いただくもの</h3>
+      <p class="note">ここがそろっていないと、当日は相談だけで終わることがあります。</p>
+      <ul class="list">
+        <li>使うメールアドレスと、そのパスワードが分かる状態</li>
+        <li>SMS（ショートメール）が受け取れる携帯電話</li>
+        <li>お店のロゴ・写真（あれば）</li>
+        <li>メニュー・値段・営業時間の一覧（紙でもメモでも）</li>
+        <li>当日、一緒に見られるパソコンかタブレット（なければこちらで用意します）</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band alt" id="ryoukin">
+    <div class="wrap">
+      <h2>料金</h2>
+      <table class="tbl" style="margin-top:18px">
+        <tr><th>公式LINE</th><td>30,000円<small>開設・基本設定（2026年12月までのお申し込み）</small></td></tr>
+        <tr><th>＋リッチメニュー</th><td>5,000円<small>トーク画面の下のボタン</small></td></tr>
+        <tr><th>＋アイコン</th><td>5,000円</td></tr>
+        <tr><th>ホームページ（一緒に作る）</th><td>50,000円から<small>1ページから。ご自身で手を動かし、こちらが横でお教えします（2時間×3回まで）</small></td></tr>
+        <tr><th>ホームページ（おまかせ）</th><td>50,000円から<small>1ページから。こちらで作ってお渡しします</small></td></tr>
+        <tr><th>ホームページ（実績として紹介）</th><td>40,000円から<small>1ページから。こちらで作ります。活動の実績として紹介させていただける場合の料金です</small></td></tr>
+      </table>
+      <ul class="list note" style="margin-top:14px">
+        <li>ホームページは、ページ数やお買い物のページなど、中身によって値段が変わる場合があります。内容をうかがってから、お見積りをお送りします。</li>
+        <li>公式LINEは、作る日にお店で一緒に作る時間（2時間まで）を料金に含みます。2時間を超えた分は、1時間3,000円です。</li>
+        <li>作るかどうかを決める前の相談で伺う場合は、1回5,000円です。</li>
+        <li>ホームページの渡し方は、2つから選べます。Canvaで直せる形：あとからご自身でCanvaで直せます。公開は無料のアドレス（〇〇.my.canva.site）です。お店独自のアドレスにする場合は、Canvaの有料プランとドメイン代（年1,000〜3,000円ほど）が、お店側でかかります。AIで直せる形：ページのファイル一式を、お店のアカウント（Cloudflare）に置いてお渡しします。直すときは、ChatGPTなどのAIに頼んで直します。</li>
+        <li>ホームページの直しは1回まで。文章と写真は、お店側でご用意ください。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="toiawase">
+    <div class="wrap">
+      <h2>お問い合わせ</h2>
+      <p class="lead">作るかどうか迷っている段階でも大丈夫です。お問い合わせは無料です。</p>
+      <div class="btns">
+        <a class="btn line" href="https://lin.ee/ZITRIHg" target="_blank" rel="noopener">公式LINEで問い合わせる</a>
+        <a class="btn" href="/contact/">お問い合わせフォーム</a>
+      </div>
+      <p class="note" style="margin-top:12px">Instagramの<a href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">DM</a>、メール（<a href="mailto:hoo263930@gmail.com">hoo263930@gmail.com</a>）でも受け付けています。</p>
+    </div>
+  </section>
+
+  <section class="band alt" id="jibunde">
+    <div class="wrap">
+      <h2>自分でやりたい方へ</h2>
+      <p class="lead">制作で使っている作り方は、講座とAIのスキルにもしています。</p>
+      <div class="shelf">
+        <a href="/jibun/#skill"><b>AIのスキル</b><span>伴走（1,980円・Brain）。公式LINEの導入スキルは準備中。AIの有料のプランと、パソコンが要ります</span></a>
+        <a href="/seminar/"><b>講座</b><span>公式LINE・ホームページ・チラシ・AI秘書。それぞれのパソコンで、手を動かしながら覚えます</span></a>
+        <a href="#toiawase"><b>任せる（制作）</b><span>このページの制作です。公式LINE 30,000円、ホームページ 50,000円から</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 応援の帯（入口にはせず、どのページにも同じ1行） -->
+<div class="ouen">無料で置いている道具は、応援で続いています<a class="btn" href="/ouen/">応援する</a></div>
+
+<footer class="foot">
+  <nav aria-label="そのほかのページ">
+    <a href="/events/">会に参加する</a><a href="/tanomu/">頼む</a><a href="/jibun/">自分でやる</a><a href="/mihon/">制作の見本</a><a href="/seminar/">講座</a><a href="/tsukuru/">制作</a><a href="/request">団体・施設の方へ</a><a href="/consult/">個別相談</a><a href="/dougu/">地域の道具</a><a href="/results/">実績</a><a href="/about/">やっている人</a><a href="/project/">プロジェクトについて</a><a href="/ouen/">応援する</a><a href="/contact/">お問い合わせ</a><a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a><a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a><a href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram ↗</a><a href="/privacy/">個人情報の扱い</a><a href="/tokushoho/">特定商取引法に基づく表記</a>
+  </nav>
+  <small>© 2025 遊べるお寺プロジェクト（滋賀県高島市）</small>
+</footer>
 </body>
 </html>

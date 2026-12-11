@@ -6,478 +6,175 @@
   <script>/* 古い住所（github.io）で開かれたら、新しい住所の同じページへ移す（2026年10月24日、Cloudflare Pagesへ引っ越し） */if(/\.github\.io$/.test(location.hostname)){location.replace("https://asoberu-otera.pages.dev"+location.pathname+location.search+location.hash);}</script>
   <link rel="canonical" href="https://asoberu-otera.pages.dev/request" />
   <title>団体・施設の方へ（研修・講演のご依頼） | 遊べるお寺プロジェクト</title>
-  <meta name="description" content="施設・社協・行政・公民館・お寺・会社の方へ。研修・講演・出張、場づくりワークショップ、たかしまーじゃんの講習、チラ置き。高島での実績、講師（住職・社会福祉士・保育士）、料金の目安、ご依頼の流れ、よくある質問。来年度の計画の段階からご相談ください。" />
-  <style>
-    :root{
-      --sky:#22a7ff;   /* 青の下線 */
-      --sand:#f7ce52;  /* 両脇の黄 */
-      --ink:#2b2b2b;
-      --paper:#fff;
-      --maxw:1100px;
-      --rail:16px;
-    }
-    @media (min-width:900px){ :root{ --rail:24px; } }
-
-    /* ベース（トップ/イベントと同じ） */
-    html,body{ margin:0; padding:0; color:var(--ink); line-height:1.75; font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif; }
-    body{ background:var(--sand); }
-    .container{ max-width:var(--maxw); margin:0 auto; background:var(--paper); min-height:100vh; box-shadow:0 0 6px rgba(0,0,0,.05); }
-
-    header{ background:#fff; border-bottom:2px solid var(--sand); padding:0 var(--rail); }
-    .visually-hidden{ position:absolute; left:-9999px; }
-
-    /* ナビ（共通スタイル） */
-    nav{ background:#fff; position:relative; border-bottom:2px solid var(--sand); }
-    nav::after{ content:""; position:absolute; left:0; right:0; bottom:-2px; height:3px; background:var(--sky); }
-    nav .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 var(--rail); display:flex; gap:0; justify-content:center; overflow:auto; }
-    nav a{
-      color:#333; text-decoration:none;
-      padding:18px clamp(14px,2.6vw,28px);
-      font-weight:700; font-size:clamp(18px,2.2vw,22px);
-      white-space:nowrap;
-    }
-    nav a + a{ border-left:2px solid #ddd; }
-    nav a:hover{ background:#fafafa; }
-
-    /* 本文レイアウト */
-    main{ padding:28px var(--rail) 56px; }
-    h2{ margin:.2em 0 .6em; font-size:clamp(20px,2.8vw,26px); }
-    p{ margin:.6em 0; }
-
-    /* ブロック */
-    .wrap{ max-width:var(--maxw); margin:0 auto; }
-    .block{ border:1px solid #dfe6ee; border-radius:14px; padding:18px; background:#fff; box-shadow:0 6px 18px rgba(0,0,0,.05); }
-
-    /* バッジ */
-    .badges{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 8px; }
-    .badge{ display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:#ffeaa8; color:#523e00; }
-
-    /* 画像 */
-    .media-1{ margin:10px 0; }
-    .media-1 img, .media-2 img{ width:100%; height:auto; display:block; border-radius:12px; background:#f4f7ff; border:1px solid #e9eef3; }
-    .media-1.small{ max-width:520px; }
-    .media-2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:10px 0; }
-    figure{ margin:0; }
-    figcaption{ font-size:13px; color:#5d6673; margin-top:6px; background:#fcfdff; padding:6px 8px; border-radius:8px; border:1px dashed #e6ecf7; }
-    @media (max-width:760px){ .media-2{ grid-template-columns:1fr; } .media-1.small{ max-width:100%; } }
-
-    /* ボタン */
-    .cta{ display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
-    .btn{ display:inline-block; text-decoration:none; font-weight:700; padding:.7rem 1.1rem; border-radius:999px; }
-    .btn.primary{ background:#36b37e; color:#fff; }
-    .btn.ghost{ background:#fff; color:#222; border:1px solid #ddd; }
-    .btn.dark{ background:#222; color:#fff; }
-
-    /* フッター */
-    footer{ background:#111; color:#ddd; padding:16px var(--rail); text-align:center; font-size:.9rem; }
-    footer a{ color:#fff; }
-  
-    /* ===== ナビ：項目が7つになり、中央寄せのままだと先頭が画面外へ切れて
-       スクロールでも戻れなくなるため修正（2026-08-24） ===== */
-    nav .wrap{ justify-content:flex-start; }
-    nav .wrap > :first-child{ margin-left:auto; }
-    nav .wrap > :last-child{ margin-right:auto; }
-    /* 7項目だと元の文字サイズ・余白では枠（1100px）に収まらず右が切れるため詰める */
-    nav a{ padding:18px clamp(10px,1.6vw,20px); font-size:clamp(16px,1.6vw,20px); }
-    @media (max-width:860px){
-      /* 狭い画面では横スクロールにせず、折り返して7項目すべてを見せる。
-         隠れた項目はスクロールできることに気づかれないため。 */
-      nav .wrap{ flex-wrap:wrap; justify-content:center; overflow:visible; }
-      nav .wrap > :first-child{ margin-left:0; }
-      nav .wrap > :last-child{ margin-right:0; }
-      nav a{ padding:12px 14px; font-size:16px; }
-      nav a + a{ border-left:0; }
-    }
-    @media (max-width:420px){
-      nav a{ padding:9px 8px; font-size:14px; }
-    }
-</style>
-<style>
-/* ===== メニューを5つ＋小さな2段目にした（2026-10-21） ===== */
-nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
-.subnav{ background:#fffdf3; border-bottom:1px solid #f0e3b0; }
-.subnav .subwrap{ max-width:1100px; margin:0 auto; padding:8px 12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
-.subnav a{ text-decoration:none; color:#333; font-weight:700; font-size:15px; line-height:1.4; padding:6px 14px; border-radius:999px; border:1px solid #e6d9a6; background:#fff; white-space:nowrap; }
-.subnav a[aria-current="page"]{ background:#f7ce52; border-color:#f7ce52; }
-@media (max-width:420px){ .subnav a{ font-size:14px; padding:5px 11px; } }
-</style>
-<style>
-.gal-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-@media (max-width:900px){ .gal-grid{ grid-template-columns:1fr 1fr; } }
-@media (max-width:560px){ .gal-grid{ grid-template-columns:1fr; } }
-.gal{ display:flex; flex-direction:column; border:1px solid #dfe6ee; border-radius:14px; overflow:hidden; background:#fff; color:inherit; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.05); }
-a.gal:hover{ box-shadow:0 8px 22px rgba(0,0,0,.12); }
-.gal-img{ display:block; aspect-ratio:4/3; background:#f4f7ff; overflow:hidden; }
-.gal-img img{ width:100%; height:100%; object-fit:cover; display:block; }
-.gal-img.phone img, .gal-img.paper img{ object-fit:contain; background:#f4f1e8; }
-.gal-img.icon{ display:flex; align-items:center; justify-content:center; color:#06C755; background:#f3fbf5; }
-.gal-body{ padding:12px 14px 14px; display:flex; flex-direction:column; gap:4px; }
-.gal-body .cat{ font-size:13px; font-weight:700; color:#0b6db3; }
-.gal-body .date{ font-size:13px; color:#5d6673; }
-.gal-body b{ font-size:17px; line-height:1.5; }
-.gal-body small{ font-size:14px; color:#4a5560; line-height:1.7; }
-.gal-body .go{ font-size:13px; font-weight:700; color:#2f8f5b; margin-top:4px; }
-
-section.wrap + section.wrap{ margin-top:22px; }
-.hero-catch{ font-size:clamp(22px,3.4vw,32px); font-weight:800; line-height:1.5; margin:.2em 0 .3em; }
-.nb{ display:inline-block; }
-.lead{ font-size:clamp(16px,2vw,19px); font-weight:700; }
-.worries{ list-style:none; padding:0; margin:.4em 0; display:grid; gap:8px; }
-.worries li{ background:#fff7e0; border:1px solid #f0e3b0; border-radius:10px; padding:9px 12px 9px 2.2em; position:relative; font-weight:700; }
-.worries li::before{ content:"✓"; position:absolute; left:.8em; color:#c98a00; }
-.svc-grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
-@media (max-width:980px){ .svc-grid{ grid-template-columns:repeat(3,1fr); } }
-@media (max-width:520px){ .svc-grid{ grid-template-columns:1fr 1fr; } }
-.svc{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:14px 8px; border:1px solid #dfe6ee; border-radius:14px; background:#fff; color:inherit; text-decoration:none; }
-.svc:hover{ background:#f6fbf7; }
-.svc-icon{ color:#2f8f5b; }
-.svc b{ font-size:15px; line-height:1.4; }
-.svc small{ font-size:12.5px; color:#5d6673; line-height:1.5; }
-.svc-block h3{ margin:1.1em 0 .3em; font-size:18px; }
-.svc-block h4{ margin:1em 0 .3em; font-size:16px; }
-.svc-block > h2, .svc-head{ margin:0 0 .5em; font-size:clamp(19px,2.6vw,23px); }
-.photo-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:10px 0; }
-.photo-row.one{ grid-template-columns:1fr; max-width:520px; }
-.photo-row figure{ margin:0; }
-.photo-row img{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-radius:10px; border:1px solid #e9eef3; }
-.photo-row figcaption{ font-size:13px; color:#5d6673; text-align:center; margin-top:4px; background:none; border:0; padding:0; }
-@media (max-width:560px){ .photo-row{ grid-template-columns:1fr 1fr; } .photo-row figure:last-child:nth-child(3){ grid-column:1 / -1; } }
-.tag-list{ display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:.4em 0; list-style:none; }
-.tag-list li{ background:#f6fbf7; border:1px solid #d9eedf; border-radius:999px; padding:4px 12px; font-size:14px; font-weight:700; }
-.note-box{ background:#f7f9fc; border:1px solid #e1e8f0; border-radius:10px; padding:10px 14px; margin:.8em 0; font-size:15px; }
-.price{ width:100%; border-collapse:collapse; margin:.6em 0; }
-.price th, .price td{ border-bottom:1px solid #e6ecf2; padding:10px 8px; text-align:left; vertical-align:top; }
-.price th{ width:38%; font-weight:700; color:#333; }
-.price td b{ font-size:18px; }
-.price .p-sub{ display:block; font-size:13px; color:#5d6673; }
-.price-notes{ font-size:14.5px; color:#3f4a55; padding-left:1.3em; }
-.price-notes li{ margin:.3em 0; }
-.cards3{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-@media (max-width:760px){ .cards3{ grid-template-columns:1fr; } }
-.cards3 > div{ border:1px solid #e1e8f0; border-radius:12px; padding:12px 14px; background:#fbfdff; }
-.cards3 .num{ display:inline-block; font-weight:800; color:#2f8f5b; }
-.cards3 h4{ margin:.2em 0 .3em; font-size:16px; }
-.cards3 p{ margin:0; font-size:15px; }
-.flow{ list-style:none; padding:0; margin:.4em 0; display:grid; gap:10px; counter-reset:f; }
-.flow li{ counter-increment:f; border:1px solid #e1e8f0; border-radius:12px; padding:10px 14px 10px 3.2em; position:relative; background:#fff; }
-.flow li::before{ content:counter(f); position:absolute; left:.9em; top:.7em; width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:#36b37e; color:#fff; font-weight:800; }
-.flow h4{ margin:0; font-size:16px; }
-.flow p{ margin:.1em 0 0; font-size:15px; }
-.faq details{ border:1px solid #e1e8f0; border-radius:12px; padding:10px 14px; background:#fff; margin:8px 0; }
-.faq summary{ font-weight:700; cursor:pointer; }
-.faq details p{ margin:.5em 0 0; }
-.person-mini{ display:grid; grid-template-columns:200px 1fr; gap:16px; align-items:start; }
-.person-mini img{ width:100%; height:auto; display:block; border-radius:10px; border:1px solid #e9eef3; }
-.person-mini h3{ margin:0 0 .1em; }
-.person-mini .sub{ color:#5d6673; margin:0 0 .4em; font-size:15px; }
-@media (max-width:560px){ .person-mini{ grid-template-columns:1fr; } .person-mini img{ max-width:320px; } }
-.more{ text-align:right; margin:.6em 0 0; }
-.more a{ font-weight:700; }
-#toiawase .block{ background:#f6fbf7; border-color:#cfe8d8; }
-/* 場づくりワークショップ（02の中の小さな枠。色は「03 相談にのる」の段取りのカードと同じ・2026-10-28） */
-.ws-box{ border:1px solid #e1e8f0; border-radius:12px; padding:4px 16px 14px; background:#fbfdff; margin:1em 0; }
-.ws-box ul:not(.tag-list){ padding-left:1.3em; }
-.ws-box ul:not(.tag-list) li{ margin:.3em 0; }
-@media (min-width:700px){ .svc-grid{ grid-template-columns:repeat(4,1fr); } } /* 場づくりワークショップを足して7つ＝4つと3つの2段に（7つ横並びは字が折れて読みにくい） */
-</style>
-<style>
-/* ===== 画像をちりばめた（2026-12-01・こーせん「画像がなくてわかりにくい」）。アイコンはサイトのいつもの線の絵・緑 ===== */
-.tk-hero{ margin:14px 0 8px; }
-.tk-hero img{ width:100%; height:auto; display:block; border-radius:12px; border:1px solid #e9eef3; }
-.ic{ color:#2f8f5b; display:inline-flex; }
-.ic svg{ width:40px; height:40px; }
-.cards3 .ic{ display:block; margin:2px 0 2px; }
-.make-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:.6em 0 .4em; }
-@media (max-width:760px){ .make-grid{ grid-template-columns:1fr; } }
-.make-grid figure{ margin:0; border:1px solid #dfe6ee; border-radius:12px; overflow:hidden; background:#fff; display:flex; flex-direction:column; }
-.make-grid a{ color:inherit; text-decoration:none; }
-.make-grid .shot{ display:block; aspect-ratio:4/3; background:#f4f1e8; overflow:hidden; }
-.make-grid .shot img{ width:100%; height:100%; object-fit:contain; display:block; }
-.make-grid figcaption{ font-size:14px; line-height:1.6; color:#3f4a55; padding:8px 12px 10px; margin:0; background:none; border:0; border-radius:0; }
-.make-grid figcaption b{ display:block; font-size:15px; color:#2b2b2b; }
-.make-grid .go{ font-size:13px; font-weight:700; color:#2f8f5b; }
-.howto{ display:grid; grid-template-columns:1fr 340px; gap:16px; align-items:start; }
-@media (max-width:760px){ .howto{ grid-template-columns:1fr; } }
-.howto figure img{ width:100%; height:auto; display:block; border-radius:10px; border:1px solid #e9eef3; }
-.howto figcaption{ font-size:13px; color:#5d6673; margin-top:4px; background:none; border:0; padding:0; }
-.flow li{ padding-right:4.4em; min-height:2.6em; }
-.flow li .ic{ position:absolute; right:12px; top:50%; transform:translateY(-50%); }
-.flow li .ic svg{ width:36px; height:36px; }
-.prep{ list-style:none; padding:0; margin:.5em 0; display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
-.prep li{ border:1px solid #e1e8f0; border-radius:12px; background:#fbfdff; padding:12px 10px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; font-size:15px; line-height:1.6; }
-@media (max-width:900px){ .prep{ grid-template-columns:1fr; } .prep li{ flex-direction:row; text-align:left; gap:12px; padding:10px 14px; } .prep li .ic svg{ width:34px; height:34px; } }
-</style>
-  <!-- 2026-12-02：ご依頼のページを、高島のサイトに戻した（重いの275・K135・こーせん「高島のページにもあったほうがいい。実績ものせたやつを」→「1で戻す」→「★のままで作って」）。
-       11/30〜12/2は、このページが全国版のご依頼へ送るだけのページだった（git の履歴）。紙3「2027年度に、一緒にできること」のQRは /request を指している。
-       #tsukuru（全国版のご依頼の「くわしくは高島のサイトへ」・9/30の紙のチラシのQR）は、今までどおり /tsukuru/ へ。#soudan は全国版の学ぶ・相談するへ。
-       #hiraku・#tsuzuku・#bazukuri・#toiawase は、このページの中の段に着く。
-       2026-12-08：題を「団体・施設の方へ」に広げた（重いの299・流れの1枚の2.の③＝講師の1枚と同じ中身・こーせん「全部★で」）。
-       全国版のご依頼（/irai/）の中身（講演・場づくりワークショップ・よくある質問）をここへ移した。
-       全国版のご依頼の #komari・#ws・#koshu・#chiraoki・#kenshu・#koen・#faq・#form で来ても、このページの同じ段に着く。
-       #soudan は、全国版の学ぶ・相談するではなく、高島のお問い合わせの個別相談へ。 -->
-  <script>
-    (function () {
-      var MAP = {
-        "#tsukuru": "/tsukuru/",
-        "#soudan": "/contact/#soudan"
-      };
-      if (MAP[location.hash]) location.replace(MAP[location.hash]);
-    })();
-  </script>
-<style>
-/* ===== ご依頼（高島の団体・施設の方へ）だけの形（2026-12-02） ===== */
-.irai-hero{ display:grid; grid-template-columns:1fr 340px; gap:16px; align-items:center; }
-@media (max-width:760px){ .irai-hero{ grid-template-columns:1fr; } }
-.irai-hero figure{ margin:0; }
-.irai-hero img{ width:100%; height:auto; display:block; border-radius:12px; border:1px solid #e9eef3; }
-.next-year{ background:#fff7e0; border:1px solid #f0e3b0; border-radius:12px; padding:12px 16px; margin:1em 0 .4em; }
-.next-year b{ display:block; font-size:17px; margin-bottom:.2em; }
-.next-year p{ margin:0; }
-.count-box{ display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; background:#f6fbf7; border:1px solid #cfe8d8; border-radius:12px; padding:10px 16px; margin:.4em 0 .8em; }
-.count-box .num{ font-size:clamp(20px,3vw,26px); font-weight:800; color:#2f8f5b; }
-.count-box .sub{ font-size:13px; color:#5d6673; }
-.make-grid .shot img{ object-fit:cover; }
-.jisseki-list{ list-style:none; padding:0; margin:.6em 0; display:grid; gap:6px; }
-.jisseki-list li{ border-left:4px solid #36b37e; background:#fbfdff; padding:6px 12px; border-radius:0 8px 8px 0; font-size:15.5px; }
-.jisseki-list .when{ display:inline-block; min-width:7.5em; font-weight:700; color:#3f4a55; }
-.cards2{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
-@media (max-width:760px){ .cards2{ grid-template-columns:1fr; } }
-.cards2 > div{ border:1px solid #e1e8f0; border-radius:12px; padding:12px 14px; background:#fbfdff; }
-.cards2 h3{ margin:.1em 0 .3em; font-size:17px; }
-.cards2 p{ margin:0; font-size:15px; }
-.cards2 .for{ font-size:13.5px; color:#5d6673; margin-top:.4em; }
-.small-links{ font-size:14.5px; color:#3f4a55; }
-.small-links li{ margin:.3em 0; }
-.anchor{ display:block; position:relative; top:-10px; visibility:hidden; }
-/* 2026-12-02 夕方：講師について・お受けできる形・年度ごとの一覧へ（重いの278） */
-.more{ margin:.2em 0 .6em; }
-.more a{ font-weight:700; color:#0b6db3; }
-.koushi-name{ display:flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline; margin:.2em 0 .4em; }
-.koushi-name b{ font-size:19px; }
-.koushi-name span{ font-size:14.5px; color:#3f4a55; }
-.koushi-list{ margin:.2em 0 .6em; padding-left:1.3em; }
-.koushi-list li{ margin:.15em 0; }
-.katachi{ border:1px solid #cfe0ee; background:#f5faff; border-radius:12px; padding:10px 16px; margin:14px 0 0; }
-.katachi b{ display:block; font-size:16.5px; margin-bottom:.2em; }
-.katachi p{ margin:.2em 0; font-size:15px; }
-</style>
-<style>
-/* ===== フッター（2026-12-08・重いの299）。トップの「高島の会のお知らせ」の段をここへ移した ===== */
-footer.foot{ background:#f7f7f7; border-top:1px solid #eee; padding:18px var(--rail,16px) 16px; text-align:center; font-size:.9rem; color:#666; }
-.foot-news{ display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:center; align-items:center; margin:0 0 14px; }
-.foot-news b{ color:#2b2b2b; width:100%; font-size:.95rem; }
-.foot-item{ display:inline-flex; align-items:center; gap:10px; }
-.fbtn{ display:inline-block; padding:7px 20px; border-radius:999px; color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; box-shadow:0 3px 8px rgba(0,0,0,.12); }
-.fbtn.line{ background:#06C755; }
-.fbtn.insta{ background:linear-gradient(100deg,#E8853C 0%,#D14C7A 55%,#9B4BC4 100%); }
-.foot-qr{ width:84px; height:84px; background:#fff; border-radius:6px; padding:3px; box-shadow:0 1px 4px rgba(0,0,0,.12); }
-@media (max-width:700px){ .foot-qr{ display:none; } }
-.foot-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 4px; margin:0 auto 10px; max-width:760px; }
-.foot-links a{ color:#3f4a55; text-decoration:none; padding:3px 10px; border-radius:999px; border:1px solid #e3e3e3; background:#fff; font-size:.85rem; white-space:nowrap; }
-.foot-links a:hover{ background:#fffbea; }
-.foot-copy{ font-size:.85rem; }
-</style>
+  <meta name="description" content="健康麻雀・講座・座禅・子どもの遊びで場をひらいている、滋賀県高島市の住職です。施設・社協・行政・公民館・お寺・会社の方へ、研修・講演・出張で伺います。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <!-- 新しい見た目「生成りと墨」（2026-12-11・重いの330）。構成と文の正本＝司令塔の 45_HP/見直し（2026年12月）/ほかのページの構成と文（正本）.md。前の形は git の履歴に -->
+  <link rel="stylesheet" href="/css/v2.css">
 </head>
 <body>
-  <div class="container">
-    <header><span class="visually-hidden">遊べるお寺プロジェクト</span></header>
 
-<!-- メニュー＝入口3つ＋お問い合わせ（2026-12-08・重いの299・流れの1枚の2.。言い方はAIの仮） -->
-<nav aria-label="主なナビゲーション">
-  <div class="wrap">
-    <a href="/">ホーム</a>
+<header class="site">
+  <a class="logo" href="/">遊べるお寺プロジェクト<small>滋賀県高島市で、遊びの会をひらいています</small></a>
+  <nav class="gnav" aria-label="主なナビゲーション">
     <a href="/events/">会に参加する</a>
-    <a href="/tsukuru/">講座・制作</a>
-    <a href="/request" aria-current="page">団体・施設の方へ</a>
-    <a href="/contact/">お問い合わせ</a>
+    <a href="/tanomu/" aria-current="page">頼む</a>
+    <a href="/jibun/">自分でやる</a>
+    <a href="/mihon/">制作の見本</a>
+    <a href="/about/">やっている人</a>
+  </nav>
+  <div class="btns">
+    <a class="btn ln" href="/contact/">お問い合わせ</a>
+    <a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a>
   </div>
-</nav>
+</header>
 
-    <main>
-      <section class="wrap" id="irai">
-        <span class="anchor" id="komari"></span>
-        <div class="block svc-block">
-          <h2>団体・施設の方へ</h2>
-          <div class="irai-hero">
-            <div>
-              <p class="lead"><span class="nb">高島で回している会を、</span><span class="nb">あなたの場所でも</span></p>
-              <p>健康麻雀・講座・座禅・子どもの遊びで場をひらいている、滋賀県高島市の住職です。施設・社協・行政・公民館・お寺・会社の方へ、研修・講演・出張で伺います。1回の催しで終わらせず、担い手の方が自分たちで回せる形まで、一緒に考えます。</p>
-            </div>
-            <figure><img src="/images/request/seminar-lecture.jpg" width="1200" height="900" alt="講座の様子"></figure>
-          </div>
-          <div class="next-year">
-            <b>来年度の講座や行事を考えている段階から、ご相談ください</b>
-            <p>内容も日にちも決まっていなくて大丈夫です。お問い合わせは無料です。</p>
-          </div>
-          <div class="cta">
-            <a class="btn primary" href="#toiawase">相談する</a>
-            <a class="btn ghost" href="#jisseki">高島での実績を見る</a>
-          </div>
-        </div>
-      </section>
+<main>
+  <!-- 正本：ほかのページの構成と文（正本）.md の H。中身・料金は前のページのまま。
+       写真の枠は、使える会が決まるまで灰色の置き場（K310） -->
+  <section class="phead" id="irai">
+    <span id="komari"></span>
+    <div class="wrap">
+      <p class="crumb"><a href="/">トップ</a> ＞ <a href="/tanomu/">頼む</a> ＞ 団体・施設の方へ</p>
+      <h1>団体・施設の方へ</h1>
+      <p>健康麻雀・講座・座禅・子どもの遊びで場をひらいている、滋賀県高島市の住職です。施設・社協・行政・公民館・お寺・会社の方へ、研修・講演・出張で伺います。1回の催しで終わらせず、担い手の方が自分たちで回せる形まで、一緒に考えます。</p>
+      <p style="margin-top:12px"><b>来年度の講座や行事を考えている段階から、ご相談ください。</b>内容も日にちも決まっていなくて大丈夫です。お問い合わせは無料です。</p>
+      <div class="btns"><a class="btn" href="#toiawase">相談する</a><a class="btn ln" href="#jisseki">高島での実績を見る</a></div>
+    </div>
+  </section>
 
-      <section class="wrap" id="jisseki">
-        <h2>高島での実績</h2>
-        <div class="block">
-          <div class="count-box"><span>2026年に高島で開いた会</span><span class="num">49回以上・のべ280人以上</span><span class="sub">2026年11月末。記録で日付が分かる回だけを数えています</span></div>
-          <h3>呼ばれて・一緒にひらいた会</h3>
-          <div class="make-grid">
-            <figure><span class="shot"><img src="/images/request/mahjong-play.jpg" loading="lazy" alt="公民館の健康麻雀講座（全5回）"></span><figcaption><b>公民館の健康麻雀講座（全5回）</b>市の広報での募集に、定員8名のところ40名以上の申し込み。12名に広げてひらき、いまも会場を移して月2回の講座として続いています（2026年）</figcaption></figure>
-            <figure><span class="shot"><img src="/images/results/nazotoki-kominkan.jpg" width="720" height="542" loading="lazy" alt="公民館の、子ども向け謎解き脱出ゲーム"></span><figcaption><b>公民館の、子ども向け謎解き</b>市と共催。定員30名に29名。中学生のボランティア8名と一緒に運営しました（2026年2月）</figcaption></figure>
-            <figure><span class="shot"><img src="/images/request/zazen-kids.jpg" width="1200" height="675" loading="lazy" alt="学童での座禅"></span><figcaption><b>学童での座禅</b>約90人の子どもを、20人弱ずつ5つの組に分けて（2025年8月）</figcaption></figure>
-          </div>
-          <ul class="jisseki-list">
-            <li><span class="when">2026年11月〜</span>市の施設と共催の健康麻雀講座（全8回・12名）。2027年1月から第2弾（全8回）</li>
-            <li><span class="when">2026年11月</span>地域のフェスタ（子ども・市民活動・福祉）に、たかしまーじゃんで出展</li>
-            <li><span class="when">2026年10月</span>団体の職員向けの公式LINE研修</li>
-            <li><span class="when">2026年6月</span>市の事業の謎解きイベント（委託を受けた団体から、企画・実施を担当）</li>
-          </ul>
-          <p class="more"><a href="/results/">年度ごとの実績の一覧を見る →</a></p>
-          <p class="small-links">お名前を出すのは、相手の方のOKのあとにします。</p>
-        </div>
-      </section>
+  <section class="band" id="jisseki">
+    <div class="wrap">
+      <h2>高島での実績</h2>
+      <!-- 今の本番は「49回以上・のべ280人以上」。9/1の決まり（人数の合計は出さない）とぶつかるので空欄にした。数は、こーせんが入れる -->
+      <p class="lead">2026年に高島で開いた会：<span class="blank">【空欄：こーせんが入れる】</span></p>
+      <h3>呼ばれて・一緒にひらいた会</h3>
+      <div class="mihon" style="margin-top:14px">
+        <div><div class="ph">写真（使える会が決まってから）</div><div class="in"><b>公民館の健康麻雀講座（全5回）</b><p>市の広報での募集に、定員8名のところ40名以上の申し込み。12名に広げてひらき、いまも会場を移して月2回の講座として続いています（2026年）</p></div></div>
+        <div><div class="ph">写真（使える会が決まってから）</div><div class="in"><b>公民館の、子ども向け謎解き</b><p>市と共催。定員30名に29名。中学生のボランティア8名と一緒に運営しました（2026年2月）</p></div></div>
+        <div><div class="ph">写真（使える会が決まってから）</div><div class="in"><b>学童での座禅</b><p>約90人の子どもを、20人弱ずつ5つの組に分けて（2025年8月）</p></div></div>
+      </div>
+      <table class="tbl" style="margin-top:20px">
+        <tr><th>2026年11月〜</th><td>市の施設と共催の健康麻雀講座（全8回・12名）。2027年1月から第2弾（全8回）</td></tr>
+        <tr><th>2026年11月</th><td>地域のフェスタ（子ども・市民活動・福祉）に、たかしまーじゃんで出展</td></tr>
+        <tr><th>2026年10月</th><td>団体の職員向けの公式LINE研修</td></tr>
+        <tr><th>2026年6月</th><td>市の事業の謎解きイベント（委託を受けた団体から、企画・実施を担当）</td></tr>
+      </table>
+      <a class="more" href="/results/">年度ごとの実績の一覧を見る →</a>
+      <p class="note">お名前を出すのは、相手の方のOKのあとにします。</p>
+    </div>
+  </section>
 
-      <section class="wrap" id="koushi">
+  <section class="band alt" id="koushi">
+    <div class="wrap me">
+      <div class="ph" style="width:180px;height:180px;aspect-ratio:auto;border-radius:50%">講師の写真</div>
+      <div>
         <h2>講師について</h2>
-        <div class="block">
-          <p class="koushi-name"><b>久我 光聖（こーせん）</b><span>住職・社会福祉士・保育士（滋賀県高島市）</span></p>
-          <ul class="koushi-list">
-            <li>曹洞宗の僧侶。永平寺で4年半、修行</li>
-            <li>保育士として、児童養護施設で4年</li>
-            <li>社会福祉士として、社会福祉協議会で勤務</li>
-            <li>高島市・長善寺の住職</li>
-            <li>2025年4月から「遊べるお寺プロジェクト」</li>
-          </ul>
-          <p>著書『個人で小さく始めて、コツコツ続ける活動のつくり方』（2026年1月）</p>
-          <p class="small-links">くわしくは、<a href="/about/">やっている人（こーせんについて）</a>へ。</p>
-        </div>
-      </section>
-
-      <section class="wrap" id="tanomeru">
-        <span class="anchor" id="hiraku"></span><span class="anchor" id="tsuzuku"></span><span class="anchor" id="bazukuri"></span>
-        <h2>頼めること</h2>
-        <div class="block">
-          <div class="cards2">
-            <div id="kenshu">
-              <span class="anchor" id="koen"></span>
-              <h3>研修・講演</h3>
-              <p>研修：地域活動のはじめ方・チラシ作り・公式LINE・AIの使い方など。聞き取りをしてから、その団体に合わせて組みます。4〜8回の連続の講座を、一緒にひらく形もできます。</p>
-              <p>講演：大きく始めず、一人でも回せる大きさで始めて、続ける話。高島の会の実例から。</p>
-              <p class="for">職員・世話役・ボランティアの方へ／住民向けの講座・フォーラム・大会に</p>
-            </div>
-            <div>
-              <h3>出張して、場をひらく</h3>
-              <p>健康麻雀（会・大会・初めての方の講座）、座禅・写経・仏教カフェ、子どもの遊び（ボードゲーム・謎解き）。卓と牌、座蒲や鐘を持って伺います。謎解きや地域の行事を、企画から当日までお受けすることもできます。</p>
-              <p class="for">公民館の講座・サロン・学童・子ども会・お祭りのブースに</p>
-            </div>
-            <div id="ws">
-              <h3>場づくりワークショップ</h3>
-              <p>「集まっても、話がはずまない」「毎年、同じ出し物になる」。そんなときに。高島の会で使っている遊びと対話の道具を持って伺い、一緒に体験します。終わったあとは、みなさんだけで回せるように、使い方をお渡しします。道具とルールの紙は、<a href="/dougu/">無料で置いています</a>。</p>
-              <p class="for">たとえば：たかしまーじゃん体験／ことばみくじの対話／おしゃべりおみくじ／付箋で話す会</p>
-            </div>
-            <div id="koshu">
-              <h3>たかしまーじゃんの講習</h3>
-              <p>役なしで上がれる麻雀を、職員や世話役の方が、自分の場所で回せるところまで。ルールの紙のセットとハンドブックつき。紙は、そのあともだれでも無料で使えます。</p>
-              <p class="for">サロン・老人クラブ・通いの場で、麻雀を取り入れたいときに</p>
-            </div>
-            <div id="chiraoki">
-              <h3>チラ置きを立てる</h3>
-              <p>町の催しのチラシを、スマホで1か所で見られる仕組みです。初期設定と、管理する方への講習を1回。そのあとの管理は、そちらで行う形です。</p>
-              <p class="for">催しの知らせが、一か所に集まらないときに</p>
-            </div>
-          </div>
-          <div class="katachi">
-            <b>お受けできる形</b>
-            <p>講師としてお招きいただく形／共催でひらく形／事業の企画・運営をお受けする形（委託）の、どれでもご相談ください。</p>
-            <p>見積書・請求書・広報に使う講師のプロフィールは、こちらでお出しします。</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="wrap" id="ryoukin">
-        <h2>料金の目安</h2>
-        <div class="block">
-          <table class="price">
-            <tr><th>研修（2時間）</th><td><b>30,000円から</b><span class="p-sub">職員・世話役の方へ。後日の質問1回つき</span></td></tr>
-            <tr><th>講演（60〜90分）</th><td><b>30,000円から</b><span class="p-sub">フォーラム・大会などで</span></td></tr>
-            <tr><th>連続の講座を一緒にひらく</th><td><b>10,000円×回数＋10,000円</b><span class="p-sub">1回あたり10,000円と、企画の分10,000円（例：4回で50,000円）。1回2時間×4〜8回。設計・チラシ・各回・記録まで</span></td></tr>
-            <tr><th>出張して、場をひらく</th><td><b>10,000円から</b><span class="p-sub">卓をたくさん運ぶ大会などは、別にお見積もりします</span></td></tr>
-            <tr><th>場づくりワークショップ</th><td><b>20,000円から</b><span class="p-sub">1回。遊びと対話の道具を持って伺い、使い方をお渡しします</span></td></tr>
-            <tr><th>たかしまーじゃんの講習</th><td><b>30,000円から</b><span class="p-sub">2〜3時間。紙のセットとハンドブックつき</span></td></tr>
-            <tr><th>催しの企画</th><td><b>100,000円から</b><span class="p-sub">謎解き・地域の行事など。企画から当日まで</span></td></tr>
-            <tr><th>チラ置きを立てる</th><td><b>50,000円から</b><span class="p-sub">初期設定と、管理する方への講習1回</span></td></tr>
-          </table>
-          <ul class="price-notes">
-            <li>行政・学校・団体で講師料の規定がある場合は、その規定に合わせて中身を組み直します。</li>
-            <li>勉強会や集まりで「1コマ話してほしい」というときも、講師料の規定に合わせてお受けしています。</li>
-            <li>料金は目安です。ご予算などで合わないところがあれば、ご相談ください。</li>
-            <li>高島市外は、交通費を別にいただきます。</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="wrap" id="nagare">
-        <h2>ご依頼の流れ</h2>
-        <div class="block">
-          <ol class="flow">
-            <li><h4>お問い合わせ</h4><p>「こういうことはできますか」の一言で大丈夫です。お問い合わせは無料です。</p></li>
-            <li><h4>打ち合わせ（1回・1時間ほど）</h4><p>目的・対象の方・会場・時期をうかがいます。オンラインでもできます。</p></li>
-            <li><h4>できる形と費用をお伝えします</h4><p>A4 1枚の企画書にして、お送りします。合わないと思ったときは、そうお伝えします。</p></li>
-            <li><h4>当日</h4><p>道具を持って伺い、進行まで引き受けます。机・椅子・電源・駐車場は、主催者の方でご用意ください。</p></li>
-            <li><h4>そのあと</h4><p>終わったあとの1枚（人数・声・次の一手）をお渡しします。みなさんで続けられる形にして、お渡しします。</p></li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- よくある質問（2026-12-08・全国版のご依頼から移した。宗派の問いも、そのまま） -->
-      <section class="wrap faq" id="faq">
-        <h2>よくある質問</h2>
-        <div class="block">
-          <details><summary>まだ内容が決まっていなくても、問い合わせできますか？</summary><p>できます。目的、対象の方、会場、時期をうかがって、お受けできる形と費用をお伝えします。お問い合わせは無料です。</p></details>
-          <details><summary>予算が限られています。</summary><p>時間を短くする、今ある内容を使う、準備物をそちらでご用意いただくなど、条件に合わせて組み直します。</p></details>
-          <details><summary>会場で用意するものはありますか？</summary><p>机・椅子・電源・駐車場は、主催者側でご用意いただく形が基本です。麻雀卓など、運べるものはこちらで持って行きます。</p></details>
-          <details><summary>高島市の外でも来てもらえますか？</summary><p>伺います。高島市外は、交通費を別にいただきます。卓や道具を運んで場をひらくのは、滋賀県内と、その近くです。</p></details>
-          <details><summary>宗派は関係ありますか？</summary><p>宗派は問いません。自治会・サロン・施設・お寺、どこでも同じようにお受けしています。</p></details>
-        </div>
-      </section>
-
-      <section class="wrap" id="toiawase">
-        <span class="anchor" id="form"></span>
-        <h2>お問い合わせはこちらから</h2>
-        <div class="block">
-          <p>団体のお名前と、ご相談の内容を一言いただければ大丈夫です。内容も日にちも決まっていなくてかまいません。</p>
-          <div class="cta">
-            <a class="btn primary" href="/contact/">お問い合わせフォーム</a>
-            <a class="btn ghost" href="mailto:hoo263930@gmail.com">メールで問い合わせる</a>
-          </div>
-          <p>公式LINE（<a href="https://lin.ee/ZITRIHg" target="_blank" rel="noopener">遊べるお寺プロジェクト（高島）</a>）でも受け付けています。お電話は置いていません。</p>
-          <ul class="small-links">
-            <li>お店・教室・個人の方の、公式LINE・ホームページづくりは<a href="/tsukuru/">制作のページ</a>へ</li>
-            <li>お送りいただいた内容の扱いは、<a href="/privacy/">個人情報の扱い</a>に書いています</li>
-          </ul>
-        </div>
-      </section>
-    </main>
-
-    <footer class="foot">
-      <!-- フッター（2026-12-08・重いの299）：お知らせ（公式LINE・インスタ）／実績／やっている人／応援・お店／note・Substack／個人情報・特商法 -->
-      <div class="foot-news">
-        <b>高島の会のお知らせ</b>
-        <span class="foot-item"><a class="fbtn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a><img class="foot-qr" src="/images/line_qr.png" alt="公式LINE友だち追加用QR" width="84" height="84" loading="lazy" decoding="async"></span>
-        <span class="foot-item"><a class="fbtn insta" href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram</a><img class="foot-qr" src="/images/insta_qr.png" alt="Instagramフォロー用QR" width="84" height="84" loading="lazy" decoding="async"></span>
+        <p><b>久我 光聖（こーせん）</b>　住職・社会福祉士・保育士（滋賀県高島市）</p>
+        <ul class="list">
+          <li>曹洞宗の僧侶。永平寺で4年半、修行</li>
+          <li>保育士として、児童養護施設で4年</li>
+          <li>社会福祉士として、社会福祉協議会で勤務</li>
+          <li>高島市・長善寺の住職</li>
+          <li>2025年4月から「遊べるお寺プロジェクト」</li>
+          <li>著書『個人で小さく始めて、コツコツ続ける活動のつくり方』（2026年1月）</li>
+        </ul>
+        <a class="more" href="/about/">やっている人（こーせんについて）へ →</a>
       </div>
-      <div class="foot-links" role="navigation" aria-label="そのほかのページ">
-        <a href="/results/">実績</a>
-        <a href="/about/">やっている人</a>
-        <a href="/project/">プロジェクトについて</a>
-        <a href="/ouen/">応援・お店</a>
-        <a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a>
-        <a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a>
-        <a href="/privacy/">個人情報の扱い</a>
-        <a href="/tokushoho/">特定商取引法に基づく表記</a>
+    </div>
+  </section>
+
+  <section class="band" id="tanomeru">
+    <span id="hiraku"></span><span id="tsuzuku"></span><span id="bazukuri"></span>
+    <div class="wrap">
+      <h2>頼めること</h2>
+      <div class="grid2" style="margin-top:18px">
+        <div class="box" id="kenshu"><span id="koen"></span><h3>研修・講演</h3><p>研修：地域活動のはじめ方・チラシ作り・公式LINE・AIの使い方など。聞き取りをしてから、その団体に合わせて組みます。4〜8回の連続の講座を、一緒にひらく形もできます。</p><p>講演：大きく始めず、一人でも回せる大きさで始めて、続ける話。高島の会の実例から。</p><p class="note">職員・世話役・ボランティアの方へ／住民向けの講座・フォーラム・大会に</p></div>
+        <div class="box"><h3>出張して、場をひらく</h3><p>健康麻雀（会・大会・初めての方の講座）、座禅・写経・仏教カフェ、子どもの遊び（ボードゲーム・謎解き）。卓と牌、座蒲や鐘を持って伺います。謎解きや地域の行事を、企画から当日までお受けすることもできます。</p><p class="note">公民館の講座・サロン・学童・子ども会・お祭りのブースに</p></div>
+        <div class="box" id="ws"><h3>場づくりワークショップ</h3><p>「集まっても、話がはずまない」「毎年、同じ出し物になる」。そんなときに。高島の会で使っている遊びと対話の道具を持って伺い、一緒に体験します。終わったあとは、みなさんだけで回せるように、使い方をお渡しします。道具とルールの紙は、<a href="/dougu/">無料で置いています</a>。</p><p class="note">たとえば：たかしまーじゃん体験／ことばみくじの対話／おしゃべりおみくじ／付箋で話す会</p></div>
+        <div class="box" id="koshu"><h3>たかしまーじゃんの講習</h3><p>役なしで上がれる麻雀を、職員や世話役の方が、自分の場所で回せるところまで。ルールの紙のセットとハンドブックつき。紙は、そのあともだれでも無料で使えます。</p><p class="note">サロン・老人クラブ・通いの場で、麻雀を取り入れたいときに</p></div>
+        <div class="box" id="chiraoki"><h3>チラ置きを立てる</h3><p>町の催しのチラシを、スマホで1か所で見られる仕組みです。初期設定と、管理する方への講習を1回。そのあとの管理は、そちらで行う形です。</p><p class="note">催しの知らせが、一か所に集まらないときに</p></div>
+        <div class="box"><h3>お受けできる形</h3><p>講師としてお招きいただく形／共催でひらく形／事業の企画・運営をお受けする形（委託）の、どれでもご相談ください。</p><p>見積書・請求書・広報に使う講師のプロフィールは、こちらでお出しします。</p></div>
       </div>
-      <div class="foot-copy">© 2025 遊べるお寺プロジェクト</div>
-    </footer>
-  </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="ryoukin">
+    <div class="wrap">
+      <h2>料金の目安</h2>
+      <table class="tbl" style="margin-top:18px">
+        <tr><th>研修（2時間）</th><td>30,000円から<small>職員・世話役の方へ。後日の質問1回つき</small></td></tr>
+        <tr><th>講演（60〜90分）</th><td>30,000円から<small>フォーラム・大会などで</small></td></tr>
+        <tr><th>連続の講座を一緒にひらく</th><td>10,000円×回数＋10,000円<small>1回あたり10,000円と、企画の分10,000円（例：4回で50,000円）。1回2時間×4〜8回。設計・チラシ・各回・記録まで</small></td></tr>
+        <tr><th>出張して、場をひらく</th><td>10,000円から<small>卓をたくさん運ぶ大会などは、別にお見積もりします</small></td></tr>
+        <tr><th>場づくりワークショップ</th><td>20,000円から<small>1回。遊びと対話の道具を持って伺い、使い方をお渡しします</small></td></tr>
+        <tr><th>たかしまーじゃんの講習</th><td>30,000円から<small>2〜3時間。紙のセットとハンドブックつき</small></td></tr>
+        <tr><th>催しの企画</th><td>100,000円から<small>謎解き・地域の行事など。企画から当日まで</small></td></tr>
+        <tr><th>チラ置きを立てる</th><td>50,000円から<small>初期設定と、管理する方への講習1回</small></td></tr>
+      </table>
+      <ul class="list note" style="margin-top:14px">
+        <li>行政・学校・団体で講師料の規定がある場合は、その規定に合わせて中身を組み直します。</li>
+        <li>勉強会や集まりで「1コマ話してほしい」というときも、講師料の規定に合わせてお受けしています。</li>
+        <li>料金は目安です。ご予算などで合わないところがあれば、ご相談ください。</li>
+        <li>高島市外は、交通費を別にいただきます。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="nagare">
+    <div class="wrap">
+      <h2>ご依頼の流れ</h2>
+      <ol class="steps" style="margin-top:18px">
+        <li><b>お問い合わせ</b>「こういうことはできますか」の一言で大丈夫です。お問い合わせは無料です。</li>
+        <li><b>打ち合わせ（1回・1時間ほど）</b>目的・対象の方・会場・時期をうかがいます。オンラインでもできます。</li>
+        <li><b>できる形と費用をお伝えします</b>A4 1枚の企画書にして、お送りします。合わないと思ったときは、そうお伝えします。</li>
+        <li><b>当日</b>道具を持って伺い、進行まで引き受けます。机・椅子・電源・駐車場は、主催者の方でご用意ください。</li>
+        <li><b>そのあと</b>終わったあとの1枚（人数・声・次の一手）をお渡しします。みなさんで続けられる形にして、お渡しします。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band alt faq" id="faq">
+    <div class="wrap">
+      <h2>よくある質問</h2>
+      <div style="margin-top:18px">
+        <details><summary>まだ内容が決まっていなくても、問い合わせできますか？</summary><p>できます。目的、対象の方、会場、時期をうかがって、お受けできる形と費用をお伝えします。お問い合わせは無料です。</p></details>
+        <details><summary>予算が限られています。</summary><p>時間を短くする、今ある内容を使う、準備物をそちらでご用意いただくなど、条件に合わせて組み直します。</p></details>
+        <details><summary>会場で用意するものはありますか？</summary><p>机・椅子・電源・駐車場は、主催者側でご用意いただく形が基本です。麻雀卓など、運べるものはこちらで持って行きます。</p></details>
+        <details><summary>高島市の外でも来てもらえますか？</summary><p>伺います。高島市外は、交通費を別にいただきます。卓や道具を運んで場をひらくのは、滋賀県内と、その近くです。</p></details>
+        <details><summary>宗派は関係ありますか？</summary><p>宗派は問いません。自治会・サロン・施設・お寺、どこでも同じようにお受けしています。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="toiawase">
+    <span id="form"></span>
+    <div class="wrap">
+      <h2>お問い合わせ</h2>
+      <p class="lead">団体のお名前と、ご相談の内容を一言いただければ大丈夫です。内容も日にちも決まっていなくてかまいません。</p>
+      <div class="btns">
+        <a class="btn" href="/contact/">お問い合わせフォーム</a>
+        <a class="btn ln" href="mailto:hoo263930@gmail.com">メールで問い合わせる</a>
+        <a class="btn line" href="https://lin.ee/ZITRIHg" target="_blank" rel="noopener">公式LINEで問い合わせる</a>
+      </div>
+      <ul class="list note" style="margin-top:14px">
+        <li>お電話は置いていません。</li>
+        <li>お店・教室・個人の方の、公式LINE・ホームページづくりは<a href="/tsukuru/">制作のページ</a>へ</li>
+        <li>お送りいただいた内容の扱いは、<a href="/privacy/">個人情報の扱い</a>に書いています</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- 応援の帯（入口にはせず、どのページにも同じ1行） -->
+<div class="ouen">無料で置いている道具は、応援で続いています<a class="btn" href="/ouen/">応援する</a></div>
+
+<footer class="foot">
+  <nav aria-label="そのほかのページ">
+    <a href="/events/">会に参加する</a><a href="/tanomu/">頼む</a><a href="/jibun/">自分でやる</a><a href="/mihon/">制作の見本</a><a href="/seminar/">講座</a><a href="/tsukuru/">制作</a><a href="/request">団体・施設の方へ</a><a href="/consult/">個別相談</a><a href="/dougu/">地域の道具</a><a href="/results/">実績</a><a href="/about/">やっている人</a><a href="/project/">プロジェクトについて</a><a href="/ouen/">応援する</a><a href="/contact/">お問い合わせ</a><a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a><a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a><a href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram ↗</a><a href="/privacy/">個人情報の扱い</a><a href="/tokushoho/">特定商取引法に基づく表記</a>
+  </nav>
+  <small>© 2025 遊べるお寺プロジェクト（滋賀県高島市）</small>
+</footer>
 </body>
 </html>

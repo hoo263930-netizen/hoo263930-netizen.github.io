@@ -6,747 +6,148 @@
   <script>/* 古い住所（github.io）で開かれたら、新しい住所の同じページへ移す（2026年10月24日、Cloudflare Pagesへ引っ越し） */if(/\.github\.io$/.test(location.hostname)){location.replace("https://asoberu-otera.pages.dev"+location.pathname+location.search+location.hash);}</script>
   <link rel="canonical" href="https://asoberu-otera.pages.dev/seminar/" />
   <title>講座 | 遊べるお寺プロジェクト</title>
-  <meta name="description" content="遊べるお寺プロジェクトの講座のご案内。地域活動の始め方、チラシ作り、健康麻雀などの講座を開いています。" />
-
-  <style>
-    :root{
-      --sky:#22a7ff;
-      --sand:#f7ce52;
-      --ink:#2b2b2b;
-      --paper:#fff;
-      --maxw:1100px;
-      --rail:16px;
-    }
-    @media (min-width:900px){ :root{ --rail:24px; } }
-
-    html,body{
-      margin:0;
-      padding:0;
-      color:var(--ink);
-      line-height:1.75;
-      font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
-    }
-
-    body{ background:var(--sand); }
-
-    .container{
-      max-width:var(--maxw);
-      margin:0 auto;
-      background:var(--paper);
-      min-height:100vh;
-      box-shadow:0 0 6px rgba(0,0,0,.05);
-    }
-
-    header{
-      background:#fff;
-      border-bottom:2px solid var(--sand);
-      padding:0 var(--rail);
-    }
-
-    .visually-hidden{
-      position:absolute;
-      left:-9999px;
-    }
-
-    nav{
-      background:#fff;
-      position:relative;
-      border-bottom:2px solid var(--sand);
-    }
-
-    nav::after{
-      content:"";
-      position:absolute;
-      left:0;
-      right:0;
-      bottom:-2px;
-      height:3px;
-      background:var(--sky);
-    }
-
-    nav .wrap{
-      max-width:var(--maxw);
-      margin:0 auto;
-      padding:0 var(--rail);
-      display:flex;
-      gap:0;
-      justify-content:center;
-      overflow:auto;
-    }
-
-    nav a{
-      color:#333;
-      text-decoration:none;
-      padding:18px clamp(14px,2.6vw,28px);
-      font-weight:700;
-      font-size:clamp(18px,2.2vw,22px);
-      white-space:nowrap;
-    }
-
-    nav a + a{ border-left:2px solid #ddd; }
-    nav a:hover{ background:#fafafa; }
-
-    main{
-      padding:28px var(--rail) 56px;
-    }
-
-    h1{
-      margin:.2em 0 .4em;
-      font-size:clamp(24px,3.2vw,36px);
-    }
-
-    .page-lead{
-      margin:0 0 18px;
-      color:#555;
-    }
-
-    .past-link-top{
-      text-align:right;
-      margin:0 0 22px;
-    }
-
-    .past-link-bottom{
-      text-align:center;
-      margin:28px 0 0;
-    }
-
-    .past-link-top a,
-    .past-link-bottom a{
-      display:inline-block;
-      padding:.55rem 1rem;
-      border-radius:999px;
-      background:#f0f3f8;
-      color:#1b2b44;
-      text-decoration:none;
-      font-weight:700;
-    }
-
-    .past-link-bottom a{
-      padding:.7rem 1.2rem;
-      background:#f3b700;
-      color:#111;
-      box-shadow:0 6px 14px rgba(243,183,0,.25);
-    }
-
-    .event-list{
-      display:grid;
-      gap:28px;
-      margin-top:10px;
-    }
-
-    .event-section-title{
-      margin:10px 0 -8px;
-      padding:.45rem .85rem;
-      border-left:6px solid var(--sky);
-      background:#f7fbff;
-      font-size:clamp(20px,2.4vw,26px);
-    }
-
-    .event-section-note{
-      margin:-12px 0 -6px;
-      color:#666;
-      font-size:.95rem;
-    }
-
-    .event{
-      border:1px solid #dfe6ee;
-      border-radius:14px;
-      padding:18px;
-      background:#fff;
-    }
-
-    .event.featured{
-      border:2px solid #f3b700;
-      background:#fffdf2;
-    }
-
-    .event-wrap{
-      display:grid;
-      grid-template-columns:minmax(260px, 420px) 1fr;
-      gap:22px;
-      align-items:start;
-    }
-
-    .event-media a{
-      display:block;
-      border-radius:10px;
-      overflow:hidden;
-      border:1px solid #e9eef3;
-      background:#fff;
-    }
-
-    .event-media img{
-      width:100%;
-      height:auto;
-      display:block;
-      max-height:340px;
-      object-fit:contain;
-      background:#fff;
-    }
-
-    /* 2枚チラシ：PCでは横並び、スマホでは下のmedia指定で縦並び */
-    .flyer-double{
-      display:grid;
-      grid-template-columns:repeat(2, minmax(0, 1fr));
-      gap:10px;
-      align-items:start;
-    }
-
-    .flyer-double a{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-    }
-
-    .flyer-double img{
-      width:100%;
-      max-height:300px;
-      object-fit:contain;
-    }
-
-    .event-body h3{
-      margin:0 0 .35em;
-      font-size:clamp(20px,2.6vw,28px);
-    }
-
-    .event-date{
-      margin:.2em 0 1em;
-      color:#666;
-      font-weight:600;
-    }
-
-    .event-body p{
-      margin:.7em 0;
-    }
-
-    .badge{
-      display:inline-block;
-      margin-left:.5rem;
-      padding:.15em .55em;
-      border-radius:8px;
-      font-size:.8rem;
-      background:#e9f6ff;
-      color:#056;
-      font-weight:700;
-    }
-
-    .badge.important{
-      background:#fff0b8;
-      color:#5a4300;
-    }
-
-    .event-cta{
-      margin-top:12px;
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-    }
-
-    .btn{
-      display:inline-block;
-      text-decoration:none;
-      font-weight:700;
-      background:#1f6fff;
-      color:#fff;
-      padding:.65rem 1.2rem;
-      border-radius:999px;
-      box-shadow:0 4px 14px rgba(31,111,255,.18);
-    }
-
-    .btn:hover{
-      filter:brightness(.96);
-    }
-
-    .btn.sec{
-      background:#f0f3f8;
-      color:#1b2b44;
-      box-shadow:none;
-    }
-
-    footer{
-      background:#f7f7f7;
-      border-top:1px solid #eee;
-      padding:14px var(--rail);
-      text-align:center;
-      font-size:.9rem;
-      color:#666;
-    }
-
-    @media (max-width:800px){
-      .event-wrap{
-        grid-template-columns:1fr;
-      }
-
-      .event-media img{
-        max-height:280px;
-      }
-
-      .flyer-double{
-        grid-template-columns:1fr;
-      }
-
-      .flyer-double img{
-        max-height:220px;
-      }
-
-
-      .past-link-top{
-        text-align:left;
-      }
-    }
-
-    /* ===== 講座ページ専用 ===== */
-
-    .next-table{
-      width:100%;
-      border-collapse:collapse;
-      margin:6px 0 4px;
-      font-size:clamp(15px,1.7vw,17px);
-    }
-
-    .next-table th,
-    .next-table td{
-      border-bottom:1px solid #e3e9f0;
-      padding:.7rem .6rem;
-      text-align:left;
-      vertical-align:top;
-    }
-
-    .next-table th{
-      background:#f7fbff;
-      color:#456;
-      white-space:nowrap;
-      font-size:.9rem;
-    }
-
-    .next-table .nt-date{
-      white-space:nowrap;
-      font-weight:700;
-    }
-
-    .next-table .nt-name a{
-      color:#1b2b44;
-      font-weight:700;
-    }
-
-    .next-wrap{ overflow-x:auto; }
-
-    .course-meta{
-      display:grid;
-      grid-template-columns:auto 1fr;
-      gap:.35em 1.1em;
-      margin:.2em 0 1em;
-      font-size:.98rem;
-    }
-
-    .course-meta dt{
-      color:#666;
-      font-weight:700;
-      white-space:nowrap;
-    }
-
-    .course-meta dd{
-      margin:0;
-      font-weight:600;
-    }
-
-    .course-record{
-      margin:.8em 0;
-      padding:.55rem .85rem;
-      background:#f7fbff;
-      border-left:4px solid var(--sky);
-      font-size:.92rem;
-      color:#456;
-    }
-
-    .course-record a{ color:#1f6fff; }
-
-    /* これまでの開催：終わった回の日付をここに積み上げていく（2026-09-26） */
-    .course-history{
-      margin:.9em 0;
-      padding:.6rem .9rem;
-      background:#f7f8fa;
-      border-radius:10px;
-      font-size:.92rem;
-      color:#445;
-    }
-
-    .course-history-title{
-      margin:0 0 .25em;
-      font-weight:700;
-      color:#556;
-    }
-
-    .course-history ul{
-      margin:0;
-      padding-left:1.2em;
-    }
-
-    .course-history li{ margin:.1em 0; }
-
-    .course-history a{ color:#1f6fff; }
-
-    .line-note{
-      margin:.9em 0 0;
-      padding:.55rem .85rem;
-      background:#f2fbf3;
-      border-left:4px solid #45b26b;
-      font-size:.92rem;
-      color:#2f5d3f;
-    }
-
-    .todo{
-      display:block;
-      padding:2.2rem 1rem;
-      border:2px dashed #cbd6e2;
-      border-radius:10px;
-      text-align:center;
-      color:#8a97a6;
-      font-size:.9rem;
-      background:#fbfcfe;
-    }
-  
-    /* ===== 次回の開催予定：スマホでは表を積み上げてカードにする
-       （5列のままだと1列53pxまで潰れて文字が縦積みになるため。2026-08-24） ===== */
-    @media (max-width:700px){
-      .next-table thead{ display:none; }
-      .next-table,
-      .next-table tbody,
-      .next-table tr,
-      .next-table td{ display:block; width:100%; }
-      .next-table tr{
-        border:1px solid #dfe6ee;
-        border-radius:12px;
-        padding:12px 14px;
-        margin-bottom:14px;
-        background:#fff;
-      }
-      .next-table td{ border:0; padding:.18rem 0; line-height:1.5; }
-      .next-table td::before{
-        content:attr(data-label);
-        display:block;
-        font-size:.72rem;
-        color:#7b8794;
-        font-weight:700;
-        letter-spacing:.04em;
-      }
-      .next-table .nt-date{ white-space:normal; font-size:1.02rem; }
-      .next-table .nt-name{ padding-bottom:.35rem; }
-    }
-
-    /* ===== ナビ：項目が7つになり、中央寄せのままだと先頭が画面外へ切れて
-       スクロールでも戻れなくなるため修正（2026-08-24） ===== */
-    nav .wrap{ justify-content:flex-start; }
-    nav .wrap > :first-child{ margin-left:auto; }
-    nav .wrap > :last-child{ margin-right:auto; }
-    /* 7項目だと元の文字サイズ・余白では枠（1100px）に収まらず右が切れるため詰める */
-    nav a{ padding:18px clamp(10px,1.6vw,20px); font-size:clamp(16px,1.6vw,20px); }
-    @media (max-width:860px){
-      /* 狭い画面では横スクロールにせず、折り返して7項目すべてを見せる。
-         隠れた項目はスクロールできることに気づかれないため。 */
-      nav .wrap{ flex-wrap:wrap; justify-content:center; overflow:visible; }
-      nav .wrap > :first-child{ margin-left:0; }
-      nav .wrap > :last-child{ margin-right:0; }
-      nav a{ padding:12px 14px; font-size:16px; }
-      nav a + a{ border-left:0; }
-    }
-    @media (max-width:420px){
-      nav a{ padding:9px 8px; font-size:14px; }
-    }
-</style>
-<style>
-/* ===== メニューを5つ＋小さな2段目にした（2026-10-21） ===== */
-nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
-.subnav{ background:#fffdf3; border-bottom:1px solid #f0e3b0; }
-.subnav .subwrap{ max-width:1100px; margin:0 auto; padding:8px 12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
-.subnav a{ text-decoration:none; color:#333; font-weight:700; font-size:15px; line-height:1.4; padding:6px 14px; border-radius:999px; border:1px solid #e6d9a6; background:#fff; white-space:nowrap; }
-.subnav a[aria-current="page"]{ background:#f7ce52; border-color:#f7ce52; }
-@media (max-width:420px){ .subnav a{ font-size:14px; padding:5px 11px; } }
-</style>
-<style>
-/* ===== これまでに開いた講座：小さいカード（2026-10-24） ===== */
-.past-courses{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; }
-.past-course{ display:grid; grid-template-columns:130px 1fr; gap:14px; align-items:start; border:1px solid #dfe6ee; border-radius:14px; padding:14px; background:#fff; }
-.past-course-media{ display:block; border:1px solid #e9eef3; border-radius:8px; overflow:hidden; background:#fff; }
-.past-course-media img{ width:100%; height:auto; display:block; }
-.past-course h3{ margin:0 0 .3em; font-size:1.08rem; line-height:1.5; }
-.past-course-body > p{ margin:.3em 0; font-size:.93rem; color:#444; }
-.past-course .course-history{ margin:.5em 0; }
-.past-course-body > p.past-course-ask{ font-size:.86rem; color:#2f5d3f; }
-@media (max-width:800px){ .past-courses{ grid-template-columns:1fr; } }
-@media (max-width:420px){ .past-course{ grid-template-columns:96px 1fr; gap:10px; padding:12px; } }
-</style>
-<style>
-/* ===== 受講した方の声（2026-10-24・works のトップから移した） ===== */
-.voices{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:0; }
-@media (max-width:860px){ .voices{ grid-template-columns:1fr; } }
-.voice{ margin:0; border:1px solid #dfe6ee; border-radius:14px; padding:16px 16px 12px; background:#fff; box-shadow:0 6px 18px rgba(0,0,0,.05); display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
-.voice blockquote{ margin:0; font-weight:700; line-height:1.8; }
-.voice blockquote::before{ content:"“"; color:#36b37e; font-size:28px; line-height:0; vertical-align:-.35em; margin-right:2px; }
-.voice figcaption{ font-size:13px; color:#5d6673; }
-</style>
-<style>
-/* ===== フッター（2026-12-08・重いの299）。トップの「高島の会のお知らせ」の段をここへ移した ===== */
-footer.foot{ background:#f7f7f7; border-top:1px solid #eee; padding:18px var(--rail,16px) 16px; text-align:center; font-size:.9rem; color:#666; }
-.foot-news{ display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:center; align-items:center; margin:0 0 14px; }
-.foot-news b{ color:#2b2b2b; width:100%; font-size:.95rem; }
-.foot-item{ display:inline-flex; align-items:center; gap:10px; }
-.fbtn{ display:inline-block; padding:7px 20px; border-radius:999px; color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; box-shadow:0 3px 8px rgba(0,0,0,.12); }
-.fbtn.line{ background:#06C755; }
-.fbtn.insta{ background:linear-gradient(100deg,#E8853C 0%,#D14C7A 55%,#9B4BC4 100%); }
-.foot-qr{ width:84px; height:84px; background:#fff; border-radius:6px; padding:3px; box-shadow:0 1px 4px rgba(0,0,0,.12); }
-@media (max-width:700px){ .foot-qr{ display:none; } }
-.foot-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 4px; margin:0 auto 10px; max-width:760px; }
-.foot-links a{ color:#3f4a55; text-decoration:none; padding:3px 10px; border-radius:999px; border:1px solid #e3e3e3; background:#fff; font-size:.85rem; white-space:nowrap; }
-.foot-links a:hover{ background:#fffbea; }
-.foot-copy{ font-size:.85rem; }
-</style>
+  <meta name="description" content="地域で何かを始めたい方、すでに活動していて少し行き詰まっている方に向けた講座。AI秘書・チラシ・ホームページ・公式LINE。滋賀県高島市で少人数でひらいています。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <!-- 新しい見た目「生成りと墨」（2026-12-11・重いの330）。構成と文の正本＝司令塔の 45_HP/見直し（2026年12月）/ほかのページの構成と文（正本）.md。前の形は git の履歴に -->
+  <link rel="stylesheet" href="/css/v2.css">
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="visually-hidden">遊べるお寺プロジェクト</span>
-    </header>
 
-    <!-- メニュー＝入口3つ＋お問い合わせ（2026-12-08・重いの299・流れの1枚の2.。言い方はAIの仮） -->
-<nav aria-label="主なナビゲーション">
-  <div class="wrap">
-    <a href="/">ホーム</a>
+<header class="site">
+  <a class="logo" href="/">遊べるお寺プロジェクト<small>滋賀県高島市で、遊びの会をひらいています</small></a>
+  <nav class="gnav" aria-label="主なナビゲーション">
     <a href="/events/">会に参加する</a>
-    <a href="/tsukuru/" aria-current="page">講座・制作</a>
-    <a href="/request">団体・施設の方へ</a>
-    <a href="/contact/">お問い合わせ</a>
+    <a href="/tanomu/" aria-current="page">頼む</a>
+    <a href="/jibun/">自分でやる</a>
+    <a href="/mihon/">制作の見本</a>
+    <a href="/about/">やっている人</a>
+  </nav>
+  <div class="btns">
+    <a class="btn ln" href="/contact/">お問い合わせ</a>
+    <a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a>
   </div>
-</nav>
-<div class="subnav"><div class="subwrap">
-  <a href="/seminar/" aria-current="page">講座</a>
-  <a href="/tsukuru/">制作</a>
-  <a href="/dougu/">地域の道具</a>
-  <a href="/dougu/banso/">伴走</a>
-</div></div>
+</header>
 
-    <main>
+<main>
+  <!-- 正本：ほかのページの構成と文（正本）.md の F。中身は前のページのまま＋「うちでも開いてほしい方へ」の段【案】 -->
+  <section class="phead">
+    <div class="wrap">
+      <p class="crumb"><a href="/">トップ</a> ＞ <a href="/tanomu/">頼む</a> ＞ 講座</p>
       <h1>講座のご案内</h1>
+      <p>地域で何かを始めたい方、すでに活動していて少し行き詰まっている方に向けた講座を開いています。少人数で、その場で手を動かして持ち帰ってもらう形が中心です。</p>
+      <p class="note" style="margin-top:10px">申込のいらない集まりや、みんなの健康麻雀講座は<a href="/events/">会に参加する</a>を、団体・施設からのご依頼は<a href="/request.html">団体・施設の方へ</a>をご覧ください。講座で足りないところは、<a href="/consult/#online">個別相談（オンライン1時間3,000円）</a>でもお受けしています。</p>
+    </div>
+  </section>
 
-      <p class="page-lead">
-        地域で何かを始めたい方、すでに活動していて少し行き詰まっている方に向けた講座を開いています。
-        少人数で、その場で手を動かして持ち帰ってもらう形が中心です。<br>
-        申込のいらない集まりや、みんなの健康麻雀講座は<a href="/events/">イベントのページ</a>を、
-        団体・施設からのご依頼は<a href="/request.html">ご依頼のページ</a>をご覧ください。<br>
-        講座で足りないところは、<a href="/consult/#online">個別相談（オンライン1時間3,000円）</a>でもお受けしています。
-      </p>
+  <section class="band">
+    <div class="wrap">
+      <h2>次回の開催予定</h2>
+      <p class="lead">開催日が近い順に掲載しています。</p>
+      <article class="evc" id="ai-secretary">
+        <a href="/images/seminar/ai-secretary.jpg"><img src="/images/seminar/ai-secretary.jpg" alt="AI秘書の作り方講座のチラシ" loading="lazy"></a>
+        <div>
+          <div class="date">12月11日（金）19:00〜21:00<span class="tag">次回</span></div>
+          <h3>AI秘書の作り方講座（ステップ1・導入編）</h3>
+          <p>広報も、事務も、ものづくりも。ひとりの活動に、AIの秘書をひとり。チラシ・ホームページ・公式LINE・インスタの文を作る、毎日の記録や会計をつける、ゲームやアプリまで作る。話したこと・決めたことを覚えていて、次の日も続きから相談できます。</p>
+          <p>講師の久我は、ひとりで活動しながら、広報も事務も、AI秘書と分担しています。久我はClaude（クロード）を使っていますが、講座では、ふだん使っているAI（ChatGPT・Claude・Geminiなど）で作ります。無料のプランのままで、パソコンがなくても大丈夫です。</p>
+          <dl>
+            <dt>会場</dt><dd>コミュニティサロン Wan（高島市安曇川町南船木301-1）</dd>
+            <dt>参加費</dt><dd>2,000円（当日払い）</dd>
+            <dt>定員</dt><dd>4名</dd>
+            <dt>これまで</dt><dd>2026年11月27日（金）／11月13日（金）（<a href="https://note.com/loyal_dill1011/n/n5d82b49f21b6" target="_blank" rel="noopener">この回の様子を読む</a>）</dd>
+          </dl>
+          <p class="note">※12月に、ステップ2（有料プランの方向け）もあります。</p>
+          <div class="btns"><a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINEで「AI秘書」と送る</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
 
-      <section class="event-list">
-
-        <!-- ============================================================
-             上段：次回の開催予定（2026-10-24 作り直し。イベントの「近日開催」と同じ、チラシつきのカード）
-             ▼次の日が決まった講座は、ここに大きいカードで置く（開催日が近い順）。
-               バッジ「次回 ○月○日」と「日程」を書く。
-             ▼終わって次の日が決まっていなければ、下の「これまでに開いた講座」へ小さいカードで移す。
-             ============================================================ -->
-        <h2 class="event-section-title">次回の開催予定</h2>
-        <p class="event-section-note">
-          開催日が近い順に掲載しています。
-        </p>
-
-
-<!-- AI秘書の作り方講座 -->
-        <article class="event" id="ai-secretary">
-          <div class="event-wrap">
-            <div class="event-media">
-              <a href="/images/seminar/ai-secretary.jpg" target="_blank" rel="noopener">
-                <img src="/images/seminar/ai-secretary.jpg" alt="AI秘書の作り方講座 ステップ1・導入編のチラシ" loading="lazy">
-              </a>
-            </div>
-
-            <div class="event-body">
-              <h3>AI秘書の作り方講座（ステップ1・導入編） <span class="badge important">次回 12月11日</span></h3>
-
-              <dl class="course-meta">
-                <dt>日程</dt><dd>2026年12月11日（金）19:00〜21:00</dd>
-                <dt>会場</dt><dd>コミュニティサロン Wan（高島市安曇川町南船木301-1）</dd>
-                <dt>参加費</dt><dd>2,000円（当日払い）</dd>
-                <dt>定員</dt><dd>4名</dd>
-              </dl>
-
-              <p>
-                広報も、事務も、ものづくりも。ひとりの活動に、AIの秘書をひとり。<br>
-                チラシ・ホームページ・公式LINE・インスタの文を作る、毎日の記録や会計をつける、
-                ゲームやアプリまで作る。話したこと・決めたことを覚えていて、次の日も続きから相談できます。
-              </p>
-
-              <p>
-                講師の久我は、ひとりで活動しながら、広報も事務も、AI秘書と分担しています。<br>
-                久我はClaude（クロード）を使っていますが、講座では、ふだん使っているAI（ChatGPT・Claude・Geminiなど）で作ります。
-                無料のプランのままで、パソコンがなくても大丈夫です。
-              </p>
-
-              <p>※12月に、ステップ2（有料プランの方向け）もあります。</p>
-              <p>
-                これまでの開催：2026年11月27日（金）／11月13日（金）<a href="https://note.com/loyal_dill1011/n/n5d82b49f21b6" target="_blank" rel="noopener">この回の様子を読む（note）</a>
-              </p>
-
-              <div class="event-cta">
-                <a class="btn" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">
-                  公式LINEから申し込む
-                </a>
-              </div>
-
-              <p class="line-note">
-                公式LINEで「AI秘書」とお送りください。
-              </p>
-            </div>
+  <section class="band alt">
+    <div class="wrap">
+      <h2>これまでに開いた講座</h2>
+      <p class="lead">次の日程が決まっていない講座です。「またやってほしい」という講座があれば、公式LINEで教えてください。ご希望の多いものから、次の日程を決めていきます。ここに載っていない内容のご要望も歓迎です。</p>
+      <div class="stack">
+        <article class="evc" id="flyer-course">
+          <a href="/images/seminar/flyer-course-20261206.jpg"><img src="/images/seminar/flyer-course-20261206.jpg" alt="ChatGPT×Canvaでチラシを作る講座のチラシ" loading="lazy"></a>
+          <div>
+            <h3>ChatGPT×Canvaでチラシを作る講座</h3>
+            <p>CanvaとChatGPTを使って、自分の活動を伝えるチラシのたたき台を、その場で作る講座です。</p>
+            <dl><dt>これまで</dt><dd>2026年12月6日（日）ステップアップ編／11月3日（火・祝）ステップアップ編／10月23日（金）ステップアップ編／10月2日（金）／9月4日（金）ステップアップ編／7月19日（日）（<a href="https://note.com/loyal_dill1011/n/nf34be5c42627" target="_blank" rel="noopener">この回の様子を読む</a>）</dd></dl>
+            <p class="note">またやってほしい方は、公式LINEで「チラシ講座」とお送りください。</p>
           </div>
         </article>
-
-        <!-- ============================================================
-             下段：これまでに開いた講座（次の日程が決まっていない講座・2026-10-24）
-             ▼次の日が決まったら、上の「次回の開催予定」に大きいカードで戻す。
-             ▼開催が終わって次の日が決まっていない講座は、ここに小さいカードで移し、
-               「これまでの開催」の一番上に日付を足す（新しい回が上）。
-             ============================================================ -->
-        <h2 class="event-section-title">これまでに開いた講座</h2>
-        <p class="event-section-note">
-          次の日程が決まっていない講座です。「またやってほしい」という講座があれば、公式LINEで教えてください。
-          ご希望の多いものから、次の日程を決めていきます。ここに載っていない内容のご要望も歓迎です。
-        </p>
-
-        <div class="past-courses">
-
-          <!-- チラシ作り講座（12/6が終わって次の日がないので、上段から移した・2026-12-10） -->
-          <article class="past-course" id="flyer-course">
-            <a class="past-course-media" href="/images/seminar/flyer-course-20261206.jpg" target="_blank" rel="noopener">
-              <img src="/images/seminar/flyer-course-20261206.jpg" alt="ChatGPT×Canvaでチラシを作る講座 ステップアップ編のチラシ" loading="lazy">
-            </a>
-            <div class="past-course-body">
-              <h3>ChatGPT×Canvaでチラシを作る講座</h3>
-              <p>CanvaとChatGPTを使って、自分の活動を伝えるチラシのたたき台を、その場で作る講座です。</p>
-              <div class="course-history">
-                <p class="course-history-title">これまでの開催</p>
-                <ul>
-                  <li>2026年12月6日（日）ステップアップ編</li>
-                  <li>2026年11月3日（火・祝）ステップアップ編</li>
-                  <li>2026年10月23日（金）ステップアップ編</li>
-                  <li>2026年10月2日（金）</li>
-                  <li>2026年9月4日（金）ステップアップ編</li>
-                  <li>2026年7月19日（日）<a href="https://note.com/loyal_dill1011/n/nf34be5c42627" target="_blank" rel="noopener">この回の様子を読む（note）</a></li>
-                </ul>
-              </div>
-              <p class="past-course-ask">またやってほしい方は、公式LINEで「チラシ講座」とお送りください。</p>
-            </div>
-          </article>
-
-          <!-- はじめてのホームページ講座（次の日がないので、上段から移した・2026-11-27） -->
-          <article class="past-course" id="hp-course">
-            <a class="past-course-media" href="/images/seminar/hp-course.jpg" target="_blank" rel="noopener">
-              <img src="/images/seminar/hp-course.jpg" alt="はじめてのホームページ講座のチラシ" loading="lazy">
-            </a>
-            <div class="past-course-body">
-              <h3>はじめてのホームページ講座</h3>
-              <p>自分で直せるHPを、その場で作ってみます。ホームページって何？というかんたんな解説、無料で使えるサービスの紹介、自分で直せるHPとAIで直せるHPのお話をして、Canvaで実際に作ってみます。</p>
-              <div class="course-history">
-                <p class="course-history-title">これまでの開催</p>
-                <ul>
-                  <li>2026年11月20日（金）</li>
-                  <li>2026年11月6日（金）</li>
-                </ul>
-              </div>
-              <p class="past-course-ask">またやってほしい方は、公式LINEで「HP講座」とお送りください。</p>
-            </div>
-          </article>
-
-          <!-- 公式LINE 基本講座 -->
-          <article class="past-course" id="line-course">
-            <a class="past-course-media" href="/images/seminar/line-course.jpg" target="_blank" rel="noopener">
-              <img src="/images/seminar/line-course.jpg" alt="公式LINE 基本講座のチラシ" loading="lazy">
-            </a>
-            <div class="past-course-body">
-              <h3>公式LINE 基本講座</h3>
-              <p>公式LINEでできること、おすすめの使い方をご紹介する講座です。「公式LINEって何ができるの？」というところから始めます。</p>
-              <div class="course-history">
-                <p class="course-history-title">これまでの開催</p>
-                <ul>
-                  <li>2026年10月16日（金）</li>
-                </ul>
-              </div>
-              <p class="past-course-ask">またやってほしい方は、公式LINEで「LINE講座」とお送りください。</p>
-            </div>
-          </article>
-
-          <!-- はじめてのAIセミナー -->
-          <article class="past-course" id="ai-seminar">
-            <a class="past-course-media" href="/images/seminar/ai-seminar.jpg" target="_blank" rel="noopener">
-              <img src="/images/seminar/ai-seminar.jpg" alt="はじめてのAIセミナーのチラシ" loading="lazy">
-            </a>
-            <div class="past-course-body">
-              <h3>はじめてのAIセミナー</h3>
-              <p>「なんで急にAIだらけ？」から、話します。AIのこれまでといまの状況、AIにできること・できないこと、暮らしの中での使いどころ、気をつけること。この4つを2時間でお話しします。</p>
-              <div class="course-history">
-                <p class="course-history-title">これまでの開催</p>
-                <ul>
-                  <li>2026年9月25日（金）<a href="https://note.com/loyal_dill1011/n/ndfa1ad85a104" target="_blank" rel="noopener">この回の様子を読む（note）</a></li>
-                </ul>
-              </div>
-              <p class="past-course-ask">またやってほしい方は、公式LINEで「AIセミナー」とお送りください。</p>
-            </div>
-          </article>
-
-          <!-- 地域活動、はじめの一歩セミナー -->
-          <article class="past-course" id="first-step">
-            <a class="past-course-media" href="/images/seminar/first-step-seminar.jpg" target="_blank" rel="noopener">
-              <img src="/images/seminar/first-step-seminar.jpg" alt="地域活動 はじめの一歩セミナー 第1回のチラシ" loading="lazy">
-            </a>
-            <div class="past-course-body">
-              <h3>地域活動、はじめの一歩セミナー</h3>
-              <p>地域で何かを始めたいけれど、何から手をつければいいか分からない。そういう方のための少人数の会です。</p>
-              <div class="course-history">
-                <p class="course-history-title">これまでの開催</p>
-                <ul>
-                  <li>2026年9月11日（金）</li>
-                </ul>
-              </div>
-              <p class="past-course-ask">またやってほしい方は、公式LINEで「セミナー」とお送りください。</p>
-            </div>
-          </article>
-
-        </div>
-
-      </section>
-
-      <section class="event-list" id="voices">
-        <h2 class="event-section-title">受講した方の声</h2>
-        <div class="voices">
-          <figure class="voice"><blockquote>初めてAIでチラシを作る事ができて、本当に感動しました！また機会があれば是非参加したいです！</blockquote><figcaption>チラシ作り講座（2026年7月）受講者アンケートより</figcaption></figure>
-          <figure class="voice"><blockquote>プロンプトは自身で考えるものだと思っていたので、プロンプトをAIに作成してもらうという事を知れたのが収穫でした。</blockquote><figcaption>チラシ作り講座 ステップアップ編（2026年9月）受講者アンケートより</figcaption></figure>
-          <figure class="voice"><blockquote>AIを音声で使いこなすことが、意外とスムーズにできたのが嬉しかったです。</blockquote><figcaption>はじめてのAIセミナー（2026年9月）受講者アンケートより</figcaption></figure>
-        </div>
-      </section>
-
-      <div class="past-link-bottom">
-        <a href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINEで知らせを受け取る</a>
+        <article class="evc" id="hp-course">
+          <a href="/images/seminar/hp-course.jpg"><img src="/images/seminar/hp-course.jpg" alt="はじめてのホームページ講座のチラシ" loading="lazy"></a>
+          <div>
+            <h3>はじめてのホームページ講座</h3>
+            <p>自分で直せるHPを、その場で作ってみます。ホームページって何？というかんたんな解説、無料で使えるサービスの紹介、自分で直せるHPとAIで直せるHPのお話をして、Canvaで実際に作ってみます。</p>
+            <dl><dt>これまで</dt><dd>2026年11月20日（金）／11月6日（金）</dd></dl>
+            <p class="note">またやってほしい方は、公式LINEで「HP講座」とお送りください。</p>
+          </div>
+        </article>
+        <article class="evc" id="line-course">
+          <a href="/images/seminar/line-course.jpg"><img src="/images/seminar/line-course.jpg" alt="公式LINE 基本講座のチラシ" loading="lazy"></a>
+          <div>
+            <h3>公式LINE 基本講座</h3>
+            <p>公式LINEでできること、おすすめの使い方をご紹介する講座です。「公式LINEって何ができるの？」というところから始めます。</p>
+            <dl><dt>これまで</dt><dd>2026年10月16日（金）</dd></dl>
+            <p class="note">またやってほしい方は、公式LINEで「LINE講座」とお送りください。</p>
+          </div>
+        </article>
+        <article class="evc" id="ai-seminar">
+          <a href="/images/seminar/ai-seminar.jpg"><img src="/images/seminar/ai-seminar.jpg" alt="はじめてのAIセミナーのチラシ" loading="lazy"></a>
+          <div>
+            <h3>はじめてのAIセミナー</h3>
+            <p>「なんで急にAIだらけ？」から、話します。AIのこれまでといまの状況、AIにできること・できないこと、暮らしの中での使いどころ、気をつけること。この4つを2時間でお話しします。</p>
+            <dl><dt>これまで</dt><dd>2026年9月25日（金）（<a href="https://note.com/loyal_dill1011/n/ndfa1ad85a104" target="_blank" rel="noopener">この回の様子を読む</a>）</dd></dl>
+            <p class="note">またやってほしい方は、公式LINEで「AIセミナー」とお送りください。</p>
+          </div>
+        </article>
+        <article class="evc" id="first-step">
+          <a href="/images/seminar/first-step-seminar.jpg"><img src="/images/seminar/first-step-seminar.jpg" alt="地域活動、はじめの一歩セミナーのチラシ" loading="lazy"></a>
+          <div>
+            <h3>地域活動、はじめの一歩セミナー</h3>
+            <p>地域で何かを始めたいけれど、何から手をつければいいか分からない。そういう方のための少人数の会です。</p>
+            <dl><dt>これまで</dt><dd>2026年9月11日（金）</dd></dl>
+            <p class="note">またやってほしい方は、公式LINEで「セミナー」とお送りください。</p>
+          </div>
+        </article>
       </div>
+    </div>
+  </section>
 
-    </main>
+  <section class="band" id="voices">
+    <div class="wrap">
+      <h2>受講した方の声</h2>
+      <div class="shelf" style="margin-top:18px">
+        <div class="box"><p>初めてAIでチラシを作る事ができて、本当に感動しました！また機会があれば是非参加したいです！</p><p class="note">チラシ作り講座（2026年7月）受講者アンケートより</p></div>
+        <div class="box"><p>プロンプトは自身で考えるものだと思っていたので、プロンプトをAIに作成してもらうという事を知れたのが収穫でした。</p><p class="note">チラシ作り講座 ステップアップ編（2026年9月）受講者アンケートより</p></div>
+        <div class="box"><p>AIを音声で使いこなすことが、意外とスムーズにできたのが嬉しかったです。</p><p class="note">はじめてのAIセミナー（2026年9月）受講者アンケートより</p></div>
+      </div>
+    </div>
+  </section>
 
-    <footer class="foot">
-      <!-- フッター（2026-12-08・重いの299）：お知らせ（公式LINE・インスタ）／実績／やっている人／応援・お店／note・Substack／個人情報・特商法 -->
-      <div class="foot-news">
-        <b>高島の会のお知らせ</b>
-        <span class="foot-item"><a class="fbtn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a><img class="foot-qr" src="/images/line_qr.png" alt="公式LINE友だち追加用QR" width="84" height="84" loading="lazy" decoding="async"></span>
-        <span class="foot-item"><a class="fbtn insta" href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram</a><img class="foot-qr" src="/images/insta_qr.png" alt="Instagramフォロー用QR" width="84" height="84" loading="lazy" decoding="async"></span>
-      </div>
-      <div class="foot-links" role="navigation" aria-label="そのほかのページ">
-        <a href="/results/">実績</a>
-        <a href="/about/">やっている人</a>
-        <a href="/project/">プロジェクトについて</a>
-        <a href="/ouen/">応援・お店</a>
-        <a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a>
-        <a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a>
-        <a href="/privacy/">個人情報の扱い</a>
-        <a href="/tokushoho/">特定商取引法に基づく表記</a>
-      </div>
-      <div class="foot-copy">© 2025 遊べるお寺プロジェクト</div>
-    </footer>
-  </div>
+  <!-- 【案】の段 -->
+  <section class="band alt">
+    <div class="wrap">
+      <h2>この講座を、うちでも開いてほしい方へ</h2>
+      <p class="lead">団体・施設・サロンで、講座をひらくこともできます。4〜8回の連続の講座を、一緒にひらく形もできます。</p>
+      <div class="btns"><a class="btn" href="/request.html">団体・施設の方へ</a><a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINEで知らせを受け取る</a></div>
+    </div>
+  </section>
+</main>
+
+<!-- 応援の帯（入口にはせず、どのページにも同じ1行） -->
+<div class="ouen">無料で置いている道具は、応援で続いています<a class="btn" href="/ouen/">応援する</a></div>
+
+<footer class="foot">
+  <nav aria-label="そのほかのページ">
+    <a href="/events/">会に参加する</a><a href="/tanomu/">頼む</a><a href="/jibun/">自分でやる</a><a href="/mihon/">制作の見本</a><a href="/seminar/">講座</a><a href="/tsukuru/">制作</a><a href="/request">団体・施設の方へ</a><a href="/consult/">個別相談</a><a href="/dougu/">地域の道具</a><a href="/results/">実績</a><a href="/about/">やっている人</a><a href="/project/">プロジェクトについて</a><a href="/ouen/">応援する</a><a href="/contact/">お問い合わせ</a><a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a><a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a><a href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram ↗</a><a href="/privacy/">個人情報の扱い</a><a href="/tokushoho/">特定商取引法に基づく表記</a>
+  </nav>
+  <small>© 2025 遊べるお寺プロジェクト（滋賀県高島市）</small>
+</footer>
 </body>
 </html>

@@ -5,902 +5,240 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>/* 古い住所（github.io）で開かれたら、新しい住所の同じページへ移す（2026年10月24日、Cloudflare Pagesへ引っ越し） */if(/\.github\.io$/.test(location.hostname)){location.replace("https://asoberu-otera.pages.dev"+location.pathname+location.search+location.hash);}</script>
   <link rel="canonical" href="https://asoberu-otera.pages.dev/events/" />
-  <title>イベント | 遊べるお寺プロジェクト</title>
-  <meta name="description" content="遊べるお寺プロジェクトのイベント情報。チラシと紹介文でわかりやすくご案内します。" />
-
-  <style>
-    :root{
-      --sky:#22a7ff;
-      --sand:#f7ce52;
-      --ink:#2b2b2b;
-      --paper:#fff;
-      --maxw:1100px;
-      --rail:16px;
-    }
-    @media (min-width:900px){ :root{ --rail:24px; } }
-
-    html,body{
-      margin:0;
-      padding:0;
-      color:var(--ink);
-      line-height:1.75;
-      font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
-    }
-
-    body{ background:var(--sand); }
-
-    .container{
-      max-width:var(--maxw);
-      margin:0 auto;
-      background:var(--paper);
-      min-height:100vh;
-      box-shadow:0 0 6px rgba(0,0,0,.05);
-    }
-
-    header{
-      background:#fff;
-      border-bottom:2px solid var(--sand);
-      padding:0 var(--rail);
-    }
-
-    .visually-hidden{
-      position:absolute;
-      left:-9999px;
-    }
-
-    nav{
-      background:#fff;
-      position:relative;
-      border-bottom:2px solid var(--sand);
-    }
-
-    nav::after{
-      content:"";
-      position:absolute;
-      left:0;
-      right:0;
-      bottom:-2px;
-      height:3px;
-      background:var(--sky);
-    }
-
-    nav .wrap{
-      max-width:var(--maxw);
-      margin:0 auto;
-      padding:0 var(--rail);
-      display:flex;
-      gap:0;
-      justify-content:center;
-      overflow:auto;
-    }
-
-    nav a{
-      color:#333;
-      text-decoration:none;
-      padding:18px clamp(14px,2.6vw,28px);
-      font-weight:700;
-      font-size:clamp(18px,2.2vw,22px);
-      white-space:nowrap;
-    }
-
-    nav a + a{ border-left:2px solid #ddd; }
-    nav a:hover{ background:#fafafa; }
-
-    main{
-      padding:28px var(--rail) 56px;
-    }
-
-    h1{
-      margin:.2em 0 .4em;
-      font-size:clamp(24px,3.2vw,36px);
-    }
-
-    .page-lead{
-      margin:0 0 18px;
-      color:#555;
-    }
-
-    .past-link-top{
-      text-align:right;
-      margin:0 0 22px;
-    }
-
-    .past-link-bottom{
-      text-align:center;
-      margin:28px 0 0;
-    }
-
-    .past-link-top a,
-    .past-link-bottom a{
-      display:inline-block;
-      padding:.55rem 1rem;
-      border-radius:999px;
-      background:#f0f3f8;
-      color:#1b2b44;
-      text-decoration:none;
-      font-weight:700;
-    }
-
-    .past-link-bottom a{
-      padding:.7rem 1.2rem;
-      background:#f3b700;
-      color:#111;
-      box-shadow:0 6px 14px rgba(243,183,0,.25);
-    }
-
-    .event-list{
-      display:grid;
-      gap:28px;
-      margin-top:10px;
-    }
-
-    .event-section-title{
-      margin:10px 0 -8px;
-      padding:.45rem .85rem;
-      border-left:6px solid var(--sky);
-      background:#f7fbff;
-      font-size:clamp(20px,2.4vw,26px);
-    }
-
-    .event-section-note{
-      margin:-12px 0 -6px;
-      color:#666;
-      font-size:.95rem;
-    }
-
-    .event{
-      border:1px solid #dfe6ee;
-      border-radius:14px;
-      padding:18px;
-      background:#fff;
-    }
-
-    .event.featured{
-      border:2px solid #f3b700;
-      background:#fffdf2;
-    }
-
-    .event-wrap{
-      display:grid;
-      grid-template-columns:minmax(260px, 420px) 1fr;
-      gap:22px;
-      align-items:start;
-    }
-
-    .event-media a{
-      display:block;
-      border-radius:10px;
-      overflow:hidden;
-      border:1px solid #e9eef3;
-      background:#fff;
-    }
-
-    .event-media img{
-      width:100%;
-      height:auto;
-      display:block;
-      max-height:340px;
-      object-fit:contain;
-      background:#fff;
-    }
-
-    /* 2枚チラシ：PCでは横並び、スマホでは下のmedia指定で縦並び */
-    .flyer-double{
-      display:grid;
-      grid-template-columns:repeat(2, minmax(0, 1fr));
-      gap:10px;
-      align-items:start;
-    }
-
-    .flyer-double a{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-    }
-
-    .flyer-double img{
-      width:100%;
-      max-height:300px;
-      object-fit:contain;
-    }
-
-    .event-body h3{
-      margin:0 0 .35em;
-      font-size:clamp(20px,2.6vw,28px);
-    }
-
-    .event-date{
-      margin:.2em 0 1em;
-      color:#666;
-      font-weight:600;
-    }
-
-    .event-body p{
-      margin:.7em 0;
-    }
-
-    .badge{
-      display:inline-block;
-      margin-left:.5rem;
-      padding:.15em .55em;
-      border-radius:8px;
-      font-size:.8rem;
-      background:#e9f6ff;
-      color:#056;
-      font-weight:700;
-    }
-
-    .badge.important{
-      background:#fff0b8;
-      color:#5a4300;
-    }
-
-    .event-cta{
-      margin-top:12px;
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-    }
-
-    .btn{
-      display:inline-block;
-      text-decoration:none;
-      font-weight:700;
-      background:#1f6fff;
-      color:#fff;
-      padding:.65rem 1.2rem;
-      border-radius:999px;
-      box-shadow:0 4px 14px rgba(31,111,255,.18);
-    }
-
-    .btn:hover{
-      filter:brightness(.96);
-    }
-
-    .btn.sec{
-      background:#f0f3f8;
-      color:#1b2b44;
-      box-shadow:none;
-    }
-
-    footer{
-      background:#f7f7f7;
-      border-top:1px solid #eee;
-      padding:14px var(--rail);
-      text-align:center;
-      font-size:.9rem;
-      color:#666;
-    }
-
-    @media (max-width:800px){
-      .event-wrap{
-        grid-template-columns:1fr;
-      }
-
-      .event-media img{
-        max-height:280px;
-      }
-
-      .flyer-double{
-        grid-template-columns:1fr;
-      }
-
-      .flyer-double img{
-        max-height:220px;
-      }
-
-      .past-link-top{
-        text-align:left;
-      }
-    }
-  
-    /* ===== ナビ：項目が7つになり、中央寄せのままだと先頭が画面外へ切れて
-       スクロールでも戻れなくなるため修正（2026-08-24） ===== */
-    nav .wrap{ justify-content:flex-start; }
-    nav .wrap > :first-child{ margin-left:auto; }
-    nav .wrap > :last-child{ margin-right:auto; }
-    /* 7項目だと元の文字サイズ・余白では枠（1100px）に収まらず右が切れるため詰める */
-    nav a{ padding:18px clamp(10px,1.6vw,20px); font-size:clamp(16px,1.6vw,20px); }
-    @media (max-width:860px){
-      /* 狭い画面では横スクロールにせず、折り返して7項目すべてを見せる。
-         隠れた項目はスクロールできることに気づかれないため。 */
-      nav .wrap{ flex-wrap:wrap; justify-content:center; overflow:visible; }
-      nav .wrap > :first-child{ margin-left:0; }
-      nav .wrap > :last-child{ margin-right:0; }
-      nav a{ padding:12px 14px; font-size:16px; }
-      nav a + a{ border-left:0; }
-    }
-    @media (max-width:420px){
-      nav a{ padding:9px 8px; font-size:14px; }
-    }
-</style>
-<style>
-/* ===== メニューを5つ＋小さな2段目にした（2026-10-21） ===== */
-nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
-.subnav{ background:#fffdf3; border-bottom:1px solid #f0e3b0; }
-.subnav .subwrap{ max-width:1100px; margin:0 auto; padding:8px 12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
-.subnav a{ text-decoration:none; color:#333; font-weight:700; font-size:15px; line-height:1.4; padding:6px 14px; border-radius:999px; border:1px solid #e6d9a6; background:#fff; white-space:nowrap; }
-.subnav a[aria-current="page"]{ background:#f7ce52; border-color:#f7ce52; }
-@media (max-width:420px){ .subnav a{ font-size:14px; padding:5px 11px; } }
-</style>
-<style>
-/* ===== フッター（2026-12-08・重いの299）。トップの「高島の会のお知らせ」の段をここへ移した ===== */
-footer.foot{ background:#f7f7f7; border-top:1px solid #eee; padding:18px var(--rail,16px) 16px; text-align:center; font-size:.9rem; color:#666; }
-.foot-news{ display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:center; align-items:center; margin:0 0 14px; }
-.foot-news b{ color:#2b2b2b; width:100%; font-size:.95rem; }
-.foot-item{ display:inline-flex; align-items:center; gap:10px; }
-.fbtn{ display:inline-block; padding:7px 20px; border-radius:999px; color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; box-shadow:0 3px 8px rgba(0,0,0,.12); }
-.fbtn.line{ background:#06C755; }
-.fbtn.insta{ background:linear-gradient(100deg,#E8853C 0%,#D14C7A 55%,#9B4BC4 100%); }
-.foot-qr{ width:84px; height:84px; background:#fff; border-radius:6px; padding:3px; box-shadow:0 1px 4px rgba(0,0,0,.12); }
-@media (max-width:700px){ .foot-qr{ display:none; } }
-.foot-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 4px; margin:0 auto 10px; max-width:760px; }
-.foot-links a{ color:#3f4a55; text-decoration:none; padding:3px 10px; border-radius:999px; border:1px solid #e3e3e3; background:#fff; font-size:.85rem; white-space:nowrap; }
-.foot-links a:hover{ background:#fffbea; }
-.foot-copy{ font-size:.85rem; }
-</style>
+  <title>会に参加する | 遊べるお寺プロジェクト</title>
+  <meta name="description" content="滋賀県高島市でひらいている会の日程。健康麻雀・ボードゲーム・AIサロン・活動者カフェ・オンラインのおてらじお。お申し込みは公式LINEから。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <!-- 新しい見た目「生成りと墨」（2026-12-11・重いの330）。構成と文の正本＝司令塔の 45_HP/見直し（2026年12月）/ほかのページの構成と文（正本）.md。前の形は git の履歴に -->
+  <link rel="stylesheet" href="/css/v2.css">
 </head>
-
 <body>
-  <div class="container">
-    <header>
-      <span class="visually-hidden">遊べるお寺プロジェクト</span>
-    </header>
 
-    <!-- メニュー＝入口3つ＋お問い合わせ（2026-12-08・重いの299・流れの1枚の2.。言い方はAIの仮） -->
-<nav aria-label="主なナビゲーション">
-  <div class="wrap">
-    <a href="/">ホーム</a>
+<header class="site">
+  <a class="logo" href="/">遊べるお寺プロジェクト<small>滋賀県高島市で、遊びの会をひらいています</small></a>
+  <nav class="gnav" aria-label="主なナビゲーション">
     <a href="/events/" aria-current="page">会に参加する</a>
-    <a href="/tsukuru/">講座・制作</a>
-    <a href="/request">団体・施設の方へ</a>
-    <a href="/contact/">お問い合わせ</a>
+    <a href="/tanomu/">頼む</a>
+    <a href="/jibun/">自分でやる</a>
+    <a href="/mihon/">制作の見本</a>
+    <a href="/about/">やっている人</a>
+  </nav>
+  <div class="btns">
+    <a class="btn ln" href="/contact/">お問い合わせ</a>
+    <a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a>
   </div>
-</nav>
-<div class="subnav"><div class="subwrap">
-  <a href="/events/" aria-current="page">これからの会</a>
-  <a href="/events/past.html">これまでの会</a>
-  <a href="/online/">オンライン</a>
-  <a href="/takashimahjong/">たかしまーじゃん</a>
-</div></div>
+</header>
 
-    <main>
-      <h1>今後のイベント情報</h1>
-
-      <p class="page-lead">
-        遊べるお寺プロジェクトが関わるイベント・講座・定期活動のご案内です。
-        詳細は各チラシや申込フォームをご確認ください。
-      </p>
-
-      <div class="past-link-top">
-        <a href="/events/past.html">▶ これまでのイベントを見る</a>
-      </div>
-
-      <section class="event-list">
-
-        <h2 class="event-section-title">近日開催イベント</h2>
-        <p class="event-section-note">
-          開催日が近い順に掲載しています。
-        </p>
-
-
-
-
-<!-- みんなのボドゲ会 IN ココハウス（AIでゲームづくり体験つき） 2026年12月12日 -->
-<article class="event" id="cocohouse-boardgame-2026-1212">
-  <div class="event-wrap">
-
-    <div class="event-media">
-      <a href="/images/events/bodoge-cocohouse-20261212.jpg" target="_blank" rel="noopener">
-        <img
-          src="/images/events/bodoge-cocohouse-20261212.jpg"
-          alt="2026年12月12日開催 みんなのボドゲ会 IN ココハウス（AIでゲームづくり体験つき）のチラシ"
-          loading="lazy"
-        >
-      </a>
+<main>
+  <!-- 正本：ほかのページの構成と文（正本）.md の B。
+       ⚠️ 会が終わったら、カードを /events/past.html へ移し、トップの「これからの会」の3つも入れかえる -->
+  <section class="phead">
+    <div class="wrap">
+      <p class="crumb"><a href="/">トップ</a> ＞ 会に参加する</p>
+      <h1>会に参加する</h1>
+      <p>遊べるお寺プロジェクトが関わるイベント・講座・定期活動のご案内です。詳細は各チラシや申込フォームをご確認ください。高島の会のお申し込みは、公式LINEから。</p>
+      <div class="btns"><a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINEを友だち追加</a><a class="btn ln" href="/events/past.html">これまでのイベント</a></div>
     </div>
+  </section>
 
-    <div class="event-body">
-      <h3>
-        みんなのボドゲ会 IN ココハウス
-        <span class="badge">参加者募集中</span>
-      </h3>
+  <section class="band">
+    <div class="wrap">
+      <h2>これからの会</h2>
+      <p class="lead">開催日が近い順に掲載しています。</p>
+      <div class="stack">
 
-      <p class="event-date">
-        2026年12月12日（土）<br>
-        13:00〜16:30<br>
-        会場：ココハウス（高島市今津町今津224-1）魚屋さんと自転車屋さんの間
-      </p>
-
-      <p>
-        今回は特別企画！　AIでゲームづくり体験もできます。
-      </p>
-
-      <p>
-        作りたいゲームのアイデアを伝えて、AIと一緒にゲームを作ってみよう。<br>
-        1組 約30分・無料（1組2人まで）／作ったゲームはスマホで遊べます／小学生は保護者の方と一緒にどうぞ
-      </p>
-
-      <p>
-        参加費：無料<br>
-        対象：どなたでも参加できます（小学生〜高校生、保護者の方も歓迎）<br>
-        事前申込制（途中参加・途中退出OK）
-      </p>
-
-      <p>
-        お申し込みは公式LINEから。ボドゲ会だけ →「ボドゲ会」、ゲームづくり体験も →「ゲームづくり」と送ってください。<br>
-        体験の時間は、LINEのお返事で決めます（空きがあれば当日も）。
-      </p>
-
-      <p>
-        主催：遊べるお寺プロジェクト
-      </p>
-
-      <div class="event-cta">
-        <a class="btn" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">
-          公式LINEで申し込む
-        </a>
-        <a class="btn sec" href="/images/events/bodoge-cocohouse-20261212.jpg" target="_blank" rel="noopener">
-          チラシを大きく見る
-        </a>
-      </div>
-    </div>
-
-  </div>
-</article>
-<!-- 遊べるおてらじお 2回目 2026年12月16日（水）（2026年12月3日） -->
-<article class="event" id="oterajio-2026-1216">
-  <div class="event-wrap">
-
-    <div class="event-media">
-      <a href="/images/events/oterajio-20261216.jpg" target="_blank" rel="noopener">
-        <img
-          src="/images/events/oterajio-20261216.jpg"
-          alt="2026年12月16日開催 遊べるおてらじお 2回目のチラシ"
-          loading="lazy"
-        >
-      </a>
-    </div>
-
-    <div class="event-body">
-      <h3>
-        遊べるおてらじお 2回目
-        <span class="badge">無料・申込なし</span>
-      </h3>
-
-      <p class="event-date">
-        2026年12月16日（水）<br>
-        19:30〜20:30<br>
-        会場：バーチャルお寺（oVice・オンライン）
-      </p>
-
-      <p>
-        会いに行けるラジオ。今回のテーマは「年の終わりに、手放すものを1つ決める」。<br>
-        新年の抱負を背負う前に、今年の荷物をひとつおろそう。
-      </p>
-
-      <p>
-        19:30 お坊さんの話（30分）<br>
-        20:00 来た人とおしゃべり（30分）<br>
-        20:30 おわり<br>
-        聞くだけでもOK・スマホでもOK
-      </p>
-
-      <p>
-        参加費：無料・申込なし<br>
-        主催：遊べるお寺プロジェクト
-      </p>
-
-      <div class="event-cta">
-        <a class="btn" href="/online/">
-          入り方を見る
-        </a>
-        <a class="btn sec" href="/images/events/oterajio-20261216.jpg" target="_blank" rel="noopener">
-          チラシを大きく見る
-        </a>
-      </div>
-    </div>
-
-  </div>
-</article>
-<!-- AIサロン 2026年12月18日（金） -->
-<article class="event" id="ai-salon-2026-1218">
-  <div class="event-wrap">
-
-    <div class="event-media">
-      <a href="/images/events/ai-salon-20261218.jpg" target="_blank" rel="noopener">
-        <img
-          src="/images/events/ai-salon-20261218.jpg"
-          alt="2026年12月18日（金）開催 AIサロンのチラシ"
-          loading="lazy"
-        >
-      </a>
-    </div>
-
-    <div class="event-body">
-      <h3>
-        スマホで、みんなで AIサロン
-        <span class="badge">参加者募集中</span>
-      </h3>
-
-      <p class="event-date">
-        2026年12月18日（金）<br>
-        10:00〜12:00<br>
-        会場：コミュニティサロン Wan<br>
-        住所：高島市安曇川町南船木301-1
-      </p>
-
-      <p>
-        お茶を飲みながら、スマホのAIをその場でいっしょに試す会です。はじめての方も大丈夫です。<br>
-        やってみたいこと、困っていること、持ってきてください。<br>
-        たとえば：冷蔵庫の中身から、今夜のおかず／散歩で見つけた花の名前／旅の思い出を、1枚の新聞に
-      </p>
-
-      <p>
-        参加費：1,000円（飲み物つき）<br>
-        定員：6名<br>
-        持ち物：スマホだけ<br>
-        駐車場あり<br>
-        主催：遊べるお寺プロジェクト
-      </p>
-
-      <div class="event-cta">
-        <a class="btn" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">
-          公式LINEに「AIサロン」と送る
-        </a>
-        <a class="btn sec" href="/images/events/ai-salon-20261218.jpg" target="_blank" rel="noopener">
-          チラシを大きく見る
-        </a>
-      </div>
-    </div>
-
-  </div>
-</article>
-<!-- 活動者カフェ in 高島 2026年12月22日 -->
-<article class="event" id="katsudousha-cafe-2026-1222">
-  <div class="event-wrap">
-
-    <div class="event-media">
-      <a href="/images/events/katsudousha-cafe-20261030.jpg" target="_blank" rel="noopener">
-        <img
-          src="/images/events/katsudousha-cafe-20261030.jpg"
-          alt="活動者カフェ in 高島のチラシ"
-          loading="lazy"
-        >
-      </a>
-    </div>
-
-    <div class="event-body">
-      <h3>
-        活動者カフェ in 高島
-        <span class="badge">第2回</span>
-      </h3>
-
-      <p class="event-date">
-        2026年12月22日（火）<br>
-        10:00〜12:00<br>
-        会場：コミュニティサロン Wan<br>
-        住所：高島市安曇川町南船木301-1
-      </p>
-
-      <p>
-        すでに活動している方も、これから始めてみたい方も。<br>
-        個人事業主や活動者どうしで、相談ごとや、ほかの人のやり方を、気軽にしゃべれる場です。
-      </p>
-
-      <p>
-        参加費：500円（コーヒー1杯つき）
-      </p>
-
-      <div class="event-cta">
-        <a class="btn" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">
-          公式LINEに「活動者カフェ」と送る
-        </a>
-        <a class="btn sec" href="/images/events/katsudousha-cafe-20261030.jpg" target="_blank" rel="noopener">
-          チラシを大きく見る
-        </a>
-      </div>
-    </div>
-
-  </div>
-</article>
-<!-- 除昼の鐘 2026年12月31日 -->
-<article class="event" id="jochu-no-kane-2026-1231">
-  <div class="event-wrap">
-
-    <div class="event-media">
-      <a href="/images/events/jochu-no-kane-20261231.jpg" target="_blank" rel="noopener">
-        <img
-          src="/images/events/jochu-no-kane-20261231.jpg"
-          alt="2026年12月31日開催 除昼の鐘を突きにいこう！のチラシ"
-          loading="lazy"
-        >
-      </a>
-    </div>
-
-    <div class="event-body">
-      <h3>
-        除昼の鐘を突きにいこう！
-        <span class="badge">予約不要</span>
-      </h3>
-
-      <p class="event-date">
-        2026年12月31日（木）<br>
-        11:00〜15:00（鐘を突くのは 11:30〜12:30）<br>
-        会場：長善寺<br>
-        住所：高島市マキノ町小荒路581（金色の観音様が目印）
-      </p>
-
-      <p>
-        一年のしめくくりを、あたたかく。
-      </p>
-
-      <p>
-        あたたかコーナー：焼き芋・マシュマロ・ソーセージ・お茶・ボードゲーム
-      </p>
-
-      <p>
-        参加費：無料<br>
-        対象：どなたでも（予約不要）
-      </p>
-
-      <p>
-        駐車場の表示があります。いっぱいの場合は、近くの公園に停めてください。<br>
-        集落内は徐行運転でお願いします。<br>
-        悪天候のときは中止します。
-      </p>
-
-      <p>
-        主催：遊べるお寺プロジェクト
-      </p>
-
-      <div class="event-cta">
-        <a class="btn" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">
-          公式LINEで問い合わせる
-        </a>
-        <a class="btn sec" href="/images/events/jochu-no-kane-20261231.jpg" target="_blank" rel="noopener">
-          チラシを大きく見る
-        </a>
-      </div>
-    </div>
-
-  </div>
-</article>
-
-
-
-        <h2 class="event-section-title">定期開催・継続イベント</h2>
-        <p class="event-section-note">
-          定期的に開催している活動です。これまでの開催日や内容もあわせて掲載しています。
-        </p>
-
-        <!-- みんなの健康麻雀講座（Wan・第2・第4金曜）
-             2026-10-24、講座のページから移した（本人「麻雀に参加している人が対象だから、イベントに入れた方が見る」）。
-             ▼開催が終わったら「次回」の日付を消し、「これまでの開催」の一番前に足す -->
-        <article class="event" id="mahjong-course">
-          <div class="event-wrap">
-            <div class="event-media">
-              <a href="/images/seminar/mahjong-course.jpg" target="_blank" rel="noopener">
-                <img src="/images/seminar/mahjong-course.jpg" alt="みんなの健康麻雀講座のチラシ" loading="lazy">
-              </a>
-            </div>
-
-            <div class="event-body">
-              <h3>みんなの健康麻雀講座 <span class="badge">参加者募集中</span></h3>
-
-              <p class="event-date">
-                毎月第2・第4金曜日<br>
-                午前 10:00〜12:00 ／ 午後 13:00〜15:00（どちらか好きな時間に）<br>
-                次回：12月11日（金）<br><br>
-
-                会場：コミュニティサロン Wan<br>
-                住所：高島市安曇川町南船木301-1
-              </p>
-
-              <p>
-                <strong>チー・ポン・役、点数計算まで覚える講座です。</strong>
-                麻雀のルールを少し知っている方、もっと強くなりたい方へ。
-                午前の回と午後の回は同じ内容なので、どちらか好きな時間にお越しください。<br>
-                賭けない・飲まない・吸わない、健康麻雀です。
-              </p>
-
-              <p>
-                参加費：各回500円（当日払い）<br>
-                定員：午前・午後 各8名（申込制）<br>
-                これまでの開催（Wan）：11月27日・11月13日・10月23日・10月9日（午前・午後）／9月25日・9月11日（午前）
-              </p>
-
-              <div class="event-cta">
-                <a class="btn" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">
-                  公式LINEに「麻雀講座」と送る
-                </a>
-                <a class="btn sec" href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">
-                  InstagramのDMで申し込む
-                </a>
-              </div>
-            </div>
+        <article class="evc" id="cocohouse-boardgame-2026-1212">
+          <a href="/images/events/bodoge-cocohouse-20261212.jpg"><img src="/images/events/bodoge-cocohouse-20261212.jpg" alt="みんなのボドゲ会 IN ココハウスのチラシ" loading="lazy"></a>
+          <div>
+            <div class="date">12月12日（土）13:00〜16:30<span class="tag">参加者募集中</span></div>
+            <h3>みんなのボドゲ会 IN ココハウス</h3>
+            <p>今回は特別企画！ AIでゲームづくり体験もできます。作りたいゲームのアイデアを伝えて、AIと一緒にゲームを作ってみよう。1組 約30分・無料（1組2人まで）／作ったゲームはスマホで遊べます／小学生は保護者の方と一緒にどうぞ</p>
+            <dl>
+              <dt>会場</dt><dd>ココハウス（高島市今津町今津224-1）魚屋さんと自転車屋さんの間</dd>
+              <dt>参加費</dt><dd>無料</dd>
+              <dt>対象</dt><dd>どなたでも参加できます（小学生〜高校生、保護者の方も歓迎）</dd>
+              <dt>申し込み</dt><dd>事前申込制（途中参加・途中退出OK）。公式LINEに、ボドゲ会だけ →「ボドゲ会」、ゲームづくり体験も →「ゲームづくり」と送ってください。体験の時間は、LINEのお返事で決めます（空きがあれば当日も）。</dd>
+            </dl>
+            <div class="btns"><a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINEで申し込む</a><a class="btn ln" href="/images/events/bodoge-cocohouse-20261212.jpg">チラシを大きく見る</a></div>
           </div>
         </article>
 
-
-        <!-- 健康麻雀会 -->
-        <article class="event" id="kenko-mahjong">
-          <div class="event-wrap">
-            <div class="event-media">
-              <a href="/images/events/mahjong-imazu-20261006.jpg" target="_blank" rel="noopener">
-                <img src="/images/events/mahjong-imazu-20261006.jpg" alt="みんなの健康麻雀 IN 今津のチラシ" loading="lazy">
-              </a>
-            </div>
-
-            <div class="event-body">
-              <h3>健康麻雀会 <span class="badge">参加者募集中</span></h3>
-
-              <p class="event-date">
-                開催予定日（毎月第4日曜日）<br>
-                ※変更する場合は、こちらの予定日を書き換えますのでご確認ください。<br><br>
-
-                2026年<br>
-                12月20日（12月は第3日曜）<br>
-                時間：13:00〜17:00<br>
-                会場：今津ヴォーリズ資料館 2階（高島市今津町今津175）
-              </p>
-
-              <p>
-                初心者から経験者まで、どなたでも参加できる健康麻雀の集いです。<br>
-                点数計算が不安な方もスタッフがサポートします。
-              </p>
-
-              <p>
-                参加費：500円・申込不要<br>
-                定員20名（5卓）※超えた場合は、交代で打ちます
-              </p>
-            </div>
+        <article class="evc" id="oterajio-2026-1216">
+          <a href="/images/events/oterajio-20261216.jpg"><img src="/images/events/oterajio-20261216.jpg" alt="遊べるおてらじお 2回目のチラシ" loading="lazy"></a>
+          <div>
+            <div class="date">12月16日（水）19:30〜20:30<span class="tag">無料・申込なし</span></div>
+            <h3>遊べるおてらじお 2回目</h3>
+            <p>会いに行けるラジオ。今回のテーマは「年の終わりに、手放すものを1つ決める」。新年の抱負を背負う前に、今年の荷物をひとつおろそう。</p>
+            <dl>
+              <dt>会場</dt><dd>バーチャルお寺（oVice・オンライン）</dd>
+              <dt>流れ</dt><dd>19:30 お坊さんの話（30分）／20:00 来た人とおしゃべり（30分）／20:30 おわり</dd>
+              <dt>参加費</dt><dd>無料・申込なし。聞くだけでもOK・スマホでもOK</dd>
+            </dl>
+            <div class="btns"><a class="btn" href="/online/">入り方を見る</a><a class="btn ln" href="/images/events/oterajio-20261216.jpg">チラシを大きく見る</a></div>
           </div>
         </article>
 
-
-        <!-- みんなの健康麻雀 IN 安曇川（コミュニティサロンWan） -->
-        <article class="event" id="kenko-mahjong-wan">
-          <div class="event-wrap">
-            <div class="event-media">
-              <a href="/images/events/mahjong-wan-20261006.jpg" target="_blank" rel="noopener">
-                <img src="/images/events/mahjong-wan-20261006.jpg" alt="みんなの健康麻雀 IN 安曇川のチラシ" loading="lazy">
-              </a>
-            </div>
-
-            <div class="event-body">
-              <h3>みんなの健康麻雀 IN 安曇川 <span class="badge">参加者募集中</span></h3>
-
-              <p class="event-date">
-                毎月第1・第3金曜日 13:00〜17:00<br><br>
-
-                会場：コミュニティサロン Wan<br>
-                住所：高島市安曇川町南船木301-1
-              </p>
-
-              <p>
-                初めての方も、久しぶりの方も参加できます。<br>
-                点数計算が不安な方はサポートします。
-              </p>
-
-              <p>
-                参加費：500円・申込不要<br>
-                定員12名（3卓）※超えた場合は、交代で打ちます<br>
-                駐車場あり（詳しい行き方はチラシの地図をご覧ください）
-              </p>
-
-              <div class="event-cta">
-                <a class="btn sec" href="/images/events/mahjong-wan-20261006.jpg" target="_blank" rel="noopener">
-                  チラシを大きく見る
-                </a>
-              </div>
-            </div>
+        <article class="evc" id="ai-salon-2026-1218">
+          <a href="/images/events/ai-salon-20261218.jpg"><img src="/images/events/ai-salon-20261218.jpg" alt="スマホで、みんなで AIサロンのチラシ" loading="lazy"></a>
+          <div>
+            <div class="date">12月18日（金）10:00〜12:00<span class="tag">参加者募集中</span></div>
+            <h3>スマホで、みんなで AIサロン</h3>
+            <p>お茶を飲みながら、スマホのAIをその場でいっしょに試す会です。はじめての方も大丈夫です。やってみたいこと、困っていること、持ってきてください。たとえば：冷蔵庫の中身から、今夜のおかず／散歩で見つけた花の名前／旅の思い出を、1枚の新聞に</p>
+            <dl>
+              <dt>会場</dt><dd>コミュニティサロン Wan（高島市安曇川町南船木301-1）駐車場あり</dd>
+              <dt>参加費</dt><dd>1,000円（飲み物つき）</dd>
+              <dt>定員</dt><dd>6名</dd>
+              <dt>持ち物</dt><dd>スマホだけ</dd>
+            </dl>
+            <div class="btns"><a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINEに「AIサロン」と送る</a><a class="btn ln" href="/images/events/ai-salon-20261218.jpg">チラシを大きく見る</a></div>
           </div>
         </article>
 
-
-        <!-- みんなのボドゲ会 in ココハウス -->
-        <article class="event" id="cocohouse-boardgame">
-          <div class="event-wrap">
-            <div class="event-media">
-              <a href="/images/events/bodoge-cocohouse-20261212.jpg" target="_blank" rel="noopener">
-                <img src="/images/events/bodoge-cocohouse-20261212.jpg" alt="みんなのボドゲ会 in ココハウスのチラシ（2026年12月12日）" loading="lazy">
-              </a>
-            </div>
-
-            <div class="event-body">
-              <h3>みんなのボドゲ会 in ココハウス <span class="badge">参加者募集中</span></h3>
-
-              <p class="event-date">
-                開催予定日（月1回開催）<br>
-                ※変更する場合は、こちらの予定日を書き換えますのでご確認ください。<br><br>
-
-                2026年<br>
-                12月12日（土）<br><br>
-
-                時間：13:00〜16:30
-              </p>
-
-              <p>
-                ココハウスで開催する、ボードゲームや人狼ゲームなどを楽しむ会です。<br>
-                12月12日は特別企画で、AIでゲームづくり体験もあります。事前申込制です（公式LINEから）。<br>
-                詳しい内容・対象・場所などはチラシをご確認ください。
-              </p>
-            </div>
+        <article class="evc" id="katsudousha-cafe-2026-1222">
+          <a href="/images/events/katsudousha-cafe-20261030.jpg"><img src="/images/events/katsudousha-cafe-20261030.jpg" alt="活動者カフェ in 高島のチラシ" loading="lazy"></a>
+          <div>
+            <div class="date">12月22日（火）10:00〜12:00<span class="tag">第2回</span></div>
+            <h3>活動者カフェ in 高島</h3>
+            <p>すでに活動している方も、これから始めてみたい方も。個人事業主や活動者どうしで、相談ごとや、ほかの人のやり方を、気軽にしゃべれる場です。</p>
+            <dl>
+              <dt>会場</dt><dd>コミュニティサロン Wan（高島市安曇川町南船木301-1）</dd>
+              <dt>参加費</dt><dd>500円（コーヒー1杯つき）</dd>
+            </dl>
+            <div class="btns"><a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINEに「活動者カフェ」と送る</a><a class="btn ln" href="/images/events/katsudousha-cafe-20261030.jpg">チラシを大きく見る</a></div>
           </div>
         </article>
 
-
-
-                <!-- みんなのボドゲ会 IN ぱれっと -->
-        <article class="event" id="boardgame-palette-2026-0718">
-          <div class="event-wrap">
-            <div class="event-media">
-              <a href="/images/events/boardgame-palette-20260718.jpg" target="_blank" rel="noopener">
-                <img src="/images/events/boardgame-palette-20260718.jpg" alt="みんなのボドゲ会 IN ぱれっとのチラシ" loading="lazy">
-              </a>
-            </div>
-
-            <div class="event-body">
-              <h3>みんなのボドゲ会 IN ぱれっと <span class="badge">次回は未定</span></h3>
-
-              <p class="event-date">
-                開催予定日（月1回開催）<br>
-                ※変更する場合は、こちらの予定日を書き換えますのでご確認ください。<br><br>
-
-                次の日程は、決まりしだいここに載せます<br><br>
-
-                時間：13:00〜16:30<br>
-                会場：虹の会 ぱれっと<br>
-                住所：高島市新旭町藁園3086
-              </p>
-
-              <p>
-                ボードゲームや人狼ゲームなどを楽しむ交流イベントです。
-                どなたでも参加できます。おひとりでの参加も歓迎です。
-              </p>
-
-              <p>
-                参加費：無料<br>
-              </p>
-
-              <div class="event-cta">
-                <a class="btn sec" href="/images/events/boardgame-palette-20260718.jpg" target="_blank" rel="noopener">
-                  チラシを大きく見る
-                </a>
-              </div>
-            </div>
+        <article class="evc" id="jochu-no-kane-2026-1231">
+          <a href="/images/events/jochu-no-kane-20261231.jpg"><img src="/images/events/jochu-no-kane-20261231.jpg" alt="除昼の鐘を突きにいこう！のチラシ" loading="lazy"></a>
+          <div>
+            <div class="date">12月31日（木）11:00〜15:00<span class="tag">予約不要</span></div>
+            <h3>除昼の鐘を突きにいこう！</h3>
+            <p>一年のしめくくりを、あたたかく。鐘を突くのは 11:30〜12:30。あたたかコーナー：焼き芋・マシュマロ・ソーセージ・お茶・ボードゲーム</p>
+            <dl>
+              <dt>会場</dt><dd>長善寺（高島市マキノ町小荒路581・金色の観音様が目印）</dd>
+              <dt>参加費</dt><dd>無料。どなたでも（予約不要）</dd>
+              <dt>駐車場</dt><dd>駐車場の表示があります。いっぱいの場合は、近くの公園に停めてください。集落内は徐行運転でお願いします。</dd>
+              <dt>天気</dt><dd>悪天候のときは中止します。</dd>
+            </dl>
+            <div class="btns"><a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINEで問い合わせる</a><a class="btn ln" href="/images/events/jochu-no-kane-20261231.jpg">チラシを大きく見る</a></div>
           </div>
         </article>
 
-
-        <div class="past-link-bottom">
-          <a href="/seminar/">▶ 講座・セミナーの一覧はこちら</a>
-          <a href="/events/past.html">▶ これまでのイベントを見る</a>
-        </div>
-
-      </section>
-    </main>
-
-    <footer class="foot">
-      <!-- フッター（2026-12-08・重いの299）：お知らせ（公式LINE・インスタ）／実績／やっている人／応援・お店／note・Substack／個人情報・特商法 -->
-      <div class="foot-news">
-        <b>高島の会のお知らせ</b>
-        <span class="foot-item"><a class="fbtn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a><img class="foot-qr" src="/images/line_qr.png" alt="公式LINE友だち追加用QR" width="84" height="84" loading="lazy" decoding="async"></span>
-        <span class="foot-item"><a class="fbtn insta" href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram</a><img class="foot-qr" src="/images/insta_qr.png" alt="Instagramフォロー用QR" width="84" height="84" loading="lazy" decoding="async"></span>
       </div>
-      <div class="foot-links" role="navigation" aria-label="そのほかのページ">
-        <a href="/results/">実績</a>
-        <a href="/about/">やっている人</a>
-        <a href="/project/">プロジェクトについて</a>
-        <a href="/ouen/">応援・お店</a>
-        <a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a>
-        <a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a>
-        <a href="/privacy/">個人情報の扱い</a>
-        <a href="/tokushoho/">特定商取引法に基づく表記</a>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <h2>毎月の会</h2>
+      <p class="lead">定期的に開催している活動です。</p>
+      <div class="stack">
+
+        <article class="evc" id="mahjong-course">
+          <a href="/images/seminar/mahjong-course.jpg"><img src="/images/seminar/mahjong-course.jpg" alt="みんなの健康麻雀講座のチラシ" loading="lazy"></a>
+          <div>
+            <div class="date">毎月第2・第4金曜日<span class="tag">参加者募集中</span></div>
+            <h3>みんなの健康麻雀講座</h3>
+            <p>チー・ポン・役、点数計算まで覚える講座です。麻雀のルールを少し知っている方、もっと強くなりたい方へ。午前の回と午後の回は同じ内容なので、どちらか好きな時間にお越しください。賭けない・飲まない・吸わない、健康麻雀です。</p>
+            <dl>
+              <dt>時間</dt><dd>午前 10:00〜12:00 ／ 午後 13:00〜15:00</dd>
+              <dt>次回</dt><dd>12月11日（金）</dd>
+              <dt>会場</dt><dd>コミュニティサロン Wan（高島市安曇川町南船木301-1）</dd>
+              <dt>参加費</dt><dd>各回500円（当日払い）</dd>
+              <dt>定員</dt><dd>午前・午後 各8名（申込制）</dd>
+            </dl>
+            <div class="btns"><a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINEに「麻雀講座」と送る</a><a class="btn ln" href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">InstagramのDMで申し込む</a></div>
+          </div>
+        </article>
+
+        <article class="evc" id="kenko-mahjong">
+          <a href="/images/events/mahjong-imazu-20261006.jpg"><img src="/images/events/mahjong-imazu-20261006.jpg" alt="健康麻雀会（今津）のチラシ" loading="lazy"></a>
+          <div>
+            <div class="date">毎月第4日曜日<span class="tag">参加者募集中</span></div>
+            <h3>健康麻雀会</h3>
+            <p>初心者から経験者まで、どなたでも参加できる健康麻雀の集いです。点数計算が不安な方もスタッフがサポートします。</p>
+            <dl>
+              <dt>次回</dt><dd>12月20日（12月は第3日曜）。変更する場合は、ここの予定日を書き換えます</dd>
+              <dt>時間</dt><dd>13:00〜17:00</dd>
+              <dt>会場</dt><dd>今津ヴォーリズ資料館 2階（高島市今津町今津175）</dd>
+              <dt>参加費</dt><dd>500円・申込不要</dd>
+              <dt>定員</dt><dd>20名（5卓）※超えた場合は、交代で打ちます</dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="evc" id="kenko-mahjong-wan">
+          <a href="/images/events/mahjong-wan-20261006.jpg"><img src="/images/events/mahjong-wan-20261006.jpg" alt="みんなの健康麻雀 IN 安曇川のチラシ" loading="lazy"></a>
+          <div>
+            <div class="date">毎月第1・第3金曜日 13:00〜17:00<span class="tag">参加者募集中</span></div>
+            <h3>みんなの健康麻雀 IN 安曇川</h3>
+            <p>初めての方も、久しぶりの方も参加できます。点数計算が不安な方はサポートします。</p>
+            <dl>
+              <dt>会場</dt><dd>コミュニティサロン Wan（高島市安曇川町南船木301-1）駐車場あり</dd>
+              <dt>参加費</dt><dd>500円・申込不要</dd>
+              <dt>定員</dt><dd>12名（3卓）※超えた場合は、交代で打ちます</dd>
+            </dl>
+            <div class="btns"><a class="btn ln" href="/images/events/mahjong-wan-20261006.jpg">チラシを大きく見る</a></div>
+          </div>
+        </article>
+
+        <article class="evc" id="cocohouse-boardgame">
+          <a href="/images/events/bodoge-cocohouse-20261212.jpg"><img src="/images/events/bodoge-cocohouse-20261212.jpg" alt="みんなのボドゲ会 in ココハウスのチラシ" loading="lazy"></a>
+          <div>
+            <div class="date">月1回（次回 12月12日（土）13:00〜16:30）<span class="tag">参加者募集中</span></div>
+            <h3>みんなのボドゲ会 in ココハウス</h3>
+            <p>ココハウスで開催する、ボードゲームや人狼ゲームなどを楽しむ会です。12月12日は特別企画で、AIでゲームづくり体験もあります。事前申込制です（公式LINEから）。</p>
+          </div>
+        </article>
+
+        <article class="evc" id="boardgame-palette-2026-0718">
+          <a href="/images/events/boardgame-palette-20260718.jpg"><img src="/images/events/boardgame-palette-20260718.jpg" alt="みんなのボドゲ会 IN ぱれっとのチラシ" loading="lazy"></a>
+          <div>
+            <div class="date">月1回<span class="tag">次回は未定</span></div>
+            <h3>みんなのボドゲ会 IN ぱれっと</h3>
+            <p>ボードゲームや人狼ゲームなどを楽しむ交流イベントです。どなたでも参加できます。おひとりでの参加も歓迎です。次の日程は、決まりしだいここに載せます。</p>
+            <dl>
+              <dt>時間</dt><dd>13:00〜16:30</dd>
+              <dt>会場</dt><dd>虹の会 ぱれっと（高島市新旭町藁園3086）</dd>
+              <dt>参加費</dt><dd>無料</dd>
+            </dl>
+          </div>
+        </article>
+
       </div>
-      <div class="foot-copy">© 2025 遊べるお寺プロジェクト</div>
-    </footer>
-  </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>オンラインの会・講座・これまでの会</h2>
+      <div class="shelf">
+        <a href="/online/"><b>オンライン</b><span>バーチャルお寺の「遊べるおてらじお」。スマホでも聞けます</span></a>
+        <a href="/seminar/"><b>講座</b><span>AI秘書・チラシ・ホームページ・公式LINE。少人数の講座</span></a>
+        <a href="/events/past.html"><b>これまでのイベント</b><span>終わった会と、その報告（note）</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 【案】の段 -->
+  <section class="band alt">
+    <div class="wrap">
+      <h2>会を、うちでも開いてほしい方へ</h2>
+      <p class="lead">健康麻雀・ボードゲーム・座禅・講座は、施設やサロン、地域の行事に出張してひらくこともできます。</p>
+      <a class="btn" href="/tanomu/">頼む</a>
+    </div>
+  </section>
+</main>
+
+<!-- 応援の帯（入口にはせず、どのページにも同じ1行） -->
+<div class="ouen">無料で置いている道具は、応援で続いています<a class="btn" href="/ouen/">応援する</a></div>
+
+<footer class="foot">
+  <nav aria-label="そのほかのページ">
+    <a href="/events/">会に参加する</a><a href="/tanomu/">頼む</a><a href="/jibun/">自分でやる</a><a href="/mihon/">制作の見本</a><a href="/seminar/">講座</a><a href="/tsukuru/">制作</a><a href="/request">団体・施設の方へ</a><a href="/consult/">個別相談</a><a href="/dougu/">地域の道具</a><a href="/results/">実績</a><a href="/about/">やっている人</a><a href="/project/">プロジェクトについて</a><a href="/ouen/">応援する</a><a href="/contact/">お問い合わせ</a><a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a><a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a><a href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram ↗</a><a href="/privacy/">個人情報の扱い</a><a href="/tokushoho/">特定商取引法に基づく表記</a>
+  </nav>
+  <small>© 2025 遊べるお寺プロジェクト（滋賀県高島市）</small>
+</footer>
 </body>
 </html>

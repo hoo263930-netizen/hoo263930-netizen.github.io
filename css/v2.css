@@ -128,3 +128,73 @@ a.door:hover{transform:translateY(-3px)}
   .door{min-height:150px;padding:16px}.door b{font-size:17px}.door img{width:44px;height:44px}
   .ouen .btn{margin:10px 0 0}
 }
+
+/* ===== トップ以外のページ（2026-12-11夜・重いの330の続き）=====
+   構成と文の正本＝司令塔の 45_HP/見直し（2026年12月）/ほかのページの構成と文（正本）.md */
+.gnav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.phead{padding:clamp(36px,5vw,64px) var(--rail) clamp(24px,3vw,36px);border-bottom:1px solid #1e1c1922}
+.phead h1{margin:0 0 10px;font-size:clamp(30px,4.2vw,46px);line-height:1.3}
+.phead p{margin:0;color:var(--ink2);max-width:46em}
+.phead .btns{margin-top:20px}
+.crumb{font-size:13px;color:var(--ink2);margin:0 0 10px}
+.crumb a{text-underline-offset:3px}
+h3{font-size:19px;line-height:1.45;margin:0 0 6px}
+.box{background:var(--paper);padding:22px 24px;border-left:4px solid var(--g)}
+.box p{margin:6px 0}
+.box .btns{margin-top:14px}
+.stack{display:grid;gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;background:#d9d3c6;color:#6b655b;font-size:13px;text-align:center;padding:10px;line-height:1.5}
+.ph.wide{aspect-ratio:16/9}
+/* 分かれ道の札（頼む） */
+.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fork>div{display:flex;flex-direction:column;gap:6px;background:var(--paper);padding:22px 24px;border-top:4px solid var(--g)}
+.fork .num{font-family:"Zen Old Mincho",serif;font-size:14px;color:var(--g)}
+.fork b{font-size:20px;line-height:1.4}
+.fork p{margin:0;font-size:15px;color:var(--ink2)}
+.fork .price{font-size:14px;color:var(--ink)}
+.fork .btns{margin-top:auto;padding-top:10px}
+/* 見本 */
+.mihon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.mihon>div{display:flex;flex-direction:column;background:var(--paper)}
+.mihon>div>img,.mihon .ph{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;background:#fff}
+.mihon .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mihon b{font-size:18px}
+.mihon p{margin:0;font-size:14px;color:var(--ink2)}
+.mihon .btns{margin-top:auto;padding-top:10px}
+.mihon .btn{min-height:40px;font-size:13px;padding:0 14px}
+/* 会のカード（会に参加する） */
+.evc{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;background:var(--paper);padding:20px}
+.evc>a>img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;background:#fff}
+.evc .date{font-family:"Zen Old Mincho",serif;font-size:20px;line-height:1.4}
+.evc .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border:1px solid var(--g);color:var(--g);margin-left:6px;vertical-align:middle}
+.evc dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:2px 10px;margin:10px 0;font-size:14px}
+.evc dt{color:var(--ink2)}
+.evc dd{margin:0}
+.evc p{margin:6px 0;font-size:15px}
+.evc .btns{margin-top:12px}
+/* 表（料金） */
+.tbl{width:100%;border-collapse:collapse;background:var(--paper);font-size:15px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid #1e1c1918}
+.tbl th{width:34%;font-weight:700}
+.tbl td small{display:block;color:var(--ink2);font-size:13px}
+/* 流れ */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--paper);padding:14px 18px 14px 58px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.steps b{display:block}
+/* よくある質問 */
+.faq details{background:var(--paper);margin-bottom:8px;padding:0 18px}
+.faq summary{cursor:pointer;padding:14px 0;font-weight:700}
+.faq details p{margin:0 0 14px}
+.list{margin:0;padding-left:1.2em}
+.list li{margin:4px 0}
+.blank{background:#fff3c4;padding:0 4px}
+@media(max-width:860px){.mihon{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .fork,.grid2,.mihon{grid-template-columns:1fr}
+  .evc{grid-template-columns:1fr}
+  .evc>a>img{max-width:240px}
+  .tbl th,.tbl td{display:block;width:auto;border:0;padding:8px 14px 0}
+  .tbl td{padding-bottom:12px;border-bottom:1px solid #1e1c1918}
+}
