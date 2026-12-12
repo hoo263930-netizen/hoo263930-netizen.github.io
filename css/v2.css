@@ -199,104 +199,81 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
   .tbl td{padding-bottom:12px;border-bottom:1px solid #1e1c1918}
 }
 
-/* ===== 第2版の直し（2026-12-12・別のAIの点検 1回目＝6点の3つ）=====
-   ①箱と緑の線を減らす（緑の線はトップの入口4つと、頼むの札だけ）②会のページの一覧と表 ③スマホの上の帯・字の大きさと濃さ */
-:root{--ink2:#3f3b35}
-.box,.shelf a,.recv>div{border-left:0}
-h2 img{display:none}
-.lead,.box p,.evc p,.door span,.mihon p,.fork p,.shelf span,.recv p{font-size:16px}
-.evc dl{font-size:15px}
-.note{font-size:14px}
-/* 流れ：白い帯をやめて、番号つきの行に */
-.steps{gap:14px}
-.steps li{background:none;padding:2px 0 2px 44px}
-.steps li::before{left:0;top:2px}
-.steps.row{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-/* 箱をやめた段 */
-.plain h3{margin-top:0}
-.grid2.plain{gap:32px}
-/* 道具の札（自分でやる）：絵つき */
-.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.tools a{display:flex;flex-direction:column;gap:6px;background:var(--paper);text-decoration:none;padding-bottom:16px}
-.tools img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
-.tools b{font-size:18px;padding:6px 16px 0}
-.tools span{font-size:15px;color:var(--ink2);padding:0 16px;line-height:1.7}
-.tools a:hover b{text-decoration:underline}
-/* 文字だけの行の一覧（自分でやるの「習う」・頼むの下） */
-.links,ul.more{list-style:none;margin:0;padding:0;border-top:1px solid #1e1c1922}
-ul.more{margin-top:22px}
-.links li,ul.more li{border-bottom:1px solid #1e1c1922}
-.links a,ul.more a{display:block;padding:14px 28px 14px 0;font-weight:700;text-decoration:none;position:relative}
-.links a::after,ul.more a::after{content:"→";position:absolute;right:4px;top:14px}
-.links span,ul.more span{display:block;font-weight:400;font-size:15px;color:var(--ink2)}
-.links a:hover,ul.more a:hover{text-decoration:underline}
-/* 会のページ：日にちの一覧・毎月の会の表 */
-.band.idx{padding-top:24px;padding-bottom:8px}
-.ev-idx td:first-child{white-space:nowrap;font-family:"Zen Old Mincho",serif;font-weight:700}
-.ev-idx th,.mtbl th{background:var(--bg2);width:auto}
-.ev-idx a,.mtbl a{text-underline-offset:3px}
-.mtbl td{font-size:15px}
-.mtbl b{display:block}
-.mtbl .thumb{float:left;margin:0 12px 4px 0}
-.mtbl .thumb img{width:64px;aspect-ratio:3/4;object-fit:cover;object-position:top}
-/* 見本の写真の置き場を灰色に戻す */
-.mihon .ph{background:#d9d3c6}
-@media(max-width:860px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== 第3版（2026-12-12午後）：ほかのページも、トップと同じ作りに（こーせん「昨日のトップの案」）=====
+   頭は写真（.top.sub）・見出しにキャラ・会はチラシの札（.evcard）・頼むは入口の札（.door）・写真の並び（.pics） */
+.top.sub{min-height:clamp(320px,46vh,440px)}
+.top.sub h1{font-size:clamp(32px,4.4vw,50px);margin-bottom:12px}
+.top.sub p{font-size:16px;margin-bottom:14px}
+.top.sub .tx{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
+.top .crumb{color:#f5f1e8cc;margin-bottom:12px;font-size:13px}
+.top .crumb a{color:#f5f1e8}
+.top .btn.line{background:var(--line);border-color:var(--line);color:#fff}
+/* 会の札：チラシが主役 */
+.evgrid{gap:28px 22px}
+.evcard{display:flex;flex-direction:column;background:var(--paper);padding:0 0 16px}
+.evcard .fl img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.evcard .date{font-family:"Zen Old Mincho",serif;font-size:18px;line-height:1.4;padding:14px 16px 0}
+.evcard .tag{display:inline-block;font-family:"Noto Sans JP",sans-serif;font-size:12px;font-weight:700;padding:1px 8px;border:1px solid var(--g);color:var(--g);margin-left:6px;vertical-align:middle}
+.evcard h3{font-size:18px;padding:4px 16px 0;margin:0}
+.evcard dl{display:grid;grid-template-columns:4em minmax(0,1fr);gap:0 8px;margin:8px 16px 12px;font-size:14px;color:var(--ink2)}
+.evcard dd{margin:0}
+.evcard .btns{margin:auto 16px 0}
+.evcard .btn{width:100%;white-space:normal;text-align:center;line-height:1.4;padding:8px 12px;font-size:14px}
+/* 頼む：入口の札 */
+.doors .door{min-height:0}
+.door .num{font-family:"Zen Old Mincho",serif;font-size:14px;color:var(--g)}
+.door .price{color:var(--ink);font-size:14px}
+.door .btns{margin-top:10px}
+.door .btns .btn{min-height:40px;font-size:13px;padding:0 14px}
+.shelf.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+/* 道具の札 */
+.work{background:var(--paper);padding-bottom:16px}
+.work p{margin:0 16px 10px;font-size:14px;color:var(--ink2)}
+.grid4 .work b{margin:12px 16px 4px}
+.grid4 .work .btns{margin:0 16px}
+@media(max-width:860px){.evgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
   .site .btns .ln{display:none}
-  .site{flex-wrap:wrap;column-gap:10px}.logo{font-size:17px}.logo small{font-size:10.5px}.site .btns .btn{padding:0 14px}
+  .logo{font-size:17px}.logo small{font-size:10.5px}.site .btns .btn{padding:0 14px}
   .gnav{overflow-x:visible;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:14px}
   .gnav a{padding:6px 0}
-  .steps.row{grid-template-columns:1fr;gap:14px}
-  .tools{grid-template-columns:1fr 1fr;gap:12px}
-  .tools b{font-size:16px;padding:4px 10px 0}.tools span{font-size:14px;padding:0 10px}
-  /* 会の札：左にチラシの小さい絵、右に日にちと名前。説明は2行まで */
-  .evc{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px}
-  .evc>a>img{max-width:none}
-  .evc p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .evc .date{font-size:17px}
-  .evc .btns .btn.ln{display:none}
-  .evc .btns .btn{width:100%}
-  .ev-idx thead{display:none}
-  .ev-idx td{display:table-cell;padding:10px 8px;border-bottom:1px solid #1e1c1918;font-size:15px}
-  .ev-idx td:last-child{display:none}
-  .mtbl thead{display:none}
-  .mtbl tr{display:block;border-bottom:1px solid #1e1c1922;padding:6px 0}
-  .mtbl td{display:block;padding:4px 14px;border:0}
+  .top.sub{min-height:360px}
+  .evgrid{grid-template-columns:1fr 1fr;gap:16px 12px}
+  .evcard .date{font-size:15px;padding:10px 10px 0}.evcard h3{font-size:15px;padding:2px 10px 0}
+  .evcard dl{display:block;margin:6px 10px 10px;font-size:13px}.evcard dt{display:none}
+  .evcard .btns{margin:auto 10px 0}.evcard .btn{font-size:13px}
+  .shelf.two{grid-template-columns:1fr}
+  .grid4 .work{grid-column:auto}
 }
-
-/* ===== 第2版の直し・その2（2026-12-12・別のAIの点検 2回目＝7点の3つ）=====
-   ①スマホの会の札：チラシを左に浮かせ、表とボタンは札の幅いっぱい ②白い箱は1ページ1段まで（plain＝箱なし・lines＝文字の行） ③講座の「これまで」は小さい札 */
-.plain .box,.grid2.plain>div{background:none;padding:0}
-.shelf.plain{gap:28px}
-.grid2.plain.lined>div{border-top:1px solid #1e1c1933;padding-top:16px}
-.flatdoor .door{border-top:0;min-height:0;background:none;padding:0 0 14px;border-bottom:1px solid #1e1c1933}
-.door{min-height:0}
-.door img{height:44px;width:auto;margin-top:10px}
-.shelf.lines{display:block;border-top:1px solid #1e1c1922}
-.shelf.lines a{display:block;background:none;padding:14px 28px 14px 0;border-bottom:1px solid #1e1c1922;position:relative}
-.shelf.lines a::after{content:"→";position:absolute;right:4px;top:14px}
-.shelf.lines b{display:block}
-.shelf.lines a:hover b{text-decoration:underline}
-.evc.past{grid-template-columns:110px minmax(0,1fr);padding:14px 16px;gap:18px}
 @media(max-width:600px){
-  .evc,.evc.past{display:block;padding:14px}
+  .evc{display:block;padding:14px}
   .evc::after{content:"";display:block;clear:both}
   .evc>a{float:left;width:96px;margin:0 14px 6px 0}
-  .evc>a>img{width:100%}
+  .evc>a>img{width:100%;max-width:none}
   .evc dl,.evc .btns{clear:both}
-  .evc dl{grid-template-columns:4.5em minmax(0,1fr)}
-  .evc .btns .btn{white-space:normal;text-align:center;line-height:1.4;padding:10px 14px;height:auto}
+  .evc .btns .btn{white-space:normal;text-align:center;line-height:1.4;padding:10px 14px}
 }
-
-/* ===== その3（2026-12-12・点検 3回目＝8点のあとの細かい直し）===== */
-.door img{display:none}
-.flatdoor{display:block;border-top:1px solid #1e1c1922}
-.flatdoor .door{display:block;padding:14px 28px 14px 0;border-bottom:1px solid #1e1c1922;position:relative}
-.flatdoor .door::after{content:"→";position:absolute;right:4px;top:14px}
-.flatdoor .door b{display:block;font-size:17px}
-.flatdoor .door:hover{transform:none}.flatdoor .door:hover b{text-decoration:underline}
+/* 第3版・点検1回目（7点）の直し */
+.evgrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.btn.nolink{cursor:default}
+.shelf a b::after{content:"　→"}
+.grid4 .door{min-height:0}
+.band-list{list-style:none;padding:0;display:grid;gap:10px}
+.band-list li{background:var(--paper);padding:12px 18px;margin:0;border-left:4px solid var(--g)}
+@media(max-width:860px){.evgrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
-  .evc p{display:block;-webkit-line-clamp:unset;overflow:visible}
-  .evc .btns .btn.ln{display:block;width:auto;background:none;border:0;min-height:0;padding:8px 0 0;font-size:14px;font-weight:400;text-decoration:underline;text-align:left;color:var(--ink)}
+  .evgrid,.evgrid.four{grid-template-columns:1fr}
+  .evcard .date{font-size:17px;padding:12px 14px 0}.evcard h3{font-size:17px;padding:2px 14px 0}
+  .evcard dl{display:grid;grid-template-columns:4em minmax(0,1fr);margin:8px 14px 12px;font-size:14px}.evcard dt{display:block}
+  .evcard .btns{margin:auto 14px 0}
 }
+.od a.door b::after{content:"　→"}
+/* 第3版・点検2回目（7.5点）の直し */
+.door .btns{margin-top:auto;padding-top:10px}
+@media(min-width:861px){.band-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+  .grid4.doors{grid-template-columns:1fr}
+  .doors .door{position:relative;padding-right:64px}
+  .doors .door img{position:absolute;right:14px;top:16px;width:40px;height:40px;margin:0}
+}
+.doors .door img{margin-top:12px}
