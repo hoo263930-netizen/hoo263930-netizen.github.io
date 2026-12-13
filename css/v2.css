@@ -278,3 +278,12 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
   .doors .door img{position:absolute;right:14px;top:16px;width:40px;height:40px;margin:0}
 }
 .doors .door img{margin-top:12px}
+
+/* 大切にしていること（トップ・12/13） */
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.values>div{background:var(--paper);padding:22px 22px 20px;display:flex;flex-direction:column}
+.values .num{font-family:"Zen Old Mincho",serif;font-size:28px;color:var(--g);line-height:1}
+.values b{display:block;font-size:19px;margin:8px 0 6px}
+.values p{font-size:15px;color:var(--ink2);margin:0 0 14px}
+.values .btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.values{grid-template-columns:1fr}}
