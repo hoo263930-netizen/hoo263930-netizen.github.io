@@ -238,6 +238,7 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
   .gnav{overflow-x:visible;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:14px}
   .gnav a{padding:6px 0}
   .top.sub{min-height:360px}
+  .top.sub.face{min-height:520px}.top.sub.face .slides img{object-position:50% 8%!important}
   .evgrid{grid-template-columns:1fr 1fr;gap:16px 12px}
   .evcard .date{font-size:15px;padding:10px 10px 0}.evcard h3{font-size:15px;padding:2px 10px 0}
   .evcard dl{display:block;margin:6px 10px 10px;font-size:13px}.evcard dt{display:none}
