@@ -327,3 +327,6 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
 .vform button{margin-top:12px;justify-self:start}
 #form h2{margin-bottom:18px}
 #req{margin-left:6px;font-size:12px;color:#fff;background:#b0413e;padding:1px 6px}
+.evcard .nofl{display:flex;flex-direction:column;justify-content:center;gap:8px;aspect-ratio:4/5;padding:24px;background:var(--g);color:#fff;text-align:center}
+.evcard .nofl b{font-size:22px;line-height:1.4}
+.evc .nofl-s{display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;padding:20px;background:var(--g);color:#fff;text-align:center;font-size:20px;line-height:1.5}
