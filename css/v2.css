@@ -317,3 +317,4 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
 .kifu-use .work img{aspect-ratio:auto;height:200px;width:100%;object-fit:cover}
 .kifu-use .work b{display:block;margin:12px 16px 4px}
 .kifu-use .work p{margin:0 16px 16px;font-size:15px;color:var(--ink2)}
+#kifu .tbl th{width:8em;white-space:nowrap}
