@@ -63,7 +63,7 @@
         <textarea id="message" name="message" required rows="6" placeholder="例：麻雀のルールなら教えられます&#10;例：子どもが遊べる場所が、近くに少ない"></textarea>
         <label for="name">お名前（なくても送れます）</label>
         <input type="text" id="name" name="name">
-        <label for="email">メールアドレス（一緒にやりたい方・返事がほしい方）</label>
+        <label for="email">メール（一緒にやりたい方・返事がほしい方）<span id="req" hidden>必須</span></label>
         <input type="email" id="email" name="email">
         <label for="area">お住まい（選ばなくても送れます）</label>
         <select id="area" name="area"><option value="">選んでください</option><option>高島市内</option><option>高島市の外</option></select>
@@ -78,7 +78,7 @@
     </div>
   </section>
   <script>
-    document.querySelectorAll('.vform input[name=kind]').forEach(function(r){r.addEventListener('change',function(){document.getElementById('email').required=(r.value==='一緒にやりたい'&&r.checked);});});
+    document.querySelectorAll('.vform input[name=kind]').forEach(function(r){r.addEventListener('change',function(){var on=(r.value==='一緒にやりたい'&&r.checked);document.getElementById('email').required=on;document.getElementById('req').hidden=!on;});});
     document.querySelectorAll('.door[data-kind]').forEach(function(d){d.addEventListener('click',function(){var k=d.getAttribute('data-kind');var r=document.querySelector('.vform input[name=kind][value^="'+k+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('change'));}});});
   </script>
 </main>
