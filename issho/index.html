@@ -32,7 +32,7 @@
 <main>
   <!-- 12/14 こーせんの考え：一緒にやりたい人と、地域の声（困りごと・こうなったらいいな）を聞く場所。名前は仮。構成と文の正本＝ほかのページの構成と文（正本）.md -->
   <section class="top sub">
-    <div class="slides"><img class="on" src="/images/top/photo/otakiage.jpg" alt="湖のそばでのお焚き上げ会" fetchpriority="high"></div>
+    <div class="slides"><img class="on" src="/images/top/photo/festa.jpg" alt="地域のお祭りでの会のようす" fetchpriority="high"></div>
     <div class="tx">
       <p class="crumb"><a href="/">トップ</a> ＞ 一緒にやりませんか</p>
       <h1>一緒にやりませんか</h1>
@@ -43,15 +43,15 @@
   <section class="band">
     <div class="wrap">
       <div class="grid2">
-        <a class="door" href="#form" data-kind="一緒にやりたい"><b>一緒にやりたい方へ →</b><span>得意なこと、やってみたいことを教えてください。合いそうな会や企画があれば、こちらからご連絡します。</span><img src="/images/chara/akaoni.png" alt=""></a>
-        <a class="door" href="#form" data-kind="地域の声"><b>地域の声を送る →</b><span>「こういうことで困っている」「こうなったらいいな」。小さなことで大丈夫です。名前なしでも送れます。いただいた声は、会や講座を考えるときの参考にします。</span><img src="/images/chara/jizo.png" alt=""></a>
+        <a class="door" href="#form" data-kind="一緒にやりたい"><b>一緒にやりたい方へ →</b><span>得意なこと、やってみたいことを教えてください。たとえば、会の手伝い、教えられること、使ってほしい場所など。合いそうな会や企画があれば、こちらからご連絡します。</span><img src="/images/chara/akaoni.png" alt=""></a>
+        <a class="door" href="#form" ><b>地域の声を送る →</b><span>「こういうことで困っている」「こうなったらいいな」。小さなことで大丈夫です。名前なしでも送れます。いただいた声は、会や講座を考えるときの参考にします。そのままHPやSNSに載せることはありません。</span><img src="/images/chara/jizo.png" alt=""></a>
       </div>
     </div>
   </section>
 
   <section class="band alt" id="form">
     <div class="wrap">
-      <h2><img src="/images/chara/hotei.png" alt="">送る</h2>
+      <h2><img src="/images/chara/hotei.png" alt="">ここから送れます</h2>
       <form class="vform" action="https://formspree.io/f/mrbybkoe" method="POST">
         <fieldset>
           <legend>どちらですか</legend>
@@ -60,16 +60,16 @@
           <label><input type="radio" name="kind" value="地域の声（こうなったらいいな）"> 地域の声：こうなったらいいな</label>
         </fieldset>
         <label for="message">内容</label>
-        <textarea id="message" name="message" required rows="6" placeholder="例：麻雀ならルールを教えられます／子どもが遊べる場所が近くに少ない"></textarea>
+        <textarea id="message" name="message" required rows="6" placeholder="例：麻雀のルールなら教えられます&#10;例：子どもが遊べる場所が、近くに少ない"></textarea>
         <label for="name">お名前（なくても送れます）</label>
         <input type="text" id="name" name="name">
-        <label for="email">メールアドレス（返事がほしいときだけ）</label>
+        <label for="email">メールアドレス（一緒にやりたい方・返事がほしい方）</label>
         <input type="email" id="email" name="email">
-        <label for="area">お住まい（任意）</label>
+        <label for="area">お住まい（選ばなくても送れます）</label>
         <select id="area" name="area"><option value="">選んでください</option><option>高島市内</option><option>高島市の外</option></select>
         <input type="hidden" name="_subject" value="HPの「一緒にやりませんか」から">
-        <input type="hidden" name="_redirect" value="https://asoberu-otera.pages.dev/contact/thanks.html">
-        <input type="hidden" name="_next" value="https://asoberu-otera.pages.dev/contact/thanks.html">
+        <input type="hidden" name="_redirect" value="https://asoberu-otera.pages.dev/issho/thanks.html">
+        <input type="hidden" name="_next" value="https://asoberu-otera.pages.dev/issho/thanks.html">
         <input type="text" name="_gotcha" style="display:none">
         <button class="btn" type="submit">送る</button>
         <p class="note">送っていただいた内容の扱いは、<a href="/privacy/">個人情報の扱い</a>に書いています。</p>
@@ -78,7 +78,8 @@
     </div>
   </section>
   <script>
-    document.querySelectorAll('.door[data-kind]').forEach(function(d){d.addEventListener('click',function(){var k=d.getAttribute('data-kind');var r=document.querySelector('.vform input[name=kind][value^="'+k+'"]');if(r)r.checked=true;});});
+    document.querySelectorAll('.vform input[name=kind]').forEach(function(r){r.addEventListener('change',function(){document.getElementById('email').required=(r.value==='一緒にやりたい'&&r.checked);});});
+    document.querySelectorAll('.door[data-kind]').forEach(function(d){d.addEventListener('click',function(){var k=d.getAttribute('data-kind');var r=document.querySelector('.vform input[name=kind][value^="'+k+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('change'));}});});
   </script>
 </main>
 
