@@ -307,3 +307,7 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
 @media(max-width:560px){.gnav{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
 /* 個人の方へ：札3つはスマホで1列（12/14） */
 @media(max-width:860px){.grid3.doors{grid-template-columns:1fr;overflow:visible}}
+
+/* ご依頼の分かれ道：札の下を詰める（12/14） */
+.fork .door{min-height:150px}
+.grid3.doors .door img{width:46px;height:46px}
