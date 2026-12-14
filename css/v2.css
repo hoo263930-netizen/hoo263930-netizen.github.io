@@ -295,3 +295,13 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
 .grid5 .door b{font-size:18px}
 @media(max-width:1000px){.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.grid5{grid-template-columns:1fr}.grid5 .door{min-height:0}}
+
+/* プロジェクトとは（12/14）：本文の幅・やっている人・次の一歩の間 */
+#mokuteki p,#naze p{max-width:42em}
+.person{display:flex;gap:20px;align-items:center}
+.person img{width:140px;height:140px;object-fit:cover;border-radius:50%}
+#next h2{margin-bottom:22px}
+@media(max-width:560px){.grid4 .work b{font-size:15px;letter-spacing:-.03em;margin-left:12px;margin-right:12px}#dougu h2{font-size:22px}}
+@media(max-width:560px){.person{flex-direction:column;align-items:flex-start}}
+/* スマホの上のメニュー：4つを2列×2段に（12/14） */
+@media(max-width:560px){.gnav{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
