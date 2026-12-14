@@ -289,3 +289,9 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
 @media(max-width:860px){.values{grid-template-columns:1fr}}
 .values-note{margin:16px 0 0;font-size:15px;color:var(--ink2)}
 .values-note a{margin-left:.5em;color:var(--g)}
+/* トップの入口5つ（12/14） */
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.grid5 .door{min-height:200px;padding:18px}
+.grid5 .door b{font-size:18px}
+@media(max-width:1000px){.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid5{grid-template-columns:1fr}.grid5 .door{min-height:0}}
