@@ -318,3 +318,10 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
 .kifu-use .work b{display:block;margin:12px 16px 4px}
 .kifu-use .work p{margin:0 16px 16px;font-size:15px;color:var(--ink2)}
 #kifu .tbl th{width:8em;white-space:nowrap}
+
+/* 一緒にやりませんか のフォーム（12/14） */
+.vform{display:grid;gap:8px;max-width:640px;background:var(--paper);padding:24px}
+.vform fieldset{border:0;padding:0;margin:0 0 8px;display:grid;gap:6px}
+.vform legend,.vform>label{font-weight:700;margin-top:8px}
+.vform input[type=text],.vform input[type=email],.vform textarea,.vform select{font:inherit;padding:10px 12px;border:1px solid #cfc8b8;background:#fff;width:100%;box-sizing:border-box}
+.vform button{margin-top:12px;justify-self:start}

@@ -6,7 +6,7 @@
   <script>/* 古い住所（github.io）で開かれたら、新しい住所の同じページへ移す（2026年10月24日、Cloudflare Pagesへ引っ越し） */if(/\.github\.io$/.test(location.hostname)){location.replace("https://asoberu-otera.pages.dev"+location.pathname+location.search+location.hash);}</script>
   <link rel="canonical" href="https://asoberu-otera.pages.dev/issho/" />
   <title>一緒にやりませんか | 遊べるお寺プロジェクト</title>
-  <meta name="description" content="遊べるお寺プロジェクトの会や企画を、一緒に動かす人を募集するページです（準備中）。" />
+  <meta name="description" content="一緒に何かやりたい方と、「地域がこうなったらいいな」「こういうことで困っている」という声を受けつけています。名前なしでも送れます。滋賀県高島市・遊べるお寺プロジェクト。" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
@@ -21,28 +21,62 @@
     <a href="/project/">プロジェクトとは</a>
     <a href="/events/">イベント・会の予定</a>
     <a href="/tanomu/">ご依頼</a>
-    <a href="/issho/">一緒にやりませんか</a>
+    <a href="/issho/" aria-current="page">一緒にやりませんか</a>
   </nav>
   <div class="btns">
     <a class="btn ln" href="/contact/">お問い合わせ</a>
-    <a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a>
-  </div>
-</header>
-
-<main>
-  <!-- 12/14 こーせんの考え：一緒にやる人を集めるページ（見本＝いろあわせのHPの「いろあつまれ」。名前・見た目はまねしない）。中身はこれから。名前は仮 -->
+    <a class="btn line" href="https://lin.ee/FKUeKVH"<main>
+  <!-- 12/14 こーせんの考え：一緒にやりたい人と、地域の声（困りごと・こうなったらいいな）を聞く場所。名前は仮。構成と文の正本＝ほかのページの構成と文（正本）.md -->
   <section class="top sub">
-    <div class="slides"><img class="on" src="/images/top/photo/mahjong.jpg" alt="健康麻雀の会。いくつもの卓で打っている" fetchpriority="high"></div>
+    <div class="slides"><img class="on" src="/images/top/photo/otakiage.jpg" alt="湖のそばでのお焚き上げ会" fetchpriority="high"></div>
     <div class="tx">
       <p class="crumb"><a href="/">トップ</a> ＞ 一緒にやりませんか</p>
       <h1>一緒にやりませんか</h1>
-      <p>会や企画を、一緒に動かす人を募集するページです。いま準備中です。</p>
+      <p>「一緒に何かやりたい」という方と、「地域がこうなったらいいな」「こういうことで困っている」という声を、ここで受けつけています。</p>
     </div>
   </section>
+
   <section class="band">
     <div class="wrap">
-      <p class="lead">興味のある方は、公式LINEかお問い合わせから、ひとことお知らせください。</p>
-      <div class="btns"><a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a><a class="btn ln" href="/contact/">お問い合わせ</a></div>
+      <div class="grid2">
+        <a class="door" href="#form" data-kind="一緒にやりたい"><b>一緒にやりたい方へ →</b><span>得意なこと、やってみたいことを教えてください。合いそうな会や企画があれば、こちらからご連絡します。</span><img src="/images/chara/akaoni.png" alt=""></a>
+        <a class="door" href="#form" data-kind="地域の声"><b>地域の声を送る →</b><span>「こういうことで困っている」「こうなったらいいな」。小さなことで大丈夫です。名前なしでも送れます。いただいた声は、会や講座を考えるときの参考にします。</span><img src="/images/chara/jizo.png" alt=""></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="form">
+    <div class="wrap">
+      <h2><img src="/images/chara/hotei.png" alt="">送る</h2>
+      <form class="vform" action="https://formspree.io/f/mrbybkoe" method="POST">
+        <fieldset>
+          <legend>どちらですか</legend>
+          <label><input type="radio" name="kind" value="一緒にやりたい" required> 一緒にやりたい</label>
+          <label><input type="radio" name="kind" value="地域の声（困っていること）"> 地域の声：困っていること</label>
+          <label><input type="radio" name="kind" value="地域の声（こうなったらいいな）"> 地域の声：こうなったらいいな</label>
+        </fieldset>
+        <label for="message">内容</label>
+        <textarea id="message" name="message" required rows="6" placeholder="例：麻雀ならルールを教えられます／子どもが遊べる場所が近くに少ない"></textarea>
+        <label for="name">お名前（なくても送れます）</label>
+        <input type="text" id="name" name="name">
+        <label for="email">メールアドレス（返事がほしいときだけ）</label>
+        <input type="email" id="email" name="email">
+        <label for="area">お住まい（任意）</label>
+        <select id="area" name="area"><option value="">選んでください</option><option>高島市内</option><option>高島市の外</option></select>
+        <input type="hidden" name="_subject" value="HPの「一緒にやりませんか」から">
+        <input type="hidden" name="_redirect" value="https://asoberu-otera.pages.dev/contact/thanks.html">
+        <input type="hidden" name="_next" value="https://asoberu-otera.pages.dev/contact/thanks.html">
+        <input type="text" name="_gotcha" style="display:none">
+        <button class="btn" type="submit">送る</button>
+        <p class="note">送っていただいた内容の扱いは、<a href="/privacy/">個人情報の扱い</a>に書いています。</p>
+      </form>
+      <p style="margin-top:18px">公式LINEからでも大丈夫です。<a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a></p>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll('.door[data-kind]').forEach(function(d){d.addEventListener('click',function(){var k=d.getAttribute('data-kind');var r=document.querySelector('.vform input[name=kind][value^="'+k+'"]');if(r)r.checked=true;});});
+  </script>
+ ln" href="/contact/">お問い合わせ</a></div>
     </div>
   </section>
 </main>
