@@ -287,3 +287,5 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
 .values p{font-size:15px;color:var(--ink2);margin:0 0 14px}
 .values .btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:860px){.values{grid-template-columns:1fr}}
+.values-note{margin:16px 0 0;font-size:15px;color:var(--ink2)}
+.values-note a{margin-left:.5em;color:var(--g)}
