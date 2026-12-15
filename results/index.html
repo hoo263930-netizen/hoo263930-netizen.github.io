@@ -244,6 +244,22 @@
 .legacy .btn{border-radius:4px}
 .legacy .legacy-crumb{font-size:13px;color:var(--ink2);margin:0 0 14px}
 .legacy .legacy-crumb a{text-underline-offset:3px}
+
+/* 12/15 点検（6.5点）の直し */
+.legacy>*{max-width:var(--wide);margin-inline:auto}
+.legacy h2{display:block;margin-top:clamp(32px,4vw,56px)}
+.legacy h1,.legacy h1.ptitle{font-size:clamp(30px,4.2vw,46px);line-height:1.35;margin:.1em 0 .5em;display:block}
+.legacy .btn,.legacy button,.legacy .btn.primary,.legacy .btn.dark{background:var(--ink);color:var(--bg);border:1px solid var(--ink);box-shadow:none;border-radius:4px}
+.legacy .btn.ghost,.legacy .btn.sec{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.legacy .btn.line,.legacy a.btn[href*="lin.ee"]{background:var(--line);border-color:var(--line);color:#fff}
+@media(max-width:600px){.legacy .btn{white-space:normal;text-align:center}}
+.legacy [class*="cs-"],.legacy .event,.legacy .event-media a,.legacy .scenes>div,.legacy .note-box,.legacy .worries li,.legacy .aite,.legacy .theme,.legacy .gal,.legacy .svc,.legacy .machi,.legacy .make-grid figure,.legacy .game-box,.legacy .year-nav a,.legacy .jump a,.legacy .fb-form button,.legacy .hero{border-radius:4px}
+.legacy .cs-door-num{border-radius:50%;background:var(--ink)!important;color:var(--bg)!important}
+.legacy .cs-door.online,.legacy .cs-block.online,.legacy .cs-lead-note,.legacy .cs-door.free,.legacy .cs-block.free,.legacy .cs-free-band,.legacy .worries li,.legacy .note-box,.legacy .scenes>div,.legacy .machi,.legacy .game-box,.legacy .aite,.legacy .hero{background:var(--paper)!important;border-color:#1e1c1918!important}
+.legacy .cs-door-tag,.legacy .badge,.legacy .tag{background:transparent!important;color:var(--g)!important;border:1px solid var(--g);border-radius:2px}
+.legacy .year{border-left-color:var(--g)!important}
+.legacy .event-note a,.legacy .course-record a{color:var(--g)}
+@media(max-width:600px){.legacy .cs-block{padding-left:10px;padding-right:10px}}
   </style>
 </head>
 <body>
@@ -266,7 +282,7 @@
   <div class="wrap"><p class="legacy-crumb"><a href="/">トップ</a> ＞ 実績</p></div>
 
       <section class="wrap" id="jisseki">
-        <h2>実績</h2>
+        <h1 class="ptitle">実績</h1>
         <div class="block">
           <p>高島の公民館・市・施設・団体と、2025年度から一緒に会をひらいています。</p>
           <div class="st-grid">
