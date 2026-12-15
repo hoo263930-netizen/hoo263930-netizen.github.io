@@ -117,7 +117,7 @@
 
 <script>
   (function () {
-    // 12/15 こーせん「アソプロのキャラを出す受け皿がトップ画像だった」＝その月の仏さまの絵（images/top/月/）を、写真と交互に入れる。
+    // 12/15 こーせん「アソプロのキャラを出す受け皿がトップ画像だった」＝その月の仏さまの絵（images/top/月/）を1枚、2枚目に入れる。
     // 絵の番のときは、文と暗いかげを消して、絵をそのまま見せる。絵ができたら KAMI のその月の行に足すだけ
     var KAMI = {
       10: ["banner1.jpg", "banner2.jpg", "banner3.jpg", "banner4.jpg", "banner5.jpg"],
@@ -126,14 +126,10 @@
     };
     var mo = new Date().getMonth() + 1, kl = KAMI[mo], top = document.querySelector(".top");
     if (kl && kl.length) {
-      // 12/15 こーせん「写真と交互にしようか」＝写真のあとに絵を1枚ずつ（絵の順はランダム）
-      var sl = document.getElementById("slides"), ph = Array.prototype.slice.call(sl.children);
-      var sh = kl.slice().sort(function () { return Math.random() - 0.5; });
-      sh.slice(0, ph.length).forEach(function (f, i) {
-        var k = document.createElement("img");
-        k.src = "/images/top/" + mo + "/" + f; k.alt = "今月の仏さまの絵"; k.className = "kami"; k.loading = "lazy";
-        sl.insertBefore(k, ph[i].nextSibling);
-      });
+      var k = document.createElement("img");
+      k.src = "/images/top/" + mo + "/" + kl[Math.floor(Math.random() * kl.length)];
+      k.alt = "今月の仏さまの絵"; k.className = "kami"; k.loading = "lazy";
+      var sl = document.getElementById("slides"); sl.insertBefore(k, sl.children[1] || null);
     }
     var ims = document.querySelectorAll("#slides img"), dots = document.getElementById("dots"), n = 0, t;
     if (ims.length < 2) return;
