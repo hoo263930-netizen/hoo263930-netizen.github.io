@@ -7,54 +7,50 @@
   <link rel="canonical" href="https://asoberu-otera.pages.dev/consult/" />
   <title>相談・ご依頼（講座・個別相談・制作・ご依頼・無料の相談） | 遊べるお寺プロジェクト</title>
   <meta name="description" content="遊べるお寺プロジェクトの相談・ご依頼の窓口。講座、個別相談（オンライン1時間3,000円）、公式LINE・ホームページの制作、団体・施設からのご依頼、お坊さんに匿名で文字で送れる無料の相談。ご用件にあわせて選べます。" />
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/v2.css">
   <style>
-    :root{
-      --sky:#22a7ff;
-      --sand:#f7ce52;
+.legacy{
+      --sky:#3b7656;
+      --sand:#ebe5d8;
       --ink:#2b2b2b;
       --paper:#fff;
       --maxw:1100px;
       --rail:16px;
     }
-    @media (min-width:900px){ :root{ --rail:24px; } }
-
-    html,body{
+@media (min-width:900px){.legacy{ --rail:24px; }}
+.legacy{
       margin:0;
       padding:0;
       color:var(--ink);
       line-height:1.75;
       font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
     }
-
-    body{ background:var(--sand); }
-
-    .container{
+.legacy{ background:var(--sand); }
+.legacy .container{
       max-width:var(--maxw);
       margin:0 auto;
       background:var(--paper);
       min-height:100vh;
       box-shadow:0 0 6px rgba(0,0,0,.05);
     }
-
-    header{
+.legacy header{
       background:#fff;
       border-bottom:2px solid var(--sand);
       padding:0 var(--rail);
     }
-
-    .visually-hidden{
+.legacy .visually-hidden{
       position:absolute;
       left:-9999px;
     }
-
-    nav{
+.legacy nav{
       background:#fff;
       position:relative;
       border-bottom:2px solid var(--sand);
     }
-
-    nav::after{
+.legacy nav::after{
       content:"";
       position:absolute;
       left:0;
@@ -63,8 +59,7 @@
       height:3px;
       background:var(--sky);
     }
-
-    nav .wrap{
+.legacy nav .wrap{
       max-width:var(--maxw);
       margin:0 auto;
       padding:0 var(--rail);
@@ -73,8 +68,7 @@
       justify-content:center;
       overflow:auto;
     }
-
-    nav a{
+.legacy nav a{
       color:#333;
       text-decoration:none;
       padding:18px clamp(14px,2.6vw,28px);
@@ -82,36 +76,28 @@
       font-size:clamp(18px,2.2vw,22px);
       white-space:nowrap;
     }
-
-    nav a + a{ border-left:2px solid #ddd; }
-    nav a:hover{ background:#fafafa; }
-
-    main{
+.legacy nav a + a{ border-left:2px solid #ddd; }
+.legacy nav a:hover{ background:#fafafa; }
+.legacy main{
       padding:28px var(--rail) 56px;
     }
-
-    h1{
+.legacy h1{
       margin:.2em 0 .4em;
       font-size:clamp(24px,3.2vw,36px);
     }
-
-    .page-lead{
+.legacy .page-lead{
       margin:0 0 18px;
       color:#555;
     }
-
-    .past-link-top{
+.legacy .past-link-top{
       text-align:right;
       margin:0 0 22px;
     }
-
-    .past-link-bottom{
+.legacy .past-link-bottom{
       text-align:center;
       margin:28px 0 0;
     }
-
-    .past-link-top a,
-    .past-link-bottom a{
+.legacy .past-link-top a,.legacy .past-link-bottom a{
       display:inline-block;
       padding:.55rem 1rem;
       border-radius:999px;
@@ -120,62 +106,53 @@
       text-decoration:none;
       font-weight:700;
     }
-
-    .past-link-bottom a{
+.legacy .past-link-bottom a{
       padding:.7rem 1.2rem;
       background:#f3b700;
       color:#111;
       box-shadow:0 6px 14px rgba(243,183,0,.25);
     }
-
-    .event-list{
+.legacy .event-list{
       display:grid;
       gap:28px;
       margin-top:10px;
     }
-
-    .event-section-title{
+.legacy .event-section-title{
       margin:10px 0 -8px;
       padding:.45rem .85rem;
       border-left:6px solid var(--sky);
       background:#f7fbff;
       font-size:clamp(20px,2.4vw,26px);
     }
-
-    .event-section-note{
+.legacy .event-section-note{
       margin:-12px 0 -6px;
       color:#666;
       font-size:.95rem;
     }
-
-    .event{
+.legacy .event{
       border:1px solid #dfe6ee;
       border-radius:14px;
       padding:18px;
       background:#fff;
     }
-
-    .event.featured{
+.legacy .event.featured{
       border:2px solid #f3b700;
       background:#fffdf2;
     }
-
-    .event-wrap{
+.legacy .event-wrap{
       display:grid;
       grid-template-columns:minmax(260px, 420px) 1fr;
       gap:22px;
       align-items:start;
     }
-
-    .event-media a{
+.legacy .event-media a{
       display:block;
       border-radius:10px;
       overflow:hidden;
       border:1px solid #e9eef3;
       background:#fff;
     }
-
-    .event-media img{
+.legacy .event-media img{
       width:100%;
       height:auto;
       display:block;
@@ -183,43 +160,35 @@
       object-fit:contain;
       background:#fff;
     }
-
-    /* 2枚チラシ：PCでは横並び、スマホでは下のmedia指定で縦並び */
-    .flyer-double{
+.legacy .flyer-double{
       display:grid;
       grid-template-columns:repeat(2, minmax(0, 1fr));
       gap:10px;
       align-items:start;
     }
-
-    .flyer-double a{
+.legacy .flyer-double a{
       display:flex;
       align-items:center;
       justify-content:center;
     }
-
-    .flyer-double img{
+.legacy .flyer-double img{
       width:100%;
       max-height:300px;
       object-fit:contain;
     }
-
-    .event-body h3{
+.legacy .event-body h3{
       margin:0 0 .35em;
       font-size:clamp(20px,2.6vw,28px);
     }
-
-    .event-date{
+.legacy .event-date{
       margin:.2em 0 1em;
       color:#666;
       font-weight:600;
     }
-
-    .event-body p{
+.legacy .event-body p{
       margin:.7em 0;
     }
-
-    .badge{
+.legacy .badge{
       display:inline-block;
       margin-left:.5rem;
       padding:.15em .55em;
@@ -229,20 +198,17 @@
       color:#056;
       font-weight:700;
     }
-
-    .badge.important{
+.legacy .badge.important{
       background:#fff0b8;
       color:#5a4300;
     }
-
-    .event-cta{
+.legacy .event-cta{
       margin-top:12px;
       display:flex;
       gap:10px;
       flex-wrap:wrap;
     }
-
-    .btn{
+.legacy .btn{
       display:inline-block;
       text-decoration:none;
       font-weight:700;
@@ -252,18 +218,15 @@
       border-radius:999px;
       box-shadow:0 4px 14px rgba(31,111,255,.18);
     }
-
-    .btn:hover{
+.legacy .btn:hover{
       filter:brightness(.96);
     }
-
-    .btn.sec{
+.legacy .btn.sec{
       background:#f0f3f8;
       color:#1b2b44;
       box-shadow:none;
     }
-
-    footer{
+.legacy footer{
       background:#f7f7f7;
       border-top:1px solid #eee;
       padding:14px var(--rail);
@@ -271,33 +234,22 @@
       font-size:.9rem;
       color:#666;
     }
-
-    @media (max-width:800px){
-      .event-wrap{
+@media (max-width:800px){.legacy .event-wrap{
         grid-template-columns:1fr;
       }
-
-      .event-media img{
+.legacy .event-media img{
         max-height:280px;
       }
-
-      .flyer-double{
+.legacy .flyer-double{
         grid-template-columns:1fr;
       }
-
-      .flyer-double img{
+.legacy .flyer-double img{
         max-height:220px;
       }
-
-
-      .past-link-top{
+.legacy .past-link-top{
         text-align:left;
-      }
-    }
-
-
-    /* ===== 相談ページ（2026年9月11日） ===== */
-    .cs-hero{
+      }}
+.legacy .cs-hero{
       display:grid;
       grid-template-columns:1.25fr 1fr;
       gap:20px;
@@ -308,22 +260,22 @@
       background:#fffdf2;
       border:2px solid var(--sand);
     }
-    .cs-hero h1{ margin:0 0 .3em; }
-    .cs-hero .page-lead{ margin:0 0 14px; }
-    .cs-hero-art img{
+.legacy .cs-hero h1{ margin:0 0 .3em; }
+.legacy .cs-hero .page-lead{ margin:0 0 14px; }
+.legacy .cs-hero-art img{
       width:100%;
       max-width:420px;
       height:auto;
       display:block;
       margin:0 auto;
     }
-    .cs-choice{
+.legacy .cs-choice{
       display:grid;
       grid-template-columns:repeat(2, minmax(0,1fr));
       gap:18px;
       margin:0 0 10px;
     }
-    .cs-card{
+.legacy .cs-card{
       border-radius:14px;
       padding:18px 18px 20px;
       background:#fff;
@@ -331,36 +283,36 @@
       display:flex;
       flex-direction:column;
     }
-    .cs-card.free{ background:#fffdf2; border:2px solid var(--sand); }
-    .cs-card.online{ background:#f7fbff; border:2px solid var(--sky); }
-    .cs-card img{
+.legacy .cs-card.free{ background:#fffdf2; border:2px solid var(--sand); }
+.legacy .cs-card.online{ background:#f7fbff; border:2px solid var(--sky); }
+.legacy .cs-card img{
       width:100%;
       max-width:240px;
       height:auto;
       display:block;
       margin:0 auto 4px;
     }
-    .cs-card h2{
+.legacy .cs-card h2{
       margin:.2em 0 .2em;
       font-size:clamp(20px,2.4vw,26px);
     }
-    .cs-card .cs-sub{ margin:0 0 .6em; color:#555; }
-    .cs-card ul{ margin:.2em 0 .9em; padding-left:1.2em; }
-    .cs-card li{ margin:.15em 0; }
-    .cs-card .event-cta{ margin-top:auto; }
-    .cs-topics{
+.legacy .cs-card .cs-sub{ margin:0 0 .6em; color:#555; }
+.legacy .cs-card ul{ margin:.2em 0 .9em; padding-left:1.2em; }
+.legacy .cs-card li{ margin:.15em 0; }
+.legacy .cs-card .event-cta{ margin-top:auto; }
+.legacy .cs-topics{
       display:grid;
       grid-template-columns:repeat(3, minmax(0,1fr));
       gap:14px;
       margin-top:18px;
     }
-    .cs-topic{
+.legacy .cs-topic{
       border:1px solid #dfe6ee;
       border-radius:14px;
       padding:14px;
       background:#fff;
     }
-    .cs-topic img{
+.legacy .cs-topic img{
       width:100%;
       height:160px;
       object-fit:cover;
@@ -369,10 +321,10 @@
       margin:0 0 10px;
       background:#fff;
     }
-    .cs-topic img.art{ object-fit:contain; }
-    .cs-topic h3{ margin:.1em 0 .3em; font-size:1.12rem; }
-    .cs-topic p{ margin:0; font-size:.95rem; color:#444; }
-    .cs-person{
+.legacy .cs-topic img.art{ object-fit:contain; }
+.legacy .cs-topic h3{ margin:.1em 0 .3em; font-size:1.12rem; }
+.legacy .cs-topic p{ margin:0; font-size:.95rem; color:#444; }
+.legacy .cs-person{
       display:grid;
       grid-template-columns:240px 1fr;
       gap:18px;
@@ -383,21 +335,19 @@
       margin-top:18px;
       background:#fff;
     }
-    .cs-person img{ width:100%; height:auto; border-radius:12px; display:block; }
-    .cs-person h3{ margin:0 0 .3em; font-size:1.15rem; }
-    .cs-person p{ margin:.4em 0; }
-    .cs-bio{ margin:.2em 0 .8em; padding-left:1.2em; }
-    .cs-bio li{ margin:.15em 0; }
-    .cs-menu{ width:100%; border-collapse:collapse; margin:.4em 0 1em; background:#fff; }
-    .cs-menu th, .cs-menu td{ border:1px solid #e3e3e3; padding:12px 14px; text-align:left; vertical-align:top; }
-    .cs-menu th{ width:30%; background:#faf7ef; font-size:1rem; }
-    .cs-menu td b{ font-size:1.1rem; }
-    .cs-menu td small{ display:block; color:#555; margin-top:.3em; font-size:.88rem; }
-    @media (max-width:600px){
-      .cs-menu th, .cs-menu td{ display:block; width:auto; }
-      .cs-menu th{ border-bottom:none; }
-    }
-    .cs-steps{
+.legacy .cs-person img{ width:100%; height:auto; border-radius:12px; display:block; }
+.legacy .cs-person h3{ margin:0 0 .3em; font-size:1.15rem; }
+.legacy .cs-person p{ margin:.4em 0; }
+.legacy .cs-bio{ margin:.2em 0 .8em; padding-left:1.2em; }
+.legacy .cs-bio li{ margin:.15em 0; }
+.legacy .cs-menu{ width:100%; border-collapse:collapse; margin:.4em 0 1em; background:#fff; }
+.legacy .cs-menu th,.legacy .cs-menu td{ border:1px solid #e3e3e3; padding:12px 14px; text-align:left; vertical-align:top; }
+.legacy .cs-menu th{ width:30%; background:#faf7ef; font-size:1rem; }
+.legacy .cs-menu td b{ font-size:1.1rem; }
+.legacy .cs-menu td small{ display:block; color:#555; margin-top:.3em; font-size:.88rem; }
+@media (max-width:600px){.legacy .cs-menu th,.legacy .cs-menu td{ display:block; width:auto; }
+.legacy .cs-menu th{ border-bottom:none; }}
+.legacy .cs-steps{
       display:grid;
       grid-template-columns:repeat(3, minmax(0,1fr));
       gap:14px;
@@ -406,14 +356,14 @@
       list-style:none;
       counter-reset:step;
     }
-    .cs-steps li{
+.legacy .cs-steps li{
       border:1px solid #dfe6ee;
       border-radius:14px;
       padding:14px 16px;
       background:#fff;
       counter-increment:step;
     }
-    .cs-steps li::before{
+.legacy .cs-steps li::before{
       content:counter(step);
       display:inline-block;
       width:32px; height:32px; line-height:32px;
@@ -424,75 +374,60 @@
       font-weight:700;
       margin-bottom:6px;
     }
-    .cs-steps h3{ margin:0 0 .3em; font-size:1.05rem; }
-    .cs-steps p{ margin:0; font-size:.95rem; }
-    .cs-note{ color:#666; font-size:.92rem; margin:12px 0 0; }
-    @media (max-width:800px){
-      .cs-hero{ grid-template-columns:1fr; padding:16px; }
-      .cs-hero-art{ order:-1; }
-      .cs-hero-art img{ max-width:250px; }
-      .cs-choice, .cs-topics, .cs-steps{ grid-template-columns:1fr; }
-      .cs-person{ grid-template-columns:1fr; }
-      .cs-person img{ max-width:260px; margin:0 auto; }
-      .cs-topic img{ height:150px; }
-    }
-
-    /* ===== 講座ページ専用 ===== */
-
-    .next-table{
+.legacy .cs-steps h3{ margin:0 0 .3em; font-size:1.05rem; }
+.legacy .cs-steps p{ margin:0; font-size:.95rem; }
+.legacy .cs-note{ color:#666; font-size:.92rem; margin:12px 0 0; }
+@media (max-width:800px){.legacy .cs-hero{ grid-template-columns:1fr; padding:16px; }
+.legacy .cs-hero-art{ order:-1; }
+.legacy .cs-hero-art img{ max-width:250px; }
+.legacy .cs-choice,.legacy .cs-topics,.legacy .cs-steps{ grid-template-columns:1fr; }
+.legacy .cs-person{ grid-template-columns:1fr; }
+.legacy .cs-person img{ max-width:260px; margin:0 auto; }
+.legacy .cs-topic img{ height:150px; }}
+.legacy .next-table{
       width:100%;
       border-collapse:collapse;
       margin:6px 0 4px;
       font-size:clamp(15px,1.7vw,17px);
     }
-
-    .next-table th,
-    .next-table td{
+.legacy .next-table th,.legacy .next-table td{
       border-bottom:1px solid #e3e9f0;
       padding:.7rem .6rem;
       text-align:left;
       vertical-align:top;
     }
-
-    .next-table th{
+.legacy .next-table th{
       background:#f7fbff;
       color:#456;
       white-space:nowrap;
       font-size:.9rem;
     }
-
-    .next-table .nt-date{
+.legacy .next-table .nt-date{
       white-space:nowrap;
       font-weight:700;
     }
-
-    .next-table .nt-name a{
+.legacy .next-table .nt-name a{
       color:#1b2b44;
       font-weight:700;
     }
-
-    .next-wrap{ overflow-x:auto; }
-
-    .course-meta{
+.legacy .next-wrap{ overflow-x:auto; }
+.legacy .course-meta{
       display:grid;
       grid-template-columns:auto 1fr;
       gap:.35em 1.1em;
       margin:.2em 0 1em;
       font-size:.98rem;
     }
-
-    .course-meta dt{
+.legacy .course-meta dt{
       color:#666;
       font-weight:700;
       white-space:nowrap;
     }
-
-    .course-meta dd{
+.legacy .course-meta dd{
       margin:0;
       font-weight:600;
     }
-
-    .course-record{
+.legacy .course-record{
       margin:.8em 0;
       padding:.55rem .85rem;
       background:#f7fbff;
@@ -500,10 +435,8 @@
       font-size:.92rem;
       color:#456;
     }
-
-    .course-record a{ color:#1f6fff; }
-
-    .line-note{
+.legacy .course-record a{ color:#1f6fff; }
+.legacy .line-note{
       margin:.9em 0 0;
       padding:.55rem .85rem;
       background:#f2fbf3;
@@ -511,8 +444,7 @@
       font-size:.92rem;
       color:#2f5d3f;
     }
-
-    .todo{
+.legacy .todo{
       display:block;
       padding:2.2rem 1rem;
       border:2px dashed #cbd6e2;
@@ -522,24 +454,17 @@
       font-size:.9rem;
       background:#fbfcfe;
     }
-  
-    /* ===== 次回の開催予定：スマホでは表を積み上げてカードにする
-       （5列のままだと1列53pxまで潰れて文字が縦積みになるため。2026-08-24） ===== */
-    @media (max-width:700px){
-      .next-table thead{ display:none; }
-      .next-table,
-      .next-table tbody,
-      .next-table tr,
-      .next-table td{ display:block; width:100%; }
-      .next-table tr{
+@media (max-width:700px){.legacy .next-table thead{ display:none; }
+.legacy .next-table,.legacy .next-table tbody,.legacy .next-table tr,.legacy .next-table td{ display:block; width:100%; }
+.legacy .next-table tr{
         border:1px solid #dfe6ee;
         border-radius:12px;
         padding:12px 14px;
         margin-bottom:14px;
         background:#fff;
       }
-      .next-table td{ border:0; padding:.18rem 0; line-height:1.5; }
-      .next-table td::before{
+.legacy .next-table td{ border:0; padding:.18rem 0; line-height:1.5; }
+.legacy .next-table td::before{
         content:attr(data-label);
         display:block;
         font-size:.72rem;
@@ -547,137 +472,119 @@
         font-weight:700;
         letter-spacing:.04em;
       }
-      .next-table .nt-date{ white-space:normal; font-size:1.02rem; }
-      .next-table .nt-name{ padding-bottom:.35rem; }
-    }
-
-    /* ===== ナビ：項目が7つになり、中央寄せのままだと先頭が画面外へ切れて
-       スクロールでも戻れなくなるため修正（2026-08-24） ===== */
-    nav .wrap{ justify-content:flex-start; }
-    nav .wrap > :first-child{ margin-left:auto; }
-    nav .wrap > :last-child{ margin-right:auto; }
-    /* 7項目だと元の文字サイズ・余白では枠（1100px）に収まらず右が切れるため詰める */
-    nav a{ padding:18px clamp(10px,1.6vw,20px); font-size:clamp(16px,1.6vw,20px); }
-    @media (max-width:860px){
-      /* 狭い画面では横スクロールにせず、折り返して7項目すべてを見せる。
-         隠れた項目はスクロールできることに気づかれないため。 */
-      nav .wrap{ flex-wrap:wrap; justify-content:center; overflow:visible; }
-      nav .wrap > :first-child{ margin-left:0; }
-      nav .wrap > :last-child{ margin-right:0; }
-      nav a{ padding:12px 14px; font-size:16px; }
-      nav a + a{ border-left:0; }
-    }
-    @media (max-width:420px){
-      nav a{ padding:9px 8px; font-size:14px; }
-    }
-</style><style>
-/* ===== メニューを5つ＋小さな2段目にした（2026-10-21） ===== */
-nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
-.subnav{ background:#fffdf3; border-bottom:1px solid #f0e3b0; }
-.subnav .subwrap{ max-width:1100px; margin:0 auto; padding:8px 12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
-.subnav a{ text-decoration:none; color:#333; font-weight:700; font-size:15px; line-height:1.4; padding:6px 14px; border-radius:999px; border:1px solid #e6d9a6; background:#fff; white-space:nowrap; }
-.subnav a[aria-current="page"]{ background:#f7ce52; border-color:#f7ce52; }
-@media (max-width:420px){ .subnav a{ font-size:14px; padding:5px 11px; } }
-</style><style>
-/* ===== 相談・ご依頼の入口：目的で選ぶカード5枚＋個別相談のフォーム（2026-10-24） ===== */
-.cs-doors{ display:grid; gap:12px; margin:0 0 12px; padding:0; list-style:none; }
-.cs-door{
+.legacy .next-table .nt-date{ white-space:normal; font-size:1.02rem; }
+.legacy .next-table .nt-name{ padding-bottom:.35rem; }}
+.legacy nav .wrap{ justify-content:flex-start; }
+.legacy nav .wrap > :first-child{ margin-left:auto; }
+.legacy nav .wrap > :last-child{ margin-right:auto; }
+.legacy nav a{ padding:18px clamp(10px,1.6vw,20px); font-size:clamp(16px,1.6vw,20px); }
+@media (max-width:860px){.legacy nav .wrap{ flex-wrap:wrap; justify-content:center; overflow:visible; }
+.legacy nav .wrap > :first-child{ margin-left:0; }
+.legacy nav .wrap > :last-child{ margin-right:0; }
+.legacy nav a{ padding:12px 14px; font-size:16px; }
+.legacy nav a + a{ border-left:0; }}
+@media (max-width:420px){.legacy nav a{ padding:9px 8px; font-size:14px; }}
+.legacy nav a[aria-current="page"]{ color:#3b7656; background:#f2f9ff; }
+.legacy .subnav{ background:#faf7f0; border-bottom:1px solid #d9d1bf; }
+.legacy .subnav .subwrap{ max-width:1100px; margin:0 auto; padding:8px 12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+.legacy .subnav a{ text-decoration:none; color:#333; font-weight:700; font-size:15px; line-height:1.4; padding:6px 14px; border-radius:999px; border:1px solid #d9d1bf; background:#fff; white-space:nowrap; }
+.legacy .subnav a[aria-current="page"]{ background:#ebe5d8; border-color:#ebe5d8; }
+@media (max-width:420px){.legacy .subnav a{ font-size:14px; padding:5px 11px; }}
+.legacy .cs-doors{ display:grid; gap:12px; margin:0 0 12px; padding:0; list-style:none; }
+.legacy .cs-door{
   display:grid; grid-template-columns:300px 1fr auto; gap:6px 20px; align-items:center;
   border:1px solid #dfe6ee; border-left:6px solid #cbd6e2; border-radius:14px;
   padding:16px 18px; background:#fff;
 }
-.cs-door.online{ border-left-color:var(--sky); background:#f7fbff; }
-.cs-door.free{ border-left-color:var(--sand); background:#fffdf2; }
-.cs-door-when{ display:flex; gap:10px; align-items:flex-start; }
-.cs-door-num{
+.legacy .cs-door.online{ border-left-color:var(--sky); background:#f7fbff; }
+.legacy .cs-door.free{ border-left-color:var(--sand); background:#fffdf2; }
+.legacy .cs-door-when{ display:flex; gap:10px; align-items:flex-start; }
+.legacy .cs-door-num{
   flex:0 0 32px; width:32px; height:32px; line-height:32px; text-align:center;
   border-radius:50%; background:#1b2b44; color:#fff; font-weight:700;
 }
-.cs-door h2{ margin:0; font-size:1.15rem; line-height:1.5; }
-.cs-door h2 small{ display:block; font-size:.88rem; color:#555; font-weight:600; }
-.cs-door-kind{ margin:0; }
-.cs-door-kind b{ display:block; font-size:1.08rem; }
-.cs-door-kind span{ color:#333; }
-.cs-door .nb, .cs-block li strong{ white-space:nowrap; }
-.cs-door-list{ margin:.4em 0 0; padding-left:1.2em; font-size:.92rem; color:#444; }
-.cs-door-list li{ margin:.1em 0; }
-.cs-door-go .btn{ white-space:nowrap; }
-.cs-lead-note{ margin:0 0 6px; padding:.7rem .9rem; border-radius:10px; background:#f7fbff; border:1px solid #d6e9f8; font-size:.95rem; }
-.cs-block{ border-radius:14px; padding:20px 22px 22px; margin-top:6px; }
-.cs-block.online{ background:#f7fbff; border:2px solid var(--sky); }
-.cs-block.free{ background:#fffdf2; border:2px solid var(--sand); }
-.cs-block-head{ display:grid; grid-template-columns:200px 1fr; gap:18px; align-items:center; }
-.cs-block-head img{ width:100%; height:auto; display:block; }
-.cs-block h2{ margin:.1em 0 .3em; font-size:clamp(20px,2.4vw,26px); }
-.cs-block .cs-sub{ margin:0 0 .6em; color:#555; }
-.cs-block ul{ margin:.2em 0 .6em; padding-left:1.2em; }
-.cs-block li{ margin:.15em 0; }
-.cs-block h3{ margin:18px 0 8px; font-size:1.1rem; }
-.cs-form{ background:#fff; border:1px solid #dfe6ee; border-radius:12px; overflow:hidden; max-width:780px; margin:0 auto; }
-.cs-form iframe{ display:block; width:100%; height:1720px; border:0; }
-@media (max-width:1000px){
-  .cs-door{ grid-template-columns:230px 1fr; }
-  .cs-door-go{ grid-column:2; }
-}
-@media (max-width:800px){
-  .cs-door{ grid-template-columns:1fr; padding:14px 14px 16px; }
-  .cs-door-go{ grid-column:auto; margin-top:6px; }
-  .cs-block{ padding:16px 12px 18px; }
-  .cs-block-head{ grid-template-columns:1fr; }
-  .cs-block-head img{ max-width:220px; margin:0 auto; }
-}
-@media (max-width:600px){
-  .cs-form iframe{ height:2120px; }
-}
-/* ===== 見出しの頭の言葉（学ぶ・横につく・頼む・聞く）／お金のかからないもの／よくある質問／まずは一言（2026-10-28）。
-   色は今のページの札・無料の欄・ご依頼のよくある質問と同じ ===== */
-.cs-door-tag{ display:block; width:fit-content; margin:0 0 .2em; padding:.05em .6em; border-radius:8px; font-size:.82rem; font-weight:700; background:#e9f6ff; color:#056; vertical-align:middle; }
-.cs-free-band{ margin:0 0 12px; padding:.7rem .9rem; border-radius:10px; background:#fffdf2; border:1px solid var(--sand); font-size:.95rem; }
-.cs-free-band b{ display:block; }
-.faq details{ border:1px solid #e1e8f0; border-radius:12px; padding:10px 14px; background:#fff; margin:8px 0; }
-.faq summary{ font-weight:700; cursor:pointer; }
-.faq details p{ margin:.5em 0 0; }
-.cs-ask{ border-radius:14px; padding:18px 20px; background:#f6fbf7; border:1px solid #cfe8d8; margin-top:28px; }
-.cs-ask h2{ margin:0 0 .4em; font-size:clamp(20px,2.4vw,26px); }
-.cs-ask p{ margin:.4em 0; }
-.btn.line{ background:#06C755; box-shadow:0 4px 14px rgba(6,199,85,.18); }
-</style>
-<style>
-/* ===== フッター（2026-12-08・重いの299）。トップの「高島の会のお知らせ」の段をここへ移した ===== */
-footer.foot{ background:#f7f7f7; border-top:1px solid #eee; padding:18px var(--rail,16px) 16px; text-align:center; font-size:.9rem; color:#666; }
-.foot-news{ display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:center; align-items:center; margin:0 0 14px; }
-.foot-news b{ color:#2b2b2b; width:100%; font-size:.95rem; }
-.foot-item{ display:inline-flex; align-items:center; gap:10px; }
-.fbtn{ display:inline-block; padding:7px 20px; border-radius:999px; color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; box-shadow:0 3px 8px rgba(0,0,0,.12); }
-.fbtn.line{ background:#06C755; }
-.fbtn.insta{ background:linear-gradient(100deg,#E8853C 0%,#D14C7A 55%,#9B4BC4 100%); }
-.foot-qr{ width:84px; height:84px; background:#fff; border-radius:6px; padding:3px; box-shadow:0 1px 4px rgba(0,0,0,.12); }
-@media (max-width:700px){ .foot-qr{ display:none; } }
-.foot-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 4px; margin:0 auto 10px; max-width:760px; }
-.foot-links a{ color:#3f4a55; text-decoration:none; padding:3px 10px; border-radius:999px; border:1px solid #e3e3e3; background:#fff; font-size:.85rem; white-space:nowrap; }
-.foot-links a:hover{ background:#fffbea; }
-.foot-copy{ font-size:.85rem; }
-</style>
+.legacy .cs-door h2{ margin:0; font-size:1.15rem; line-height:1.5; }
+.legacy .cs-door h2 small{ display:block; font-size:.88rem; color:#555; font-weight:600; }
+.legacy .cs-door-kind{ margin:0; }
+.legacy .cs-door-kind b{ display:block; font-size:1.08rem; }
+.legacy .cs-door-kind span{ color:#333; }
+.legacy .cs-door .nb,.legacy .cs-block li strong{ white-space:nowrap; }
+.legacy .cs-door-list{ margin:.4em 0 0; padding-left:1.2em; font-size:.92rem; color:#444; }
+.legacy .cs-door-list li{ margin:.1em 0; }
+.legacy .cs-door-go .btn{ white-space:nowrap; }
+.legacy .cs-lead-note{ margin:0 0 6px; padding:.7rem .9rem; border-radius:10px; background:#f7fbff; border:1px solid #d6e9f8; font-size:.95rem; }
+.legacy .cs-block{ border-radius:14px; padding:20px 22px 22px; margin-top:6px; }
+.legacy .cs-block.online{ background:#f7fbff; border:2px solid var(--sky); }
+.legacy .cs-block.free{ background:#fffdf2; border:2px solid var(--sand); }
+.legacy .cs-block-head{ display:grid; grid-template-columns:200px 1fr; gap:18px; align-items:center; }
+.legacy .cs-block-head img{ width:100%; height:auto; display:block; }
+.legacy .cs-block h2{ margin:.1em 0 .3em; font-size:clamp(20px,2.4vw,26px); }
+.legacy .cs-block .cs-sub{ margin:0 0 .6em; color:#555; }
+.legacy .cs-block ul{ margin:.2em 0 .6em; padding-left:1.2em; }
+.legacy .cs-block li{ margin:.15em 0; }
+.legacy .cs-block h3{ margin:18px 0 8px; font-size:1.1rem; }
+.legacy .cs-form{ background:#fff; border:1px solid #dfe6ee; border-radius:12px; overflow:hidden; max-width:780px; margin:0 auto; }
+.legacy .cs-form iframe{ display:block; width:100%; height:1720px; border:0; }
+@media (max-width:1000px){.legacy .cs-door{ grid-template-columns:230px 1fr; }
+.legacy .cs-door-go{ grid-column:2; }}
+@media (max-width:800px){.legacy .cs-door{ grid-template-columns:1fr; padding:14px 14px 16px; }
+.legacy .cs-door-go{ grid-column:auto; margin-top:6px; }
+.legacy .cs-block{ padding:16px 12px 18px; }
+.legacy .cs-block-head{ grid-template-columns:1fr; }
+.legacy .cs-block-head img{ max-width:220px; margin:0 auto; }}
+@media (max-width:600px){.legacy .cs-form iframe{ height:2120px; }}
+.legacy .cs-door-tag{ display:block; width:fit-content; margin:0 0 .2em; padding:.05em .6em; border-radius:8px; font-size:.82rem; font-weight:700; background:#e9f6ff; color:#056; vertical-align:middle; }
+.legacy .cs-free-band{ margin:0 0 12px; padding:.7rem .9rem; border-radius:10px; background:#fffdf2; border:1px solid var(--sand); font-size:.95rem; }
+.legacy .cs-free-band b{ display:block; }
+.legacy .faq details{ border:1px solid #e1e8f0; border-radius:12px; padding:10px 14px; background:#fff; margin:8px 0; }
+.legacy .faq summary{ font-weight:700; cursor:pointer; }
+.legacy .faq details p{ margin:.5em 0 0; }
+.legacy .cs-ask{ border-radius:14px; padding:18px 20px; background:#f6fbf7; border:1px solid #cfe8d8; margin-top:28px; }
+.legacy .cs-ask h2{ margin:0 0 .4em; font-size:clamp(20px,2.4vw,26px); }
+.legacy .cs-ask p{ margin:.4em 0; }
+.legacy .btn.line{ background:#06C755; box-shadow:0 4px 14px rgba(6,199,85,.18); }
+.legacy footer.foot{ background:#f7f7f7; border-top:1px solid #eee; padding:18px var(--rail,16px) 16px; text-align:center; font-size:.9rem; color:#666; }
+.legacy .foot-news{ display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:center; align-items:center; margin:0 0 14px; }
+.legacy .foot-news b{ color:#2b2b2b; width:100%; font-size:.95rem; }
+.legacy .foot-item{ display:inline-flex; align-items:center; gap:10px; }
+.legacy .fbtn{ display:inline-block; padding:7px 20px; border-radius:999px; color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; box-shadow:0 3px 8px rgba(0,0,0,.12); }
+.legacy .fbtn.line{ background:#06C755; }
+.legacy .fbtn.insta{ background:linear-gradient(100deg,#E8853C 0%,#D14C7A 55%,#9B4BC4 100%); }
+.legacy .foot-qr{ width:84px; height:84px; background:#fff; border-radius:6px; padding:3px; box-shadow:0 1px 4px rgba(0,0,0,.12); }
+@media (max-width:700px){.legacy .foot-qr{ display:none; }}
+.legacy .foot-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 4px; margin:0 auto 10px; max-width:760px; }
+.legacy .foot-links a{ color:#3f4a55; text-decoration:none; padding:3px 10px; border-radius:999px; border:1px solid #e3e3e3; background:#fff; font-size:.85rem; white-space:nowrap; }
+.legacy .foot-links a:hover{ background:#fffbea; }
+.legacy .foot-copy{ font-size:.85rem; }
+/* 12/15 新しい見た目にそろえた：古い中身の上書き */
+.legacy{background:transparent;color:var(--ink);font:inherit;padding:clamp(28px,4vw,56px) var(--rail) clamp(40px,6vw,80px)}
+.legacy .wrap{max-width:var(--wide);margin:0 auto}
+.legacy h1,.legacy h2{font-family:"Zen Old Mincho","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:700}
+.legacy .block,.legacy .card{border-radius:4px;box-shadow:none;border-color:#1e1c1918}
+.legacy .btn{border-radius:4px}
+.legacy .legacy-crumb{font-size:13px;color:var(--ink2);margin:0 0 14px}
+.legacy .legacy-crumb a{text-underline-offset:3px}
+  </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="visually-hidden">遊べるお寺プロジェクト</span>
-    </header>
-
-    <!-- メニュー＝入口3つ＋お問い合わせ（2026-12-08・重いの299・流れの1枚の2.。言い方はAIの仮） -->
-<nav aria-label="主なナビゲーション">
-  <div class="wrap">
-    <a href="/">ホーム</a>
-    <a href="/events/">会に参加する</a>
-    <a href="/tsukuru/">講座・制作</a>
-    <a href="/tanomu/kojin/">個人の方へ</a><a href="/request.html">公民館・行政・団体の方へ</a>
-    <a href="/contact/" aria-current="page">お問い合わせ</a>
+<!-- 12/15 新しい見た目にそろえた（上の帯・下の帯・色）。中身は前のまま -->
+<header class="site">
+  <a class="logo" href="/">遊べるお寺プロジェクト<small>滋賀県高島市で、遊びの会をひらいています</small></a>
+  <nav class="gnav" aria-label="主なナビゲーション">
+    <a href="/project/">プロジェクトとは</a>
+    <a href="/events/">イベント・会の予定</a>
+    <a href="/tanomu/">ご依頼</a>
+    <a href="/issho/">一緒にやりませんか</a>
+  </nav>
+  <div class="btns">
+    <a class="btn ln" href="/contact/">お問い合わせ</a>
+    <a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a>
   </div>
-</nav>
+</header>
 
-    
-    <main>
+<main class="legacy">
+  <div class="wrap"><p class="legacy-crumb"><a href="/">トップ</a> ＞ <a href="/tanomu/">ご依頼</a> ＞ <a href="/tanomu/kojin/">個人の方へ</a> ＞ 個別相談</p></div>
+
       <section class="cs-hero">
         <div class="cs-hero-copy">
           <h1>相談・ご依頼</h1>
@@ -915,25 +822,16 @@ footer.foot{ background:#f7f7f7; border-top:1px solid #eee; padding:18px var(--r
       </section>
     </main>
 
-    <footer class="foot">
-      <!-- フッター（2026-12-08・重いの299）：お知らせ（公式LINE・インスタ）／実績／やっている人／応援・お店／note・Substack／個人情報・特商法 -->
-      <div class="foot-news">
-        <b>高島の会のお知らせ</b>
-        <span class="foot-item"><a class="fbtn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a><img class="foot-qr" src="/images/line_qr.png" alt="公式LINE友だち追加用QR" width="84" height="84" loading="lazy" decoding="async"></span>
-        <span class="foot-item"><a class="fbtn insta" href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram</a><img class="foot-qr" src="/images/insta_qr.png" alt="Instagramフォロー用QR" width="84" height="84" loading="lazy" decoding="async"></span>
-      </div>
-      <div class="foot-links" role="navigation" aria-label="そのほかのページ">
-        <a href="/results/">実績</a>
-        <a href="/about/">やっている人</a>
-        <a href="/project/">プロジェクトについて</a>
-        <a href="/ouen/">応援・お店</a>
-        <a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a>
-        <a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a>
-        <a href="/privacy/">個人情報の扱い</a>
-        <a href="/tokushoho/">特定商取引法に基づく表記</a>
-      </div>
-      <div class="foot-copy">© 2025 遊べるお寺プロジェクト</div>
-    </footer>
-  </div>
+
+<!-- 応援の帯（入口にはせず、どのページにも同じ1行） -->
+<div class="ouen">無料の道具は、応援で続いています<a class="btn" href="/ouen/">応援する</a></div>
+
+<footer class="foot">
+  <nav aria-label="そのほかのページ">
+    <a href="/project/">プロジェクトとは</a><a href="/events/">イベント・会の予定</a><a href="/tanomu/">ご依頼</a><a href="/issho/">一緒にやりませんか</a><a href="/mihon/">制作事例</a><a href="/seminar/">講座</a><a href="/tsukuru/">制作</a><a href="/tanomu/kojin/">個人の方へ</a><a href="/request.html">公民館・行政・団体の方へ</a><a href="/consult/">個別相談</a><a href="/dougu/">地域の道具</a><a href="/results/">実績</a><a href="/about/">プロフィール</a><a href="/ouen/">応援する</a><a href="/contact/">お問い合わせ</a><a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a><a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a><a href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram ↗</a><a href="/privacy/">個人情報の扱い</a><a href="/tokushoho/">特定商取引法に基づく表記</a>
+  </nav>
+  <small>© 2025–2026 遊べるお寺プロジェクト（滋賀県高島市）</small>
+</footer>
+
 </body>
 </html>

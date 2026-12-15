@@ -10,26 +10,23 @@
     name="description"
     content="遊べるお寺プロジェクトのこれまでのイベント。チラシと紹介文でわかりやすくご案内します。"
   />
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/v2.css">
   <style>
-    :root{
-      --sky:#22a7ff;
-      --sand:#f7ce52;
+.legacy{
+      --sky:#3b7656;
+      --sand:#ebe5d8;
       --ink:#2b2b2b;
       --paper:#fff;
       --maxw:1100px;
       --rail:16px;
     }
-
-    @media (min-width:900px){
-      :root{
+@media (min-width:900px){.legacy{
         --rail:24px;
-      }
-    }
-
-    /* 基本設定 */
-    html,
-    body{
+      }}
+.legacy{
       margin:0;
       padding:0;
       color:var(--ink);
@@ -40,38 +37,31 @@
         Meiryo,
         sans-serif;
     }
-
-    body{
+.legacy{
       background:var(--sand);
     }
-
-    .container{
+.legacy .container{
       max-width:var(--maxw);
       margin:0 auto;
       background:var(--paper);
       min-height:100vh;
       box-shadow:0 0 6px rgba(0,0,0,.05);
     }
-
-    header{
+.legacy header{
       background:#fff;
       border-bottom:2px solid var(--sand);
       padding:0 var(--rail);
     }
-
-    .visually-hidden{
+.legacy .visually-hidden{
       position:absolute;
       left:-9999px;
     }
-
-    /* 上部メニュー */
-    nav.site-nav{
+.legacy nav.site-nav{
       background:#fff;
       position:relative;
       border-bottom:2px solid var(--sand);
     }
-
-    nav.site-nav::after{
+.legacy nav.site-nav::after{
       content:"";
       position:absolute;
       left:0;
@@ -80,8 +70,7 @@
       height:3px;
       background:var(--sky);
     }
-
-    nav.site-nav .wrap{
+.legacy nav.site-nav .wrap{
       max-width:var(--maxw);
       margin:0 auto;
       padding:0 var(--rail);
@@ -90,8 +79,7 @@
       justify-content:center;
       overflow:auto;
     }
-
-    nav.site-nav a{
+.legacy nav.site-nav a{
       color:#333;
       text-decoration:none;
       padding:18px clamp(14px,2.6vw,28px);
@@ -99,33 +87,26 @@
       font-size:clamp(18px,2.2vw,22px);
       white-space:nowrap;
     }
-
-    nav.site-nav a + a{
+.legacy nav.site-nav a + a{
       border-left:2px solid #ddd;
     }
-
-    nav.site-nav a:hover{
+.legacy nav.site-nav a:hover{
       background:#fafafa;
     }
-
-    main{
+.legacy main{
       padding:28px var(--rail) 56px;
     }
-
-    h1{
+.legacy h1{
       margin:.2em 0 .6em;
       font-size:clamp(24px,3.2vw,36px);
     }
-
-    /* 年別ジャンプ */
-    .year-nav{
+.legacy .year-nav{
       display:flex;
       gap:10px;
       flex-wrap:wrap;
       margin:6px 0 18px;
     }
-
-    .year-nav a{
+.legacy .year-nav a{
       display:inline-block;
       padding:8px 12px;
       border:1px solid #dfe6ee;
@@ -135,57 +116,45 @@
       font-weight:700;
       background:#fff;
     }
-
-    .year-nav a:hover{
+.legacy .year-nav a:hover{
       background:#f7fbff;
     }
-
-    /* 年見出し */
-    .year{
+.legacy .year{
       margin:30px 0 12px;
       padding-left:8px;
       border-left:4px solid #f3b700;
       color:#333;
       scroll-margin-top:12px;
     }
-
-    /* イベント一覧 */
-    .event-list{
+.legacy .event-list{
       display:grid;
       gap:28px;
       margin-top:10px;
     }
-
-    /* イベントカード */
-    .event{
+.legacy .event{
       border:1px solid #dfe6ee;
       border-radius:14px;
       padding:18px;
       background:#fff;
       overflow:hidden;
     }
-
-    .event-wrap{
+.legacy .event-wrap{
       display:grid;
       grid-template-columns:minmax(260px,420px) minmax(0,1fr);
       gap:22px;
       align-items:start;
     }
-
-    /* 通常の画像 */
-    .event-media{
+.legacy .event-media{
       min-width:0;
     }
-
-    .event-media a{
+.legacy .event-media a{
       display:block;
       border-radius:10px;
       overflow:hidden;
       border:1px solid #e9eef3;
       background:#fff;
     }
-
-    .event-media img{
+.legacy .event-media img{
       width:100%;
       height:auto;
       display:block;
@@ -193,84 +162,66 @@
       object-fit:contain;
       background:#fff;
     }
-
-    /* ぱぴぷなど、2枚のチラシを横に並べる */
-    .flyer-double{
+.legacy .flyer-double{
       display:grid;
       grid-template-columns:repeat(2,minmax(0,1fr));
       gap:10px;
       align-items:start;
     }
-
-    .flyer-double a{
+.legacy .flyer-double a{
       min-width:0;
     }
-
-    .flyer-double img{
+.legacy .flyer-double img{
       width:100%;
       height:340px;
       max-height:340px;
       object-fit:contain;
     }
-
-    /* 高島フェスタなどの2枚画像 */
-    .thumbs{
+.legacy .thumbs{
       display:grid;
       grid-template-columns:repeat(2,minmax(0,1fr));
       gap:10px;
     }
-
-    .thumbs a{
+.legacy .thumbs a{
       min-width:0;
     }
-
-    .thumbs img{
+.legacy .thumbs img{
       width:100%;
       height:260px;
       max-height:260px;
       object-fit:contain;
     }
-
-    .event-body{
+.legacy .event-body{
       min-width:0;
     }
-
-    .event-body h3{
+.legacy .event-body h3{
       margin:0 0 .35em;
       font-size:clamp(20px,2.6vw,28px);
     }
-
-    .event-date{
+.legacy .event-date{
       margin:.2em 0 1em;
       color:#666;
       font-weight:600;
     }
-
-    .event-body p{
+.legacy .event-body p{
       margin:.7em 0;
     }
-
-    .event-body ul{
+.legacy .event-body ul{
       margin:.4em 0 0 1.2em;
       padding:0;
     }
-
-    /* noteリンク */
-    .event-note{
+.legacy .event-note{
       margin-top:12px;
     }
-
-    .event-note a{
+.legacy .event-note a{
       color:#1f6fff;
       font-weight:800;
       text-decoration:underline;
     }
-
-    .event-note a:hover{
+.legacy .event-note a:hover{
       filter:brightness(.95);
     }
-
-    .badge{
+.legacy .badge{
       display:inline-block;
       margin-left:.5rem;
       padding:.15em .55em;
@@ -280,13 +231,11 @@
       color:#056;
       font-weight:700;
     }
-
-    .backlink{
+.legacy .backlink{
       text-align:center;
       margin:30px 0 18px;
     }
-
-    .backlink a{
+.legacy .backlink a{
       display:inline-block;
       padding:.7rem 1.2rem;
       border-radius:999px;
@@ -296,141 +245,107 @@
       text-decoration:none;
       box-shadow:0 6px 14px rgba(243,183,0,.25);
     }
-
-    .backlink a:hover{
+.legacy .backlink a:hover{
       filter:brightness(.97);
     }
-
-    @media (max-width:800px){
-      .event-wrap{
+@media (max-width:800px){.legacy .event-wrap{
         grid-template-columns:1fr;
       }
-
-      .event-media img{
+.legacy .event-media img{
         max-height:360px;
       }
-
-      /* スマホでも2枚を横に並べる */
-      .flyer-double{
+.legacy .flyer-double{
         grid-template-columns:repeat(2,minmax(0,1fr));
       }
-
-      .flyer-double img{
+.legacy .flyer-double img{
         height:260px;
         max-height:260px;
       }
-
-      .thumbs{
+.legacy .thumbs{
         grid-template-columns:repeat(2,minmax(0,1fr));
       }
-
-      .thumbs img{
+.legacy .thumbs img{
         height:220px;
         max-height:220px;
-      }
-    }
-
-    @media (max-width:480px){
-      .event{
+      }}
+@media (max-width:480px){.legacy .event{
         padding:12px;
       }
-
-      .event-wrap{
+.legacy .event-wrap{
         gap:16px;
       }
-
-      .flyer-double{
+.legacy .flyer-double{
         gap:6px;
       }
-
-      .flyer-double img{
+.legacy .flyer-double img{
         height:220px;
         max-height:220px;
       }
-
-      .thumbs{
+.legacy .thumbs{
         gap:6px;
       }
-
-      .thumbs img{
+.legacy .thumbs img{
         height:190px;
         max-height:190px;
-      }
-    }
-  
-    /* ===== ナビ：項目が7つになり、中央寄せのままだと先頭が画面外へ切れて
-       スクロールでも戻れなくなるため修正（2026-08-24） ===== */
-    nav .wrap{ justify-content:flex-start; }
-    nav .wrap > :first-child{ margin-left:auto; }
-    nav .wrap > :last-child{ margin-right:auto; }
-    /* 7項目だと元の文字サイズ・余白では枠（1100px）に収まらず右が切れるため詰める */
-    nav a{ padding:18px clamp(10px,1.6vw,20px); font-size:clamp(16px,1.6vw,20px); }
-    @media (max-width:860px){
-      /* 狭い画面では横スクロールにせず、折り返して7項目すべてを見せる。
-         隠れた項目はスクロールできることに気づかれないため。 */
-      nav .wrap{ flex-wrap:wrap; justify-content:center; overflow:visible; }
-      nav .wrap > :first-child{ margin-left:0; }
-      nav .wrap > :last-child{ margin-right:0; }
-      nav a{ padding:12px 14px; font-size:16px; }
-      nav a + a{ border-left:0; }
-    }
-    @media (max-width:420px){
-      nav a{ padding:9px 8px; font-size:14px; }
-    }
-</style>
-<style>
-/* ===== メニューを5つ＋小さな2段目にした（2026-10-21） ===== */
-nav a[aria-current="page"]{ color:#0b6db3; background:#f2f9ff; }
-.subnav{ background:#fffdf3; border-bottom:1px solid #f0e3b0; }
-.subnav .subwrap{ max-width:1100px; margin:0 auto; padding:8px 12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
-.subnav a{ text-decoration:none; color:#333; font-weight:700; font-size:15px; line-height:1.4; padding:6px 14px; border-radius:999px; border:1px solid #e6d9a6; background:#fff; white-space:nowrap; }
-.subnav a[aria-current="page"]{ background:#f7ce52; border-color:#f7ce52; }
-@media (max-width:420px){ .subnav a{ font-size:14px; padding:5px 11px; } }
-</style>
-<style>
-/* ===== フッター（2026-12-08・重いの299）。トップの「高島の会のお知らせ」の段をここへ移した ===== */
-footer.foot{ background:#f7f7f7; border-top:1px solid #eee; padding:18px var(--rail,16px) 16px; text-align:center; font-size:.9rem; color:#666; }
-.foot-news{ display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:center; align-items:center; margin:0 0 14px; }
-.foot-news b{ color:#2b2b2b; width:100%; font-size:.95rem; }
-.foot-item{ display:inline-flex; align-items:center; gap:10px; }
-.fbtn{ display:inline-block; padding:7px 20px; border-radius:999px; color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; box-shadow:0 3px 8px rgba(0,0,0,.12); }
-.fbtn.line{ background:#06C755; }
-.fbtn.insta{ background:linear-gradient(100deg,#E8853C 0%,#D14C7A 55%,#9B4BC4 100%); }
-.foot-qr{ width:84px; height:84px; background:#fff; border-radius:6px; padding:3px; box-shadow:0 1px 4px rgba(0,0,0,.12); }
-@media (max-width:700px){ .foot-qr{ display:none; } }
-.foot-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 4px; margin:0 auto 10px; max-width:760px; }
-.foot-links a{ color:#3f4a55; text-decoration:none; padding:3px 10px; border-radius:999px; border:1px solid #e3e3e3; background:#fff; font-size:.85rem; white-space:nowrap; }
-.foot-links a:hover{ background:#fffbea; }
-.foot-copy{ font-size:.85rem; }
-</style>
+      }}
+.legacy nav .wrap{ justify-content:flex-start; }
+.legacy nav .wrap > :first-child{ margin-left:auto; }
+.legacy nav .wrap > :last-child{ margin-right:auto; }
+.legacy nav a{ padding:18px clamp(10px,1.6vw,20px); font-size:clamp(16px,1.6vw,20px); }
+@media (max-width:860px){.legacy nav .wrap{ flex-wrap:wrap; justify-content:center; overflow:visible; }
+.legacy nav .wrap > :first-child{ margin-left:0; }
+.legacy nav .wrap > :last-child{ margin-right:0; }
+.legacy nav a{ padding:12px 14px; font-size:16px; }
+.legacy nav a + a{ border-left:0; }}
+@media (max-width:420px){.legacy nav a{ padding:9px 8px; font-size:14px; }}
+.legacy nav a[aria-current="page"]{ color:#3b7656; background:#f2f9ff; }
+.legacy .subnav{ background:#faf7f0; border-bottom:1px solid #d9d1bf; }
+.legacy .subnav .subwrap{ max-width:1100px; margin:0 auto; padding:8px 12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+.legacy .subnav a{ text-decoration:none; color:#333; font-weight:700; font-size:15px; line-height:1.4; padding:6px 14px; border-radius:999px; border:1px solid #d9d1bf; background:#fff; white-space:nowrap; }
+.legacy .subnav a[aria-current="page"]{ background:#ebe5d8; border-color:#ebe5d8; }
+@media (max-width:420px){.legacy .subnav a{ font-size:14px; padding:5px 11px; }}
+.legacy footer.foot{ background:#f7f7f7; border-top:1px solid #eee; padding:18px var(--rail,16px) 16px; text-align:center; font-size:.9rem; color:#666; }
+.legacy .foot-news{ display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:center; align-items:center; margin:0 0 14px; }
+.legacy .foot-news b{ color:#2b2b2b; width:100%; font-size:.95rem; }
+.legacy .foot-item{ display:inline-flex; align-items:center; gap:10px; }
+.legacy .fbtn{ display:inline-block; padding:7px 20px; border-radius:999px; color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; box-shadow:0 3px 8px rgba(0,0,0,.12); }
+.legacy .fbtn.line{ background:#06C755; }
+.legacy .fbtn.insta{ background:linear-gradient(100deg,#E8853C 0%,#D14C7A 55%,#9B4BC4 100%); }
+.legacy .foot-qr{ width:84px; height:84px; background:#fff; border-radius:6px; padding:3px; box-shadow:0 1px 4px rgba(0,0,0,.12); }
+@media (max-width:700px){.legacy .foot-qr{ display:none; }}
+.legacy .foot-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 4px; margin:0 auto 10px; max-width:760px; }
+.legacy .foot-links a{ color:#3f4a55; text-decoration:none; padding:3px 10px; border-radius:999px; border:1px solid #e3e3e3; background:#fff; font-size:.85rem; white-space:nowrap; }
+.legacy .foot-links a:hover{ background:#fffbea; }
+.legacy .foot-copy{ font-size:.85rem; }
+/* 12/15 新しい見た目にそろえた：古い中身の上書き */
+.legacy{background:transparent;color:var(--ink);font:inherit;padding:clamp(28px,4vw,56px) var(--rail) clamp(40px,6vw,80px)}
+.legacy .wrap{max-width:var(--wide);margin:0 auto}
+.legacy h1,.legacy h2{font-family:"Zen Old Mincho","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:700}
+.legacy .block,.legacy .card{border-radius:4px;box-shadow:none;border-color:#1e1c1918}
+.legacy .btn{border-radius:4px}
+.legacy .legacy-crumb{font-size:13px;color:var(--ink2);margin:0 0 14px}
+.legacy .legacy-crumb a{text-underline-offset:3px}
+  </style>
 </head>
-
 <body>
-  <div class="container">
-
-    <header>
-      <span class="visually-hidden">遊べるお寺プロジェクト</span>
-    </header>
-
-    <!-- 上部ナビ -->
-    <!-- メニュー＝入口3つ＋お問い合わせ（2026-12-08・重いの299・流れの1枚の2.。言い方はAIの仮） -->
-<nav class="site-nav" aria-label="主なナビゲーション">
-  <div class="wrap">
-    <a href="/">ホーム</a>
-    <a href="/events/" aria-current="page">会に参加する</a>
-    <a href="/tsukuru/">講座・制作</a>
-    <a href="/tanomu/kojin/">個人の方へ</a><a href="/request.html">公民館・行政・団体の方へ</a>
-    <a href="/contact/">お問い合わせ</a>
+<!-- 12/15 新しい見た目にそろえた（上の帯・下の帯・色）。中身は前のまま -->
+<header class="site">
+  <a class="logo" href="/">遊べるお寺プロジェクト<small>滋賀県高島市で、遊びの会をひらいています</small></a>
+  <nav class="gnav" aria-label="主なナビゲーション">
+    <a href="/project/">プロジェクトとは</a>
+    <a href="/events/">イベント・会の予定</a>
+    <a href="/tanomu/">ご依頼</a>
+    <a href="/issho/">一緒にやりませんか</a>
+  </nav>
+  <div class="btns">
+    <a class="btn ln" href="/contact/">お問い合わせ</a>
+    <a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a>
   </div>
-</nav>
-<div class="subnav"><div class="subwrap">
-  <a href="/events/">これからの会</a>
-  <a href="/events/past.html" aria-current="page">これまでの会</a>
-  <a href="/online/">オンライン</a>
-  <a href="/takashimahjong/">たかしまーじゃん</a>
-</div></div>
+</header>
 
-    <main>
+<main class="legacy">
+  <div class="wrap"><p class="legacy-crumb"><a href="/">トップ</a> ＞ <a href="/events/">イベント・会の予定</a> ＞ これまでのイベント</p></div>
+
 
       <h1>これまでのイベント</h1>
 
@@ -2342,25 +2257,16 @@ footer.foot{ background:#f7f7f7; border-top:1px solid #eee; padding:18px var(--r
 
     </main>
 
-    <footer class="foot">
-      <!-- フッター（2026-12-08・重いの299）：お知らせ（公式LINE・インスタ）／実績／やっている人／応援・お店／note・Substack／個人情報・特商法 -->
-      <div class="foot-news">
-        <b>高島の会のお知らせ</b>
-        <span class="foot-item"><a class="fbtn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a><img class="foot-qr" src="/images/line_qr.png" alt="公式LINE友だち追加用QR" width="84" height="84" loading="lazy" decoding="async"></span>
-        <span class="foot-item"><a class="fbtn insta" href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram</a><img class="foot-qr" src="/images/insta_qr.png" alt="Instagramフォロー用QR" width="84" height="84" loading="lazy" decoding="async"></span>
-      </div>
-      <div class="foot-links" role="navigation" aria-label="そのほかのページ">
-        <a href="/results/">実績</a>
-        <a href="/about/">やっている人</a>
-        <a href="/project/">プロジェクトについて</a>
-        <a href="/ouen/">応援・お店</a>
-        <a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a>
-        <a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a>
-        <a href="/privacy/">個人情報の扱い</a>
-        <a href="/tokushoho/">特定商取引法に基づく表記</a>
-      </div>
-      <div class="foot-copy">© 2025 遊べるお寺プロジェクト</div>
-    </footer>
-  </div>
+
+<!-- 応援の帯（入口にはせず、どのページにも同じ1行） -->
+<div class="ouen">無料の道具は、応援で続いています<a class="btn" href="/ouen/">応援する</a></div>
+
+<footer class="foot">
+  <nav aria-label="そのほかのページ">
+    <a href="/project/">プロジェクトとは</a><a href="/events/">イベント・会の予定</a><a href="/tanomu/">ご依頼</a><a href="/issho/">一緒にやりませんか</a><a href="/mihon/">制作事例</a><a href="/seminar/">講座</a><a href="/tsukuru/">制作</a><a href="/tanomu/kojin/">個人の方へ</a><a href="/request.html">公民館・行政・団体の方へ</a><a href="/consult/">個別相談</a><a href="/dougu/">地域の道具</a><a href="/results/">実績</a><a href="/about/">プロフィール</a><a href="/ouen/">応援する</a><a href="/contact/">お問い合わせ</a><a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a><a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a><a href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram ↗</a><a href="/privacy/">個人情報の扱い</a><a href="/tokushoho/">特定商取引法に基づく表記</a>
+  </nav>
+  <small>© 2025–2026 遊べるお寺プロジェクト（滋賀県高島市）</small>
+</footer>
+
 </body>
 </html>
