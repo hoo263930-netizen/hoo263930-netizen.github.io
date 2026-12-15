@@ -233,7 +233,7 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
 .grid4 .work .btns{margin:0 16px}
 @media(max-width:860px){.evgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
-  .site .btns .ln{display:none}
+  .site .btns .ln{font-size:13px} /* 12/15夜：スマホにもお問い合わせを出す（点検の11） */
   .logo{font-size:17px}.logo small{font-size:10.5px}.site .btns .btn{padding:0 14px}
   .gnav{overflow-x:visible;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:14px}
   .gnav a{padding:6px 0}
@@ -350,7 +350,10 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
 @media(max-width:1000px){.grid5.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.grid5.six{grid-template-columns:1fr}.grid5.six .door{min-height:0}}
 /* 12/15 トップの2枚目に今月の仏さまの絵 */
-.top .slides img.kami{object-fit:contain;background:#141210}
+.top .slides img.kami{object-fit:contain;background:transparent}
+/* 12/15夜：絵の番は、同じ絵をぼかして後ろに敷く（黒い帯をなくす） */
+.top .slides::before{content:"";position:absolute;inset:-40px;background:var(--kami,none) center/cover no-repeat;filter:blur(28px) brightness(.75);opacity:0;transition:opacity 1.2s ease}
+.top.kami-on .slides::before{opacity:1}
 .top::after,.top .tx{transition:opacity .8s ease}
 .top.kami-on::after,.top.kami-on .tx{opacity:0;pointer-events:none}
 .top.kami-on .tx .btn{visibility:hidden}
