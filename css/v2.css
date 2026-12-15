@@ -345,3 +345,7 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
 .site .btns .ig{width:44px;padding:0;background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .site .btns .ig:hover{background:var(--ink);color:var(--bg)}
 @media(max-width:600px){.site .btns .ig{width:40px;padding:0}}
+.grid5.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid5.six .door{min-height:160px}
+@media(max-width:1000px){.grid5.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid5.six{grid-template-columns:1fr}.grid5.six .door{min-height:0}}
