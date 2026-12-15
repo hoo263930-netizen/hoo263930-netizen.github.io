@@ -341,3 +341,7 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
 .legacy .block code{word-break:keep-all;overflow-wrap:anywhere}
 .me{margin-bottom:0}
 .legacy .hero,.legacy .event{border-radius:0!important;border:0!important;border-top:4px solid var(--g)!important;background:var(--paper)!important;box-shadow:none!important}
+/* 12/15 上の帯にインスタ */
+.site .btns .ig{width:44px;padding:0;background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.site .btns .ig:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){.site .btns .ig{width:40px;padding:0}}
