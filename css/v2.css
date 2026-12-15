@@ -349,3 +349,8 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
 .grid5.six .door{min-height:160px}
 @media(max-width:1000px){.grid5.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.grid5.six{grid-template-columns:1fr}.grid5.six .door{min-height:0}}
+/* 12/15 トップの2枚目に今月の仏さまの絵 */
+.top .slides img.kami{object-fit:contain;background:#141210}
+.top::after,.top .tx{transition:opacity .8s ease}
+.top.kami-on::after,.top.kami-on .tx{opacity:0;pointer-events:none}
+.top.kami-on .tx .btn{visibility:hidden}
