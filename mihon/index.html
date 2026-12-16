@@ -12,12 +12,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
   <!-- 新しい見た目「生成りと墨」（2026-12-11・重いの330）。構成と文の正本＝司令塔の 45_HP/見直し（2026年12月）/ほかのページの構成と文（正本）.md。前の形は git の履歴に -->
   <link rel="stylesheet" href="/css/v2.css">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="遊べるお寺プロジェクト" />
+  <meta property="og:title" content="制作事例 | 遊べるお寺プロジェクト" />
+  <meta property="og:description" content="高島の会のために作ったチラシ・ホームページ・公式LINEの見本。同じように作ることも、作り方を講座でお伝えすることもできます。" />
+  <meta property="og:url" content="https://asoberu-otera.pages.dev/mihon/" />
+  <meta property="og:image" content="https://asoberu-otera.pages.dev/images/top/photo/otakiage.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 
 <header class="site">
   <a class="logo" href="/">遊べるお寺プロジェクト<small>滋賀県高島市で、遊びの会をひらいています</small></a>
-  <nav class="gnav" aria-label="主なナビゲーション">
+  <button class="menu-tg" type="button" aria-expanded="false" aria-controls="gnav" onclick="var h=this.closest('.site');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span aria-hidden="true">≡</span> メニュー</button>
+  <nav class="gnav" id="gnav" aria-label="主なナビゲーション">
     <a href="/project/">プロジェクトとは</a>
     <a href="/events/">イベント・会の予定</a>
     <a href="/tanomu/">ご依頼</a>
@@ -51,7 +59,7 @@
           <img src="/images/results/site-chozenji.jpg" alt="長善寺のホームページ" loading="lazy">
           <div class="in">
             <b>ホームページ</b>
-            <p>長善寺のホームページ。お寺の案内・座禅体験・永代供養墓。英語版も（2026年6月）</p>
+            <p>長善寺のホームページ。お寺の案内・仏さまのお話（英語も）・永代供養墓（2026年6月〜12月）</p>
             <div class="btns"><a class="btn ln" href="https://chozenji.pages.dev/" target="_blank" rel="noopener">見る ↗</a><a class="btn" href="/tsukuru/">制作を依頼する</a><a class="btn ln" href="/seminar/#hp-course">作り方を習う</a></div>
           </div>
         </div>
@@ -69,7 +77,7 @@
             <b>チラシ</b>
             <!-- 【案】の文 -->
             <p>高島の会のチラシ。ChatGPTとCanvaで作っています</p>
-            <div class="btns"><a class="btn" href="/contact/">制作を依頼する</a><a class="btn ln" href="/seminar/#flyer-course">作り方を習う</a></div>
+            <div class="btns"><a class="btn ln" href="/seminar/#flyer-course">作り方を習う</a></div>
           </div>
         </div>
         <div>

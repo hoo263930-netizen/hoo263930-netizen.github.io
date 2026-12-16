@@ -357,3 +357,18 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
 .top::after,.top .tx{transition:opacity .8s ease}
 .top.kami-on::after,.top.kami-on .tx{opacity:0;pointer-events:none}
 .top.kami-on .tx .btn{visibility:hidden}
+
+/* 12/16 スマホの上の帯を短く：メニュー4つは「≡ メニュー」に入れる（直すところの一覧の6・こーせん「★のとおり」） */
+.menu-tg{display:none}
+@media(max-width:600px){
+  .site{gap:8px 10px;padding-top:10px;padding-bottom:10px}
+  .site .logo{order:0;flex:1 1 auto;min-width:0}
+  .menu-tg{order:1;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 12px;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);font:700 13px/1 "Noto Sans JP",sans-serif;cursor:pointer}
+  .menu-tg span{font-size:20px;line-height:1}
+  .site>.btns{order:2;width:100%;flex-wrap:nowrap;gap:8px}
+  .site>.btns .btn{min-height:40px}
+  .site>.btns .ln,.site>.btns .line{flex:1 1 0}
+  .site .gnav{order:3;display:none;width:100%}
+  .site.open .gnav{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;border-top:1px solid #1e1c1922;padding-top:4px}
+  .site.open .menu-tg{background:var(--ink);color:var(--bg)}
+}

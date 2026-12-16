@@ -12,12 +12,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
   <!-- 新しい見た目「生成りと墨」（2026-12-11・重いの330）。構成と文の正本＝司令塔の 45_HP/見直し（2026年12月）/ほかのページの構成と文（正本）.md。前の形は git の履歴に -->
   <link rel="stylesheet" href="/css/v2.css">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="遊べるお寺プロジェクト" />
+  <meta property="og:title" content="プロフィール | 遊べるお寺プロジェクト" />
+  <meta property="og:description" content="久我光聖（こーせん）。住職・社会福祉士・保育士。滋賀県高島市で「遊べるお寺プロジェクト」として、遊びと対話の会をひらいています。" />
+  <meta property="og:url" content="https://asoberu-otera.pages.dev/about/" />
+  <meta property="og:image" content="https://asoberu-otera.pages.dev/images/top/photo/otakiage.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 
 <header class="site">
   <a class="logo" href="/">遊べるお寺プロジェクト<small>滋賀県高島市で、遊びの会をひらいています</small></a>
-  <nav class="gnav" aria-label="主なナビゲーション">
+  <button class="menu-tg" type="button" aria-expanded="false" aria-controls="gnav" onclick="var h=this.closest('.site');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span aria-hidden="true">≡</span> メニュー</button>
+  <nav class="gnav" id="gnav" aria-label="主なナビゲーション">
     <a href="/project/">プロジェクトとは</a>
     <a href="/events/">イベント・会の予定</a>
     <a href="/tanomu/">ご依頼</a>
@@ -118,7 +126,7 @@
         <div class="box"><h3>お寺の方</h3><p>お寺には、もう人が集まれる場所があります。法事や儀式のときだけでなく、人が集まって、遊んで、話せる場所にするやり方を、同じ住職として、高島で実際に回している会からお伝えします。</p></div>
         <div class="box"><h3>個人で何か始めたい方</h3><p>仲間がいなくても、一人で、小さく始められます。</p></div>
       </div>
-      <div class="btns" style="margin-top:18px"><a class="btn" href="/request.html">研修・講演のご依頼（公民館・行政・団体の方）</a><a class="btn ln" href="/jibun/#hajime">会の始め方を見る</a></div>
+      <div class="btns" style="margin-top:18px"><a class="btn" href="/request.html">研修・講演のご依頼（公民館・行政・団体の方）</a><a class="btn" href="/tanomu/kojin/">ご依頼（個人・お店・お寺の方）</a><a class="btn ln" href="/jibun/#hajime">会の始め方を見る</a></div>
     </div>
   </section>
 

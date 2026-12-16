@@ -12,12 +12,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
   <!-- 新しい見た目「生成りと墨」（2026-12-11・重いの330）。構成と文の正本＝司令塔の 45_HP/見直し（2026年12月）/ほかのページの構成と文（正本）.md。前の形は git の履歴に -->
   <link rel="stylesheet" href="/css/v2.css">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="遊べるお寺プロジェクト" />
+  <meta property="og:title" content="ご依頼 | 遊べるお寺プロジェクト" />
+  <meta property="og:description" content="遊べるお寺プロジェクトへのご依頼。個人の方（講座・制作・個別相談）と、公民館・行政・団体の方（研修・講演・出張）に分けてご案内しています。" />
+  <meta property="og:url" content="https://asoberu-otera.pages.dev/tanomu/" />
+  <meta property="og:image" content="https://asoberu-otera.pages.dev/images/top/photo/otakiage.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 
 <header class="site">
   <a class="logo" href="/">遊べるお寺プロジェクト<small>滋賀県高島市で、遊びの会をひらいています</small></a>
-  <nav class="gnav" aria-label="主なナビゲーション">
+  <button class="menu-tg" type="button" aria-expanded="false" aria-controls="gnav" onclick="var h=this.closest('.site');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span aria-hidden="true">≡</span> メニュー</button>
+  <nav class="gnav" id="gnav" aria-label="主なナビゲーション">
     <a href="/project/">プロジェクトとは</a>
     <a href="/events/">イベント・会の予定</a>
     <a href="/tanomu/" aria-current="page">ご依頼</a>
@@ -44,10 +52,39 @@
   <section class="band">
     <div class="wrap">
       <div class="grid2 fork">
-        <a class="door" href="/tanomu/kojin/"><b>個人の方へ →</b><span>講座を受けたい・公式LINEやホームページを作ってほしい・個別に相談したい。お店・教室の方も</span><img src="/images/chara/jizo.png" alt=""></a>
-        <a class="door" href="/request.html"><b>公民館・行政・団体の方へ →</b><span>研修・講演・出張して場をひらく・連続の講座を一緒にひらく。施設・社協・お寺・会社の方も</span><img src="/images/chara/hotei.png" alt=""></a>
+        <a class="door" href="/tanomu/kojin/"><b>個人の方へ →</b><span>講座を受けたい・公式LINEやホームページを作ってほしい・個別に相談したい。お店・教室・お寺の方も</span><img src="/images/chara/jizo.png" alt=""></a>
+        <a class="door" href="/request.html"><b>公民館・行政・団体の方へ →</b><span>研修・講演・出張して場をひらく・連続の講座を一緒にひらく。施設・社協・会社の方も</span><img src="/images/chara/hotei.png" alt=""></a>
       </div>
       <p class="note" style="margin-top:20px">どちらか分からないときも、<a href="/contact/">お問い合わせ</a>から一言どうぞ。お問い合わせは無料です。お電話での受付はしていません。</p>
+    </div>
+  </section>
+
+  <!-- 12/16 値段の早見（直すところの一覧の5・こーせん「★のとおり」）。値段は各ページの数字を写しただけ。各ページを直したら、ここも直す -->
+  <section class="band alt" id="hayami">
+    <div class="wrap">
+      <h2><img src="/images/chara/akaoni.png" alt="">値段の早見</h2>
+      <h3 style="margin-top:18px">個人・お店・お寺の方</h3>
+      <table class="tbl" style="margin-top:10px">
+        <tr><th>公式LINEを作る</th><td>30,000円<small>開設・基本設定。<a href="/tsukuru/">制作 →</a></small></td></tr>
+        <tr><th>ホームページを作る</th><td>50,000円から<small>1ページから。<a href="/tsukuru/">制作 →</a></small></td></tr>
+        <tr><th>個別相談</th><td>オンライン1時間3,000円<small>こちらから伺う場合（高島市内）1時間5,000円。<a href="/contact/#soudan">個別相談 →</a></small></td></tr>
+        <tr><th>講座（チラシ作りなど）</th><td>参加費は講座ごと<small><a href="/seminar/">講座 →</a></small></td></tr>
+        <tr><th>AIのスキル「伴走」</th><td>1,980円<small>会をひらく人のための、AIの相棒。<a href="/dougu/banso/">伴走 →</a></small></td></tr>
+        <tr><th>本</th><td>Kindle 480円から<small>紙の本もあります。<a href="/jibun/#hon">本 →</a></small></td></tr>
+        <tr><th>お坊さんへの相談（文字で）</th><td>無料・匿名<small><a href="/contact/#soudan">相談 →</a></small></td></tr>
+      </table>
+      <h3 style="margin-top:28px">公民館・行政・団体の方</h3>
+      <table class="tbl" style="margin-top:10px">
+        <tr><th>研修（2時間）</th><td>30,000円から<small>職員・世話役の方へ。<a href="/request.html#ryoukin">料金の目安 →</a></small></td></tr>
+        <tr><th>講演（60～90分）</th><td>30,000円から<small><a href="/request.html#ryoukin">料金の目安 →</a></small></td></tr>
+        <tr><th>連続の講座を一緒にひらく</th><td>10,000円×回数＋10,000円<small>例：4回で50,000円。<a href="/request.html#ryoukin">料金の目安 →</a></small></td></tr>
+        <tr><th>出張して、場をひらく</th><td>10,000円から<small><a href="/request.html#ryoukin">料金の目安 →</a></small></td></tr>
+        <tr><th>場づくりワークショップ</th><td>20,000円から<small><a href="/request.html#ryoukin">料金の目安 →</a></small></td></tr>
+        <tr><th>たかしまーじゃんの講習</th><td>30,000円から<small><a href="/request.html#ryoukin">料金の目安 →</a></small></td></tr>
+        <tr><th>催しの企画</th><td>100,000円から<small>謎解き・地域の行事など。<a href="/request.html#ryoukin">料金の目安 →</a></small></td></tr>
+        <tr><th>チラ置きの導入</th><td>50,000円から<small><a href="/request.html#ryoukin">料金の目安 →</a></small></td></tr>
+      </table>
+      <p class="note" style="margin-top:14px">くわしい中身と条件は、それぞれのページに書いています。</p>
     </div>
   </section>
 </main>

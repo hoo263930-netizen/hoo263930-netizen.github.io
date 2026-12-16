@@ -585,12 +585,20 @@
 .legacy .cs-hero{background:var(--paper)!important;border-color:#1e1c1918!important;max-width:var(--wide);margin-left:auto!important;margin-right:auto!important}
 .legacy .cs-door{border-left-color:var(--g)!important}
   </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="遊べるお寺プロジェクト" />
+  <meta property="og:title" content="相談・ご依頼（講座・個別相談・制作・ご依頼・無料の相談） | 遊べるお寺プロジェクト" />
+  <meta property="og:description" content="遊べるお寺プロジェクトの相談・ご依頼の窓口。講座、個別相談（オンライン1時間3,000円）、公式LINE・ホームページの制作、団体・施設からのご依頼、お坊さんに匿名で文字で送れる無料の相談。ご用件にあわせて選べます。" />
+  <meta property="og:url" content="https://asoberu-otera.pages.dev/consult/" />
+  <meta property="og:image" content="https://asoberu-otera.pages.dev/images/top/photo/otakiage.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 <!-- 12/15 新しい見た目にそろえた（上の帯・下の帯・色）。中身は前のまま -->
 <header class="site">
   <a class="logo" href="/">遊べるお寺プロジェクト<small>滋賀県高島市で、遊びの会をひらいています</small></a>
-  <nav class="gnav" aria-label="主なナビゲーション">
+  <button class="menu-tg" type="button" aria-expanded="false" aria-controls="gnav" onclick="var h=this.closest('.site');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span aria-hidden="true">≡</span> メニュー</button>
+  <nav class="gnav" id="gnav" aria-label="主なナビゲーション">
     <a href="/project/">プロジェクトとは</a>
     <a href="/events/">イベント・会の予定</a>
     <a href="/tanomu/">ご依頼</a>

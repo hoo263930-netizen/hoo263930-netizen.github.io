@@ -263,12 +263,20 @@
 .legacy .year,.legacy .year-nav,.legacy h1{max-width:var(--wide);margin-left:auto!important;margin-right:auto!important}
 .legacy input,.legacy textarea,.legacy select,.legacy .cat{border-radius:4px!important}
   </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="遊べるお寺プロジェクト" />
+  <meta property="og:title" content="実績 | 遊べるお寺プロジェクト" />
+  <meta property="og:description" content="遊べるお寺プロジェクト（滋賀県高島市）の実績。公民館・市・施設・団体と一緒にひらいた会を、相手の種類・テーマ・年度ごとに。自分で続けている会、講師と本、作ったもの。" />
+  <meta property="og:url" content="https://asoberu-otera.pages.dev/results/" />
+  <meta property="og:image" content="https://asoberu-otera.pages.dev/images/top/photo/otakiage.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 <!-- 12/15 新しい見た目にそろえた（上の帯・下の帯・色）。中身は前のまま -->
 <header class="site">
   <a class="logo" href="/">遊べるお寺プロジェクト<small>滋賀県高島市で、遊びの会をひらいています</small></a>
-  <nav class="gnav" aria-label="主なナビゲーション">
+  <button class="menu-tg" type="button" aria-expanded="false" aria-controls="gnav" onclick="var h=this.closest('.site');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span aria-hidden="true">≡</span> メニュー</button>
+  <nav class="gnav" id="gnav" aria-label="主なナビゲーション">
     <a href="/project/">プロジェクトとは</a>
     <a href="/events/">イベント・会の予定</a>
     <a href="/tanomu/">ご依頼</a>
@@ -343,7 +351,7 @@
               <ul>
                 <li>親子の座禅：未就学児を中心に約20名</li>
                 <li>湖畔の朝 写経会：8月に9人</li>
-                <li>終活カフェ（全3回）：第1回6人</li>
+                <li>終活カフェ（毎月）：第1回6人</li>
               </ul>
             </div>
           </div>
@@ -395,7 +403,7 @@
         <div class="block">
           <p>呼ばれた会のほかに、高島で自分で続けている会です（新しく始めた順）。</p>
           <ul class="tsuzuku-grid">
-            <li><b>終活カフェ（全3回）</b> <span class="since">2026年10月〜</span> <span class="ninzu">第1回6人</span></li>
+            <li><b>終活カフェ（毎月）</b> <span class="since">2026年10月〜</span> <span class="ninzu">第1回6人</span></li>
             <li><b>多言語カフェ</b> <span class="since">2026年10月〜</span> <span class="ninzu">第1回「台湾」13人</span></li>
             <li><b>やりたいこと集まれカフェ</b> <span class="since">2026年10月〜（地域の青年団と共催）</span></li>
             <li><b>みんなの健康麻雀 IN 安曇川</b> <span class="since">2026年9月〜（第1・第3金曜）</span> <span class="ninzu">初回9名</span></li>
@@ -428,7 +436,7 @@
             <li><span class="when">2026年10月</span><a href="/takashimahjong/">たかしまーじゃん</a>（初級・中級・上級の紙とハンドブック）。だれでも無料で使えます</li>
             <li><span class="when">2026年10月</span><a href="https://chiraoki.pages.dev/" target="_blank" rel="noopener">チラ置き</a>（町のチラシを1か所で見られるWebの置き場）</li>
             <li><span class="when">2026年9月</span>地域のお店の公式LINE。開設からメニューまで、その日のうちに <a class="rep" href="https://note.com/loyal_dill1011/n/n7ce9939c689e" target="_blank" rel="noopener">活動報告 →</a></li>
-            <li><span class="when">2026年6月</span><a href="https://chozenji.pages.dev/" target="_blank" rel="noopener">長善寺のホームページ</a>。お寺の案内・座禅体験・永代供養墓。英語版も</li>
+            <li><span class="when">2026年6月</span><a href="https://chozenji.pages.dev/" target="_blank" rel="noopener">長善寺のホームページ</a>。お寺の案内・仏さまのお話（英語も）・永代供養墓</li>
             <li><span class="when">2026年1月</span>本『<a href="/about/#hon">個人で小さく始めて、コツコツ続ける活動のつくり方</a>』</li>
           </ul>
         </div>

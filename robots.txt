@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://asoberu-otera.pages.dev/sitemap.xml
