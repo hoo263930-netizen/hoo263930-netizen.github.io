@@ -377,3 +377,6 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
 .bigchara{float:right;width:200px;height:auto;margin:0 0 12px 24px}
 :has(>.bigchara){display:flow-root}
 @media(max-width:700px){.bigchara{width:110px;margin:0 0 6px 10px}}
+/* 見出しの行の右はしに、絵を大きく（カードや表の段・2026年12月17日・こーせん「自然な感じで脇に」） */
+h2 .headchara{width:auto;height:130px;margin-left:auto;align-self:flex-end;border-radius:0;background:none;padding:0}
+@media(max-width:700px){h2 .headchara{height:76px}}
