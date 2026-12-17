@@ -372,3 +372,8 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
   .site.open .gnav{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;border-top:1px solid #1e1c1922;padding-top:4px}
   .site.open .menu-tg{background:var(--ink);color:var(--bg)}
 }
+
+/* 見出しの絵を、空いているところに大きく（2026年12月17日・こーせん「2番の空いてるところがあったら大きく」） */
+.bigchara{float:right;width:200px;height:auto;margin:0 0 12px 24px}
+:has(>.bigchara){display:flow-root}
+@media(max-width:700px){.bigchara{width:110px;margin:0 0 6px 10px}}
