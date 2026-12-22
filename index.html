@@ -131,17 +131,30 @@
     // 1枚だけにしている（交互にしたら多すぎ）：写真のあいだに、たまに絵が来て目を引くくらいがちょうどいい（こーせん 12/15）。
     // 絵の番のときは、文と暗いかげを消して、絵をそのまま見せる。絵ができたら KAMI のその月の行に足すだけ
     var KAMI = {
-      1: ["banner12.jpg"],
+      // 12/23 1月から、絵に説明の帯をつける（こーせん「今までのトップページみたいに、どこかに説明は欲しい」）：{ f: 絵, n: 名前（よみ）, t: 説明 }
+      // 10〜12月の絵は、絵の中に帯が入っているので、ファイル名だけ
+      1: [
+        { f: "banner12.jpg", n: "弁財天（べんざいてん）", t: "もとはインドの川の神さま。言葉と音楽の神さまとして信じられるようになった。七福神の中では、ただひとりの女性の神さま" },
+        { f: "banner13.jpg", n: "韋駄天（いだてん）", t: "お釈迦様の遺骨が悪魔に盗まれた際に、俊足で取り返したという伝説がある" },
+        { f: "banner14.jpg", n: "ブッダ（釈迦牟尼仏）", t: "ブッダは「目覚めた人」「悟った人」を意味する。歴史上実在した仏教の開祖である釈迦（ゴータマ・シッダールタ）を指す尊称" },
+        { f: "banner15.jpg", n: "空海（くうかい）", t: "平安時代初期の僧侶で、真言宗の開祖。書の名人としても知られ、「弘法も筆の誤り」の弘法は空海のこと" },
+        { f: "banner16.jpg", n: "布袋（ほてい）", t: "実在した禅宗の僧侶。福や財をもたらすとして、日本で信仰されている七福神の一人" }
+      ],
       10: ["banner1.jpg", "banner2.jpg", "banner3.jpg", "banner4.jpg", "banner5.jpg"],
       11: ["banner6.jpg", "banner7.jpg", "banner8.jpg"],
       12: ["banner9.jpg", "banner10.jpg", "banner11.jpg"]
     };
     var mo = new Date().getMonth() + 1, kl = KAMI[mo], top = document.querySelector(".top");
     if (kl && kl.length) {
-      var k = document.createElement("img");
-      k.src = "/images/top/" + mo + "/" + kl[Math.floor(Math.random() * kl.length)];
-      k.alt = "今月の仏さまの絵"; k.className = "kami"; k.loading = "lazy";
+      var k = document.createElement("img"), e = kl[Math.floor(Math.random() * kl.length)];
+      k.src = "/images/top/" + mo + "/" + (e.f || e);
+      k.alt = e.n ? e.n + "の絵" : "今月の仏さまの絵"; k.className = "kami"; k.loading = "lazy";
       var sl = document.getElementById("slides"); sl.insertBefore(k, sl.children[1] || null);
+      if (e.t) {
+        var c = document.createElement("div"), b1 = document.createElement("b"), s1 = document.createElement("span");
+        c.className = "kamicap"; k.classList.add("cap"); b1.textContent = "【" + e.n + "】"; s1.textContent = e.t;
+        c.appendChild(b1); c.appendChild(s1); sl.appendChild(c);
+      }
       // 12/15夜：絵の左右に黒い帯が出ないよう、同じ絵をぼかして後ろに敷く（css の .top .slides::before）
       top.style.setProperty("--kami", 'url("' + k.src + '")');
     }
@@ -152,16 +165,17 @@
       ims.forEach(function (m, k) { m.classList.toggle("on", k === n); });
       top.classList.toggle("kami-on", ims[n].classList.contains("kami"));
       dots.querySelectorAll("button").forEach(function (d, k) { d.classList.toggle("on", k === n); d.setAttribute("aria-pressed", k === n); });
+      // 説明の帯がある絵は、読めるように少し長く出す（9秒・ほかは6秒）
+      clearTimeout(t); t = setTimeout(next, ims[n].classList.contains("kami") && document.querySelector(".kamicap") ? 9000 : 6000);
     }
     ims.forEach(function (m, k) {
       var b = document.createElement("button");
       b.type = "button"; b.setAttribute("aria-label", (k + 1) + "枚目の写真");
-      b.addEventListener("click", function () { show(k); clearInterval(t); t = setInterval(next, 6000); });
+      b.addEventListener("click", function () { show(k); });
       dots.appendChild(b);
     });
     function next() { show((n + 1) % ims.length); }
     show(0);
-    t = setInterval(next, 6000);
   })();
 </script>
 </body>

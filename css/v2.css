@@ -357,6 +357,13 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
 .top::after,.top .tx{transition:opacity .8s ease}
 .top.kami-on::after,.top.kami-on .tx{opacity:0;pointer-events:none}
 .top.kami-on .tx .btn{visibility:hidden}
+/* 12/23 仏さまの絵の説明の帯：パソコンは絵の左上に重ねる・スマホは絵のすぐ下 */
+.top .slides{container-type:size}
+.kamicap{position:absolute;z-index:1;left:calc(50cqw - min(50cqw,75cqh) + 14px);top:calc(50cqh - min(50cqh,33.333cqw) + 14px);width:min(330px,calc(min(100cqw,150cqh) * .42));padding:10px 14px;border-radius:4px;background:#fffdf6e0;color:#1d1a16;font-size:14px;line-height:1.65;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.kamicap b{display:block;font-size:15px}
+.top.kami-on .kamicap{opacity:1}
+@media(max-width:480px){.top .slides img.kami.cap{object-position:50% 70px}.kamicap{left:12px;right:12px;width:auto;top:calc(70px + 66.667cqw + 10px)}}
+@media(prefers-reduced-motion:reduce){.kamicap{transition:none}}
 
 /* 12/16 スマホの上の帯を短く：メニュー4つは「≡ メニュー」に入れる（直すところの一覧の6・こーせん「★のとおり」） */
 .menu-tg{display:none}
