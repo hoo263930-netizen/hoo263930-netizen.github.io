@@ -19,6 +19,30 @@
   <meta property="og:url" content="https://asoberu-otera.pages.dev/jibun/" />
   <meta property="og:image" content="https://asoberu-otera.pages.dev/images/top/photo/otakiage.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <style>
+  /* 棚のカード（2026-12-23 見本） */
+  .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+  .tana{display:grid;gap:20px}
+  .tana.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tana.t4{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .shina{display:flex;flex-direction:column;background:var(--paper);padding-bottom:20px}
+  .shina .pic{aspect-ratio:4/3;background:#e3dccb;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .shina .pic img{width:100%;height:100%;object-fit:cover}
+  .shina .pic img.cover{width:auto;height:90%;object-fit:contain;box-shadow:0 6px 16px #1e1c1940}
+  .shina .pic img.chara{width:auto;height:84%;object-fit:contain}
+  .shina .kind{margin:14px 18px 0;font-size:13px;font-weight:700;color:var(--g)}
+  .shina h3{margin:2px 18px 6px;font-size:19px;line-height:1.45}
+  .shina p{margin:0 18px 14px;font-size:14px;line-height:1.7;color:var(--ink2)}
+  .shina .price{margin:auto 18px 0;font-size:24px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+  .shina .price small{font-size:13px;font-weight:400;color:var(--ink2);margin-left:4px}
+  .shina .btns{margin:12px 18px 0;gap:8px}
+  .shina .btn{flex:1 1 auto;min-height:44px;padding:0 12px;font-size:14px}
+  .shina .yen0{font-size:16px}
+  .shina.soon .price{font-size:16px;color:var(--ink2)}
+  .shina.soon h3{font-size:17px}
+  @media(max-width:860px){.tana.t3{grid-template-columns:1fr}.tana.t4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .tana.t4 .shina h3,.tana.t4 .shina p,.tana.t4 .shina .kind,.tana.t4 .shina .price{margin-left:12px;margin-right:12px}}
+  </style>
 </head>
 <body>
 
@@ -48,19 +72,116 @@
       <p class="crumb"><a href="/">トップ</a> ＞ 買う・使う</p>
       <h1>買う・使う</h1>
       <p>高島でやっているやり方を、道具と本にして公開しています。小さく始めて、続けるかは1回やってから決める。ひとりで回せる形です。</p>
-    
+      <div class="btns jump"><a class="btn" href="#kau">買う</a><a class="btn ln" href="#manabu">習う・相談する</a><a class="btn ln" href="#dougu">無料の道具</a></div>
     </div>
   </section>
 
-  <section class="band" id="hajime">
+  <section class="band" id="kau">
     <div class="wrap">
-      <h2><img src="/images/chara/kioni.png" alt="">会の始め方</h2>
-      <p class="lead">一人で回せる大きさで、まず1回。</p>
-      <ol class="steps">
-        <li><b>書き出す</b>使える場所・もうある道具や連絡の手段・関わる人を書き出します。足りないところは、無理にそろえなくてかまいません。</li>
-        <li><b>小さく1回開く</b>続ける前提で始めません。一人で回せる大きさで、まず1回。</li>
-        <li><b>続けるかを決める</b>1回やってから決めます。やめるのも、決め方のひとつです。</li>
-      </ol>
+      <h2><img src="/images/chara/midashi/benzaiten-soroban.webp" alt="">今、買えるもの</h2>
+      <p class="lead">本はAmazon、スキルはBrainのページで買えます。</p>
+      <div class="tana t3">
+        <div class="shina">
+          <div class="pic"><span id="hon"></span><img src="/images/tana/hon.jpg" alt="個人で小さく始めて、コツコツ続ける活動のつくり方の表紙" class="cover" loading="lazy"></div>
+          <span class="kind">本</span>
+          <h3>個人で小さく始めて、コツコツ続ける活動のつくり方</h3>
+          <p>地域の活動を、ひとりで小さく始めて、疲れずに続けるための本です。</p>
+          <div class="price">480円<small>Kindle</small>　1,000円<small>紙の本</small></div>
+          <div class="btns"><a class="btn" href="https://www.amazon.co.jp/dp/B0GJNP4N2N" target="_blank" rel="noopener">Kindle ↗</a><a class="btn ln" href="https://www.amazon.co.jp/dp/B0GJPKBFMV" target="_blank" rel="noopener">紙の本 ↗</a></div>
+        </div>
+        <div class="shina">
+          <div class="pic"><img src="/images/tana/handbook.jpg" alt="たかしまーじゃん ハンドブックの表紙" class="cover" loading="lazy"></div>
+          <span class="kind">本</span>
+          <h3>たかしまーじゃん ハンドブック</h3>
+          <p>4枚からはじめる、いちばんやさしい麻雀。遊び方と教え方の本です。中身は<a href="/takashimahjong/#handbook">無料のPDFでも読めます</a>。</p>
+          <div class="price">500円<small>Kindle</small>　1,650円<small>紙の本</small></div>
+          <div class="btns"><a class="btn" href="https://www.amazon.co.jp/dp/B0HPR6ZK54" target="_blank" rel="noopener">Kindle ↗</a><a class="btn ln" href="https://www.amazon.co.jp/dp/B0HPTMT1JJ" target="_blank" rel="noopener">紙の本 ↗</a></div>
+        </div>
+        <div class="shina">
+          <div class="pic"><span id="skill"></span><img src="/images/tana/banso.jpg" alt="ブッダとAIのロボットが、会の準備を相談している絵" loading="lazy"></div>
+          <span class="kind">AIのスキル</span>
+          <h3>伴走</h3>
+          <p>会や教室を開く人のための、AIの相棒。始めるところから、チラシ、記録、次の回まで付き合います。AIの有料プランとパソコンが要ります。</p>
+          <div class="price">1,980円<small>買い切り</small></div>
+          <div class="btns"><a class="btn" href="/brain/banso?from=hp" target="_blank" rel="noopener">Brainで見る ↗</a><a class="btn ln" href="/dougu/banso/">くわしく</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="manabu">
+    <div class="wrap">
+      <h2><img src="/images/chara/midashi/buddha-pc.webp" alt="">習う・相談する</h2>
+      <p class="lead">人に聞きながら進めたい方へ。</p>
+      <div class="tana t3">
+        <div class="shina">
+          <div class="pic"><img src="/images/request/seminar-lecture.jpg" alt="講座のようす" loading="lazy"></div>
+          <span class="kind">高島で習う</span>
+          <h3>講座</h3>
+          <p>公式LINE・ホームページ・チラシ・AI秘書。高島で、手を動かしながら覚えます。</p>
+          <div class="price"><span class="yen0">参加費は講座ごと</span></div>
+          <div class="btns"><a class="btn" href="/seminar/">講座のページへ</a></div>
+        </div>
+        <div class="shina">
+          <div class="pic"><img src="/images/request/mahjong-lesson.jpg" alt="麻雀の講習のようす" loading="lazy"></div>
+          <span class="kind">麻雀を教える人に</span>
+          <h3>たかしまーじゃんの講習</h3>
+          <p>たかしまーじゃんを、自分の場所で回せるようになる講習です。</p>
+          <div class="price">5,000円<small>個人1人</small></div>
+          <div class="btns"><a class="btn" href="/contact/">お問い合わせ</a><a class="btn ln" href="/request.html#koshu">団体の方へ</a></div>
+        </div>
+        <div class="shina">
+          <div class="pic"><img src="/images/chara/midashi_big/buddha-pc.webp" alt="" class="chara" loading="lazy"></div>
+          <span class="kind">1対1で</span>
+          <h3>個別相談</h3>
+          <p>地域活動・AIなどの道具・仏教のこと。あなたの活動に合わせて一緒に考えます。</p>
+          <div class="price">3,000円<small>オンライン1時間</small></div>
+          <div class="btns"><a class="btn" href="/contact/#soudan">個別相談のページへ</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="junbi">
+    <div class="wrap">
+      <h2><img src="/images/chara/midashi/kioni-yuubin.webp" alt="">もうすぐ並ぶもの</h2>
+      <p class="lead">並んだら、メール（Substack）でお知らせします。</p>
+      <div class="tana t4">
+        <div class="shina soon">
+          <div class="pic"><img src="/images/dougu/chiraoki.jpg" alt="チラ置きの画面" loading="lazy"></div>
+          <span class="kind">道具の一式</span>
+          <h3>チラ置きの一式</h3>
+          <p>あなたの町でも、チラシ置き場のページを始められる一式です。</p>
+          <div class="price">2027年1月から</div>
+          
+        </div>
+        <div class="shina soon">
+          <div class="pic"><img src="/images/tana/line.jpg" alt="公式LINEのメニューを選んでいる絵" loading="lazy"></div>
+          <span class="kind">AIのスキル</span>
+          <h3>公式LINEの導入スキル</h3>
+          <p>公式LINEに、メニューとお知らせまで入れます。</p>
+          <div class="price">準備中</div>
+          
+        </div>
+        <div class="shina soon">
+          <div class="pic"><img src="/images/chara/midashi_big/jizo-calendar.webp" alt="" class="chara" loading="lazy"></div>
+          <span class="kind">AIのスキル</span>
+          <h3>AI秘書のフォルダ</h3>
+          <p>「おはよう」と送ると、今日やること・予定・締切が1画面で出ます。</p>
+          <div class="price">準備中</div>
+          
+        </div>
+        <div class="shina soon">
+          <div class="pic"><img src="/images/chara/midashi_big/hotei-heart.webp" alt="" class="chara" loading="lazy"></div>
+          <span class="kind">アプリ</span>
+          <h3>終活の箱（仮）</h3>
+          <p>もしものとき、家族が困らないように。5つのことを、鍵つきの箱にしまえるアプリです。</p>
+          <div class="price">準備中</div>
+          
+        </div>
+      </div>
+      <a class="btn" style="margin-top:22px" href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る</a>
+      <p class="note" style="margin-top:14px">仏さまのキャラクターのグッズも、準備しています。</p>
     </div>
   </section>
 
@@ -78,55 +199,15 @@
     </div>
   </section>
 
-  <section class="band" id="hon">
+  <section class="band" id="hajime">
     <div class="wrap">
-      <h2><img src="/images/chara/midashi/benzaiten-hon.webp" alt="">本<img class="headchara" src="/images/chara/midashi_big/benzaiten-hon.webp" alt="" width="333" height="480" loading="lazy"></h2>
-      <div class="grid2">
-        <div class="box"><h3>個人で小さく始めて、コツコツ続ける活動のつくり方</h3><p class="note">――地域で疲れないための設計と思考（久我光聖・2026年1月）</p><p>地域の活動を、ひとりで小さく始めて、疲れずに続けるための考え方と組み立て方をまとめた本です。</p><div class="btns"><a class="btn" href="https://www.amazon.co.jp/dp/B0GJNP4N2N" target="_blank" rel="noopener">Kindle（480円）</a><a class="btn ln" href="https://www.amazon.co.jp/dp/B0GJPKBFMV" target="_blank" rel="noopener">紙の本（1,000円）</a></div></div>
-        <div class="box"><h3>たかしまーじゃん ハンドブック</h3><p class="note">――4枚からはじめる、いちばんやさしい麻雀（久我光聖）</p><p>遊び方と教え方をまとめた本です。中身は<a href="/takashimahjong/#handbook">無料のPDFでも読めます</a>。</p><div class="btns"><a class="btn" href="https://www.amazon.co.jp/dp/B0HPR6ZK54" target="_blank" rel="noopener">Kindle（500円）</a><a class="btn ln" href="https://www.amazon.co.jp/dp/B0HPTMT1JJ" target="_blank" rel="noopener">紙の本（1,650円）</a></div></div>
-      </div>
-      <p class="note" style="margin-top:12px">どちらもAmazonのページが開きます。</p>
-    </div>
-  </section>
-
-  <section class="band alt" id="skill">
-    <div class="wrap">
-      <h2><img src="/images/chara/akaoni.png" alt="">AIのスキル</h2>
-      <p class="lead">作り方の手順を、AIに入れて使う形にしたものです。AIの有料のプランと、パソコンが要ります。</p>
-      <div class="grid2">
-        <div class="box"><h3>伴走　1,980円</h3><p>イベント・教室・地域の会を開く人のための、AIの相棒です。始めるところから、チラシ、記録、次の回まで付き合います。Claude Code と ChatGPT で使えます。</p><div class="btns"><a class="btn" href="/brain/banso?from=hp" target="_blank" rel="noopener">Brainで見る ↗</a><a class="btn ln" href="/dougu/banso/">くわしく</a></div></div>
-        <div class="box"><h3>準備中</h3><ul class="list"><li>公式LINEの導入スキル：公式LINEに、メニューとお知らせまで入れる</li><li>AI秘書のフォルダ：「おはよう」と送ると、今日やること・予定・締切が1画面で出る</li><li>チラ置きの一式（2027年1月から）：あなたの町でもチラ置きを始められる一式</li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="goods">
-    <div class="wrap">
-      <h2><img src="/images/chara/akaoni.png" alt="">準備中のもの</h2>
-      <div class="grid2" style="margin-top:18px">
-        <div class="box"><h3>終活の箱（仮）　準備中</h3><p>もしものとき、家族が困らないように。遺影の写真やお葬式の希望など5つのことを、鍵つきの箱にしまえるAndroidのアプリです。</p></div>
-        <div class="box"><h3>遊べるお寺のグッズ　準備中</h3><p>仏さまのキャラクターたちのグッズを、SUZURIで準備しています。並んだら、ここからご案内します。</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band alt" id="manabu">
-    <div class="wrap">
-      <h2><img src="/images/chara/midashi/buddha-pc.webp" alt="">講座・個別相談<img class="headchara" src="/images/chara/midashi_big/buddha-pc.webp" alt="" width="440" height="480" loading="lazy"></h2>
-      <div class="grid2">
-        <div class="box"><h3>講座</h3><p>高島で、少人数の講座を開いています。公式LINE・ホームページ・チラシ・AI秘書。それぞれのパソコンで、手を動かしながら覚えます。</p><div class="btns"><a class="btn" href="/seminar/">講座のページへ</a></div></div>
-        <div class="box"><h3>たかしまーじゃんの講習</h3><p>たかしまーじゃんを、自分の場所で回せるようになる講習です。個人1人5,000円。施設・サロンなどからのご依頼は、公民館・行政・団体の方へのページに。</p><div class="btns"><a class="btn ln" href="/request.html#koshu">公民館・行政・団体の方へ</a></div></div>
-        <div class="box"><h3>個別相談</h3><p>地域活動のこと、AIなど道具のこと、仏教のこと。あなたの活動に合わせて一緒に考えます。オンライン1時間3,000円。</p><div class="btns"><a class="btn" href="/contact/#soudan">個別相談のページへ</a></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <h2><img src="/images/chara/midashi/kioni-yuubin.webp" alt="">更新のお知らせ</h2>
-      <img class="bigchara" src="/images/chara/midashi_big/kioni-yuubin.webp" alt="" width="473" height="480" loading="lazy">
-      <p class="lead">道具や資料を更新したときや、新しいものを出したときは、メール（Substack）でお知らせします。地域活動の話も、ときどき書いています。</p>
-      <a class="btn" href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る</a>
+      <h2><img src="/images/chara/kioni.png" alt="">会の始め方</h2>
+      <p class="lead">一人で回せる大きさで、まず1回。</p>
+      <ol class="steps">
+        <li><b>書き出す</b>使える場所・もうある道具や連絡の手段・関わる人を書き出します。足りないところは、無理にそろえなくてかまいません。</li>
+        <li><b>小さく1回開く</b>続ける前提で始めません。一人で回せる大きさで、まず1回。</li>
+        <li><b>続けるかを決める</b>1回やってから決めます。やめるのも、決め方のひとつです。</li>
+      </ol>
     </div>
   </section>
 </main>
