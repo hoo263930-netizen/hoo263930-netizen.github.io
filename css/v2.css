@@ -387,3 +387,11 @@ h3{font-size:19px;line-height:1.45;margin:0 0 6px}
 /* 見出しの行の右はしに、絵を大きく（カードや表の段・2026年12月17日・こーせん「自然な感じで脇に」） */
 h2 .headchara{width:auto;height:130px;margin-left:auto;align-self:flex-end;border-radius:0;background:none;padding:0}
 @media(max-width:700px){h2 .headchara{height:76px}}
+
+/* 12/24 ご依頼：札の中の用事のボタン・お坊さんの入口（棚のK505） */
+.fork .door b a{text-underline-offset:5px;text-decoration-thickness:1px}
+.fork .door .btns .btn{min-height:44px;font-size:14px}
+.fork .door .btns{margin-top:0;padding-top:12px}
+.obousan{margin-top:16px}
+.obousan h2{display:block;font-size:20px;line-height:1.45;margin:0;font-family:inherit}
+@media(max-width:600px){.fork .door{position:relative}.fork .door>img{position:absolute;right:14px;bottom:20px}}

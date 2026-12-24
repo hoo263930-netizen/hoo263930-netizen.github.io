@@ -181,9 +181,10 @@
           <h1>お問い合わせ</h1>
 
           <div class="badges">
-            <span class="badge">講座のお問い合わせ</span>
-            <span class="badge">イベント依頼</span>
-            <span class="badge">企画協力</span>
+            <span class="badge">研修・講演・出張</span>
+            <span class="badge">制作</span>
+            <span class="badge">講座</span>
+            <span class="badge">個別相談</span>
           </div>
 
           <p class="lead">
@@ -198,7 +199,7 @@
 
           <div class="cta">
             <a class="btn primary" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINEで問い合わせる</a>
-            <a class="btn ghost" href="/request.html">ご依頼のページ（公民館・行政・団体の方へ）</a>
+            <a class="btn ghost" href="/tanomu/">ご依頼のページ</a>
           </div>
         </section>
 
@@ -208,7 +209,7 @@
             メールでのご連絡をご希望の場合は、下記フォームよりお送りください。
           </p>
           <p class="muted">
-            開催希望日、場所、参加予定人数、お問い合わせの内容などが分かる範囲で入っていると、やり取りがスムーズです。
+            「こういうことはできますか」の一言で大丈夫です。開催希望日、場所、参加予定人数、お問い合わせの内容などが分かる範囲で入っていると、やり取りがスムーズです。
           </p>
 
           <form action="https://formspree.io/f/mrbybkoe" method="POST">
@@ -223,8 +224,16 @@
             </div>
 
             <div>
-              <label for="subject">題名</label>
-              <input type="text" id="subject" name="subject" placeholder="例：イベントについて">
+              <!-- 2026-12-24：「題名」（自由に書く）を「ご用件」（選ぶ）に（棚のK505の2）。答えはメールの本文に youken として届き、
+                   下のスクリプトがメールの題（subject）にも入れる。来たページに合わせて先に選ぶのも下のスクリプト -->
+              <label for="youken">ご用件（任意）</label>
+              <select id="youken" name="youken">
+                <option value="">選んでください</option>
+                <option>研修・講演・出張</option>
+                <option>制作</option>
+                <option>講座</option>
+                <option>そのほか・まだ決まっていない</option>
+              </select>
             </div>
 
             <div>
@@ -250,6 +259,7 @@
               </select>
             </div>
 
+            <input type="hidden" name="subject" value="HPからのお問い合わせ">
             <input type="hidden" name="_subject" value="HPからのお問い合わせ">
             <input type="hidden" name="_redirect" value="https://asoberu-otera.pages.dev/contact/thanks.html">
             <input type="hidden" name="_next" value="https://asoberu-otera.pages.dev/contact/thanks.html">
@@ -262,6 +272,24 @@
               ※返信がない場合は、メールアドレスの入力間違いの可能性があります。数日たっても返信が届かない場合は、再度お問い合わせください。
             </p>
           </form>
+          <script>
+          (function(){
+            var y=document.getElementById('youken'), f=y.form;
+            // 来たページに合わせて、ご用件を先に選ぶ（自分で選んだあとは変えない）
+            var from='';
+            try{ var u=new URL(document.referrer); if(u.origin===location.origin) from=u.pathname; }catch(e){}
+            if(!y.value){
+              if(/^\/tsukuru(\/|$)/.test(from)) y.value='制作';
+              else if(/^\/seminar(\/|$)/.test(from)) y.value='講座';
+              else if(/^\/request(\.html)?$/.test(from)) y.value='研修・講演・出張';
+            }
+            // メールの題に、ご用件を入れる
+            f.addEventListener('submit',function(){
+              var t='HPからのお問い合わせ'+(y.value?'（'+y.value+'）':'');
+              f.elements['subject'].value=t; f.elements['_subject'].value=t;
+            });
+          })();
+          </script>
         </section>
 
         <h2>ご連絡前に分かると助かること</h2>
