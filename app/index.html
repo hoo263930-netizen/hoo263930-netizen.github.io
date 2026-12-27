@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>/* 古い住所（github.io）で開かれたら、新しい住所の同じページへ移す（2026年10月24日、Cloudflare Pagesへ引っ越し） */if(/\.github\.io$/.test(location.hostname)){location.replace("https://asoberu-otera.pages.dev"+location.pathname+location.search+location.hash);}</script>
+  <link rel="canonical" href="https://asoberu-otera.pages.dev/app/" />
+  <title>アプリ | 遊べるお寺プロジェクト</title>
+  <meta name="description" content="身近な人のために作ったアプリを、だれでも使えるように並べています。たかしまーじゃん（麻雀のひとり練習）・チラ置き（高島の催しのチラシ）など。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <!-- アプリのページ（2026-12-27・重いの405）。構成と文の正本＝司令塔の 45_HP/見直し（2026年12月）/ほかのページの構成と文（正本）.md の K -->
+  <link rel="stylesheet" href="/css/v2.css">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="遊べるお寺プロジェクト" />
+  <meta property="og:title" content="アプリ | 遊べるお寺プロジェクト" />
+  <meta property="og:description" content="身近な人のために作ったアプリを、だれでも使えるように並べています。たかしまーじゃん（麻雀のひとり練習）・チラ置き（高島の催しのチラシ）など。" />
+  <meta property="og:url" content="https://asoberu-otera.pages.dev/app/" />
+  <meta property="og:image" content="https://asoberu-otera.pages.dev/images/top/photo/otakiage.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+  /* アプリのページ：頭にスマホの画面を並べる・札はアプリの絵が主役 */
+  .apphead .tx{max-width:560px}
+  .phones{position:absolute;z-index:1;right:max(4vw,16px);top:44px;display:flex;gap:22px;align-items:flex-start}
+  .phones img{width:clamp(150px,14.5vw,196px);border-radius:20px;border:5px solid #2d2925;background:#2d2925;box-shadow:0 14px 34px #0008}
+  .phones img:nth-child(2){margin-top:44px}
+  .top.apphead::after{background:none}
+  .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .apps>div{display:flex;flex-direction:column;background:var(--paper);padding-bottom:22px}
+  .scr{height:300px;overflow:hidden;display:flex;justify-content:center;padding-top:26px}
+  .scr img{width:210px;height:auto;align-self:flex-start;border-radius:18px 18px 0 0;border:5px solid #1e1c19;border-bottom:0}
+  .scr.mj{background:#f3e23a}.scr.ch{background:#1f55a5}
+  .scr.mj{padding:0 0 26px}.scr.mj img{align-self:flex-end;border-radius:0 0 18px 18px;border:5px solid #1e1c19;border-top:0}
+  /* 赤鬼は、右の札の上に立たせる */
+  #ima h2{position:relative}#ima h2 .headchara{position:absolute;right:18px;bottom:-61px;height:124px;margin:0}
+  .nm{display:flex;gap:14px;align-items:center;margin:18px 22px 8px}
+  .nm img{width:60px;height:60px;border-radius:14px;flex:none}
+  .nm span{display:block;font-size:14px;font-weight:700;color:var(--g);line-height:1.5}
+  .nm h3{margin:0;font-size:23px;line-height:1.35}
+  .apps p{margin:0 22px 8px}
+  .apps .free{font-weight:700;font-size:15px;margin-bottom:14px}
+  .apps .btns{margin:auto 22px 0}
+  .soonapps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .soonapps>div{background:var(--paper);padding:2px 0 16px}
+  .soonapps .nm{margin:18px 20px 8px}.soonapps .nm h3{font-size:19px}
+  .soonapps p{margin:0 20px;font-size:15px;color:var(--ink2)}
+  .tst{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:30px;align-items:center;background:var(--paper);padding:26px 28px;border-top:4px solid var(--g)}
+  .tst p{margin:0 0 12px}.tst .note{margin:14px 0 0}
+  .tst dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:6px 12px;margin:0 0 18px}
+  .tst dt{font-weight:700;color:var(--g)}.tst dd{margin:0}
+  .tqr{margin:0;text-align:center;font-size:13px;line-height:1.6;color:var(--ink2)}.tqr img{width:180px;height:180px;margin:0 auto 8px;image-rendering:pixelated}
+  @media(max-width:700px){.tst{grid-template-columns:1fr;padding:20px}.tqr{display:none}}
+  .privs{margin-top:18px;font-size:14px}.privs a{margin-right:14px;text-underline-offset:4px;display:inline-block;padding:4px 0}
+  @media(max-width:1000px){.phones img:nth-child(3){display:none}}
+  @media(max-width:860px){.soonapps{grid-template-columns:1fr}}
+  @media(max-width:700px){
+    .apps{grid-template-columns:1fr}.scr{height:250px}.scr img{width:190px}
+    #ima h2 .headchara{height:84px;right:6px;bottom:-61px}#ima .lead{padding-right:84px}
+    .top.apphead{display:block;min-height:0}
+    .apphead .tx{padding-bottom:26px}
+    .phones{position:relative;right:auto;top:auto;justify-content:center;gap:16px;height:230px;overflow:hidden}
+    .phones img{width:42vw;max-width:170px;align-self:flex-start}.phones img:nth-child(2){margin-top:26px}
+  }
+  </style>
+</head>
+<body>
+
+<header class="site">
+  <a class="logo" href="/">遊べるお寺プロジェクト<small>滋賀県高島市で、遊びの会をひらいています</small></a>
+  <button class="menu-tg" type="button" aria-expanded="false" aria-controls="gnav" onclick="var h=this.closest('.site');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span aria-hidden="true">≡</span> メニュー</button>
+  <nav class="gnav" id="gnav" aria-label="主なナビゲーション">
+    <a href="/project/">プロジェクトとは</a>
+    <a href="/events/">イベント・会の予定</a>
+    <a href="/tanomu/">ご依頼</a>
+    <a href="/jibun/">買う・使う</a>
+    <a href="/issho/">一緒にひらく</a>
+  </nav>
+  <div class="btns">
+    <a class="btn ln" href="/contact/">お問い合わせ</a>
+    <a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a>
+    <a class="btn ig" href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+  </div>
+</header>
+
+<main>
+  <section class="top sub apphead">
+    <div class="tx">
+      <p class="crumb"><a href="/">トップ</a> ＞ アプリ</p>
+      <h1>アプリ</h1>
+      <p>身近な人のために作ったアプリを、<span class="nb">だれでも使えるように並べています。</span></p>
+      <div class="btns"><a class="btn" href="#ima">いま使えるもの</a><a class="btn ln" href="#tester">テスター募集</a></div>
+    </div>
+    <div class="phones" aria-hidden="true"><img src="/images/app/gamen-mahjong.webp" alt="" width="540" height="960"><img src="/images/app/gamen-chiraoki.webp" alt="" width="540" height="960"><img src="/images/app/gamen-moshimo.webp" alt="" width="540" height="1036"></div>
+  </section>
+
+  <section class="band" id="ima">
+    <div class="wrap">
+      <h2>いま使えるもの<img class="headchara" src="/images/chara/midashi_big/akaoni-sumaho.webp" alt="" loading="lazy"></h2>
+      <p class="lead">スマホでもパソコンでも、<span class="nb">押せばすぐ開きます。</span></p>
+      <div class="apps">
+        <div>
+          <div class="scr mj"><img src="/images/app/gamen-mahjong.webp" alt="たかしまーじゃんの画面。牌を選んで捨てるところ" width="540" height="960" loading="lazy"></div>
+          <div class="nm"><img src="/images/app/icon-mahjong.webp" alt="" width="192" height="192"><div><span>麻雀をはじめたい方へ</span><h3>たかしまーじゃん</h3></div></div>
+          <p>4枚からはじめる、いちばんやさしい麻雀。ひとりで練習できます。</p>
+          <p class="free">無料・登録なし</p>
+          <div class="btns"><a class="btn" href="https://takashimahjong.pages.dev/" target="_blank" rel="noopener">遊ぶ ↗</a><a class="btn ln" href="/takashimahjong/">遊び方を見る</a></div>
+        </div>
+        <div>
+          <div class="scr ch"><img src="/images/app/gamen-chiraoki.webp" alt="チラ置きの画面。月のカレンダーにチラシが並んでいるところ" width="540" height="960" loading="lazy"></div>
+          <div class="nm"><img src="/images/app/icon-chiraoki.webp" alt="" width="192" height="192"><div><span>高島でおでかけしたい方へ</span><h3>チラ置き</h3></div></div>
+          <p>高島市の催しのチラシが、カレンダーで見られます。自分の会のチラシも載せられます。</p>
+          <p class="free">無料・登録なし</p>
+          <div class="btns"><a class="btn" href="https://chiraoki.pages.dev/" target="_blank" rel="noopener">見る ↗</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="tester">
+    <div class="wrap">
+      <h2><img src="/images/chara/midashi/akaoni-fukidashi.webp" alt="">テスター募集</h2>
+      <p class="lead">ストアに出す前のアプリを、<span class="nb">先に使ってみませんか。</span></p>
+      <div class="tst">
+        <div>
+          <p>Google Playに出すには、12人の方の協力が要ります。お願いしたいのは、アプリを入れて、14日間そのままにしておくことだけです。</p>
+          <dl>
+            <dt>対象</dt><dd>Androidのスマホの方（iPhone版は準備中です）</dd>
+            <dt>アプリ</dt><dd>たかしまーじゃん・チラ置き・もしものとき</dd>
+            <dt>すること</dt><dd>はじめに5分ほどで入れて、14日間消さずにおく。毎日使わなくて大丈夫です</dd>
+            <dt>お金</dt><dd>無料</dd>
+          </dl>
+          <div class="btns"><a class="btn" href="https://asoberu-testers.pages.dev/" target="_blank" rel="noopener">テスターになる ↗</a><a class="btn ln" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINEで聞く</a></div>
+          <p class="note">入るときに、Googleのグループに参加していただきます。グループからメールは届きません。アドレスは、作った人だけが見られます。テストのほかには使いません。</p>
+        </div>
+        <figure class="tqr"><img src="/images/app/qr-tester.png" alt="テスターの入り方のページのQRコード" width="300" height="300" loading="lazy"><figcaption>スマホで読み取ると、<br>入り方が開きます</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="mousugu">
+    <div class="wrap">
+      <h2><img src="/images/chara/midashi/jizo-calendar.webp" alt="">もうすぐ出るもの</h2>
+      <p class="lead">いま作っています。</p>
+      <div class="soonapps">
+        <div><div class="nm"><img src="/images/app/icon-moshimo.webp" alt="" width="192" height="192"><div><span>家族と話しておきたい方へ</span><h3>もしものとき</h3></div></div><p>家族に見てほしいことを、鍵つきでスマホにしまっておけます。Androidの方は、<a href="#tester">テスターになると先に使えます</a>。</p></div>
+        <div><div class="nm"><img src="/images/app/icon-asobi.svg" alt="" width="192" height="192"><div><span>お子さんと</span><h3>子どもの遊び</h3></div></div><p>虫とりなど、小さいゲームをまとめたアプリです。名前は準備中です。</p></div>
+        <div><div class="nm"><img src="/images/app/icon-benkyo.svg" alt="" width="192" height="192"><div><span>入学前から小学生へ</span><h3>子どもの勉強</h3></div></div><p>ひらがな・漢字・算数を、少しずつ。名前は準備中です。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="hito">
+    <div class="wrap me">
+      <img src="/images/top/photo/kouza-maru.jpg" alt="ホワイトボードの牌を指して説明するこーせん" loading="lazy">
+      <div>
+        <h2><img src="/images/chara/midashi/jizo-nafuda.webp" alt="">作った人</h2>
+        <h3>久我 光聖（こーせん）</h3>
+        <p>滋賀県高島市のお寺の住職です。「遊べるお寺プロジェクト」で、健康麻雀や子どもの遊びなど、いろいろな会をひらいています。地域がどんどん良くなっていくことを目指して、アプリも作っています。</p>
+        <div class="btns"><a class="btn" href="/events/">会の予定を見る</a><a class="btn ln" href="/about/">プロフィール</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="koe">
+    <div class="wrap">
+      <div class="recv">
+        <div><b>こんなアプリがあったら</b><p>「こういうのがあったら便利なのに」と思うことがあれば、教えてください。次に作るものの参考にします。アプリの困りごとも、こちらへ。</p><a class="btn" href="/contact/">お問い合わせ</a></div>
+        <div><b>新しいアプリのお知らせ</b><p>新しいアプリが出たら、メール（Substack）でお知らせします。</p><a class="btn" href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る</a></div>
+      </div>
+      <p class="privs">プライバシーポリシー：<a href="https://takashimahjong.pages.dev/privacy" target="_blank" rel="noopener">たかしまーじゃん ↗</a><a href="https://chiraoki.pages.dev/privacy" target="_blank" rel="noopener">チラ置き ↗</a><a href="https://moshimonotoki.pages.dev/" target="_blank" rel="noopener">もしものとき ↗</a></p>
+    </div>
+  </section>
+</main>
+
+<!-- 応援の帯（入口にはせず、どのページにも同じ1行） -->
+<div class="ouen">無料の道具は、応援で続いています<a class="btn" href="/ouen/">応援する</a></div>
+
+<footer class="foot">
+  <nav aria-label="そのほかのページ">
+    <a href="/project/">プロジェクトとは</a><a href="/events/">イベント・会の予定</a><a href="/tanomu/">ご依頼</a><a href="/jibun/">買う・使う</a><a href="/issho/">一緒にひらく</a><a href="/mihon/">制作事例</a><a href="/seminar/">講座</a><a href="/tsukuru/">制作</a><a href="/tanomu/kojin/">個人の方へ</a><a href="/request.html">公民館・行政・団体の方へ</a><a href="/contact/#soudan">個別相談</a><a href="/app/">アプリ</a><a href="/dougu/">地域の道具</a><a href="/results/">実績</a><a href="/about/">プロフィール</a><a href="/ouen/">応援する</a><a href="/contact/">お問い合わせ</a><a href="https://note.com/loyal_dill1011/m/mceb1c9947408" target="_blank" rel="noopener">遊べるお寺通信（毎月）↗</a><a href="https://note.com/loyal_dill1011/m/mf7754930d561" target="_blank" rel="noopener">仏教コラム ↗</a><a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a><a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a><a href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram ↗</a><a href="/privacy/">個人情報の扱い</a><a href="/tokushoho/">特定商取引法に基づく表記</a>
+  </nav>
+  <small>© 2025–2026 遊べるお寺プロジェクト（滋賀県高島市）</small>
+</footer>
+</body>
+</html>
