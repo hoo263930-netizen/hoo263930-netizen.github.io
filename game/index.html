@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>/* 古い住所（github.io）で開かれたら、新しい住所の同じページへ移す（2026年10月24日、Cloudflare Pagesへ引っ越し） */if(/\.github\.io$/.test(location.hostname)){location.replace("https://asoberu-otera.pages.dev"+location.pathname+location.search+location.hash);}</script>
+  <link rel="canonical" href="https://asoberu-otera.pages.dev/game/" />
+  <title>ゲーム | 遊べるお寺プロジェクト</title>
+  <meta name="description" content="スマホでもパソコンでも、押せばそのまま遊べる小さなゲームです。おじぞうクエスト・むしとりずかん。アプリを入れなくても大丈夫です。無料・登録なし。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <!-- ゲームのページ（2026-12-28・重いの409）。構成と文の正本＝司令塔の 45_HP/見直し（2026年12月）/ほかのページの構成と文（正本）.md の L。ゲームの中身は /game/ojizo/ と /game/mushi/ -->
+  <link rel="stylesheet" href="/css/v2.css">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="遊べるお寺プロジェクト" />
+  <meta property="og:title" content="ゲーム | 遊べるお寺プロジェクト" />
+  <meta property="og:description" content="スマホでもパソコンでも、押せばそのまま遊べる小さなゲームです。おじぞうクエスト・むしとりずかん。アプリを入れなくても大丈夫です。無料・登録なし。" />
+  <meta property="og:url" content="https://asoberu-otera.pages.dev/game/" />
+  <meta property="og:image" content="https://asoberu-otera.pages.dev/images/game/og-ojizo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+  /* ゲームのページ：札は、遊んでいる画面が主役。絵を押しても始まる */
+  .gamehead .tx{max-width:600px}
+  .top.gamehead::after{background:none}
+  .phones{position:absolute;z-index:1;right:max(5vw,20px);top:40px;display:flex;gap:22px;align-items:flex-start}
+  .phones img{width:clamp(150px,15vw,204px);border-radius:20px;border:5px solid #2d2925;background:#2d2925;box-shadow:0 14px 34px #0008}
+  .phones img:nth-child(2){margin-top:40px}
+  .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:20px}
+  #hoka{padding-top:44px;padding-bottom:52px}
+  .games>div{display:flex;flex-direction:column;background:var(--paper);padding-bottom:24px}
+  .games .pic{display:block}
+  .games .pic img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+  .games .pic:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+  .games .who{font-size:14px;font-weight:700;color:var(--g);line-height:1.5;margin:18px 22px 0}
+  .games h3{margin:2px 22px 8px;font-size:24px;line-height:1.35}
+  .games p{margin:0 22px 10px}
+  .games .sm{font-size:14px;color:var(--ink2)}
+  .games .btns{margin:auto 22px 0;padding-top:8px}
+  .games .btns .btn{min-width:180px;min-height:50px;font-size:17px}
+  .mae{margin:16px 0 0;padding:16px 22px 16px 40px;background:var(--paper);font-size:15px}
+  .mae li{margin:4px 0}
+  #mae{padding-top:44px;padding-bottom:44px}
+  @media(max-width:900px){.phones img:nth-child(2){display:none}}
+  @media(max-width:700px){
+    .games{grid-template-columns:1fr}
+    .games .btns .btn{width:100%}
+    .top.gamehead{display:block;min-height:0}
+    .top.sub.gamehead .tx{padding-top:16px;padding-bottom:18px}
+    .top.sub.gamehead .crumb{margin-bottom:2px}.top.sub.gamehead h1{margin-bottom:4px}.top.sub.gamehead p{margin-bottom:0;line-height:1.7}
+    #asobu{padding-top:20px}.games{margin-top:12px}
+    .phones{display:none}
+  }
+  </style>
+</head>
+<body>
+
+<header class="site">
+  <a class="logo" href="/">遊べるお寺プロジェクト<small>滋賀県高島市で、遊びの会をひらいています</small></a>
+  <button class="menu-tg" type="button" aria-expanded="false" aria-controls="gnav" onclick="var h=this.closest('.site');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span aria-hidden="true">≡</span> メニュー</button>
+  <nav class="gnav" id="gnav" aria-label="主なナビゲーション">
+    <a href="/project/">プロジェクトとは</a>
+    <a href="/events/">イベント・会の予定</a>
+    <a href="/tanomu/">ご依頼</a>
+    <a href="/jibun/">買う・使う</a>
+    <a href="/issho/">一緒にひらく</a>
+  </nav>
+  <div class="btns">
+    <a class="btn ln" href="/contact/">お問い合わせ</a>
+    <a class="btn line" href="https://lin.ee/FKUeKVH" target="_blank" rel="noopener">公式LINE</a>
+    <a class="btn ig" href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+  </div>
+</header>
+
+<main>
+  <section class="top sub gamehead">
+    <div class="tx">
+      <p class="crumb"><a href="/">トップ</a> ＞ ゲーム</p>
+      <h1>ゲーム</h1>
+      <p>スマホでもパソコンでも、<span class="nb">押せばそのまま遊べます。</span><span class="nb">アプリを入れなくても</span><span class="nb">大丈夫です。</span><span class="nb">無料・登録なし。</span></p>
+    </div>
+    <div class="phones" aria-hidden="true"><img src="/images/game/gamen-ojizo.webp" alt="" width="540" height="960"><img src="/images/game/gamen-mushi.webp" alt="" width="540" height="960"></div>
+  </section>
+
+  <section class="band" id="asobu">
+    <div class="wrap">
+      <h2><img src="/images/chara/midashi/aooni-dougubako.webp" alt="">遊べるゲーム</h2>
+      <div class="games">
+        <div>
+          <a class="pic" href="/game/ojizo/"><img src="/images/game/fuda-ojizo.webp" alt="おじぞうクエストの画面。お地蔵さんと赤鬼と青鬼が、かさのおばけ・たぬき・おちばと向かい合っているところ" width="1050" height="700"></a>
+          <span class="who">お寺の仏さまたちと冒険</span>
+          <h3>おじぞうクエスト</h3>
+          <p>お寺の鐘の音が、消えてしまいました。お地蔵さんが、赤鬼と青鬼と一緒に、音をさがしに行きます。戦って強くなりながら進む、冒険のゲームです。</p>
+          <p class="sm">仏さまたちのアニメと漫画「お堂住まい」のゲームです。</p>
+          <div class="btns"><a class="btn" href="/game/ojizo/">遊ぶ</a></div>
+        </div>
+        <div>
+          <a class="pic" href="/game/mushi/"><img src="/images/game/fuda-mushi.webp" alt="むしとりずかんの画面。木にいるかぶとむしやせみを、あみでつかまえるところ" width="1050" height="700"></a>
+          <span class="who">虫が好きなお子さんに</span>
+          <h3>むしとりずかん</h3>
+          <p>あみをゆっくり近づけて、虫をつかまえます。つかまえた虫は、図鑑にたまっていきます。ぜんぶで61種類。季節と、朝・昼・夜で、出てくる虫が変わります。</p>
+          <div class="btns"><a class="btn" href="/game/mushi/">遊ぶ</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="mae">
+    <div class="wrap">
+      <h2><img src="/images/chara/midashi/jizo-tegami.webp" alt="">遊ぶ前に</h2>
+      <ul class="mae">
+        <li>字は、2つともひらがなとカタカナです。音が出ます。</li>
+        <li>続きは、遊んだスマホやパソコンの中に残ります。しばらく開かないと、消えることがあります。</li>
+        <li>広告も、お金のかかるところもありません。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="hoka">
+    <div class="wrap">
+      <div class="recv">
+        <div><b>アプリも作っています</b><p>このほかの遊びも入れたアプリを、いま作っています。1日に遊ぶ時間を、おうちの方が決められます。</p><a class="btn" href="/app/">アプリのページを見る</a></div>
+        <div><b>麻雀のゲームもあります</b><p>4枚からはじめる、いちばんやさしい麻雀「たかしまーじゃん」。</p><a class="btn" href="/takashimahjong/">見てみる</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 応援の帯（入口にはせず、どのページにも同じ1行） -->
+<div class="ouen">無料の道具は、応援で続いています<a class="btn" href="/ouen/">応援する</a></div>
+
+<footer class="foot">
+  <nav aria-label="そのほかのページ">
+    <a href="/project/">プロジェクトとは</a><a href="/events/">イベント・会の予定</a><a href="/tanomu/">ご依頼</a><a href="/jibun/">買う・使う</a><a href="/issho/">一緒にひらく</a><a href="/mihon/">制作事例</a><a href="/seminar/">講座</a><a href="/tsukuru/">制作</a><a href="/tanomu/kojin/">個人の方へ</a><a href="/request.html">公民館・行政・団体の方へ</a><a href="/contact/#soudan">個別相談</a><a href="/app/">アプリ</a><a href="/game/">ゲーム</a><a href="/dougu/">地域の道具</a><a href="/results/">実績</a><a href="/about/">プロフィール</a><a href="/ouen/">応援する</a><a href="/contact/">お問い合わせ</a><a href="https://note.com/loyal_dill1011/m/mceb1c9947408" target="_blank" rel="noopener">遊べるお寺通信（毎月）↗</a><a href="https://note.com/loyal_dill1011/m/mf7754930d561" target="_blank" rel="noopener">仏教コラム ↗</a><a href="https://note.com/loyal_dill1011" target="_blank" rel="noopener">活動報告（note）↗</a><a href="/substack?from=hp" target="_blank" rel="noopener">メールで受け取る（Substack）↗</a><a href="https://www.instagram.com/asoberu_otera/" target="_blank" rel="noopener">Instagram ↗</a><a href="/privacy/">個人情報の扱い</a><a href="/tokushoho/">特定商取引法に基づく表記</a>
+  </nav>
+  <small>© 2025–2026 遊べるお寺プロジェクト（滋賀県高島市）</small>
+</footer>
+</body>
+</html>

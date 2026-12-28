@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="canonical" href="https://asoberu-otera.pages.dev/game/ojizo/" />
+  <title>おじぞうクエスト | 遊べるお寺プロジェクト</title>
+  <meta name="description" content="お寺の鐘の音が、消えてしまいました。お地蔵さんが、赤鬼と青鬼と一緒に、音をさがしに行く冒険のゲーム。ブラウザでそのまま遊べます。無料・登録なし。" />
+  <meta name="theme-color" content="#1b2350" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="遊べるお寺プロジェクト" />
+  <meta property="og:title" content="おじぞうクエスト" />
+  <meta property="og:description" content="お寺の鐘の音が、消えてしまいました。お地蔵さんが、赤鬼と青鬼と一緒に、音をさがしに行く冒険のゲーム。ブラウザでそのまま遊べます。無料・登録なし。" />
+  <meta property="og:url" content="https://asoberu-otera.pages.dev/game/ojizo/" />
+  <meta property="og:image" content="https://asoberu-otera.pages.dev/images/game/og-ojizo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- ゲームの外側。45_HP/直し_ゲームのページ（2026年12月28日）/ゲームを入れる.py が作る（手で直さない）。中身は play.html -->
+  <style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#1b2350}
+  body{display:flex;flex-direction:column;height:100dvh;color:#ffffff;font:700 15px/1.3 "Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+  header{flex:none;display:flex;align-items:center;gap:12px;min-height:48px;padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+  header a{color:inherit;text-decoration:none;white-space:nowrap}
+  .back{display:flex;align-items:center;min-height:44px;padding:0 12px 0 4px}
+  .org{margin-left:auto;font-weight:400;font-size:12px;overflow:hidden;display:flex;align-items:center;min-height:44px}
+  a:focus-visible{outline:3px solid #ffd34d;outline-offset:-2px}
+  iframe{flex:1;min-height:0;width:100%;border:0;display:block}
+  @media(max-width:350px){.org{display:none}}
+  @media(max-height:430px){header{min-height:36px;font-size:13px}.back,.org{min-height:36px}}
+  </style>
+</head>
+<body>
+<header><a class="back" href="/game/">◀ もどる</a><span>おじぞうクエスト</span><a class="org" href="/">遊べるお寺プロジェクト</a></header>
+<iframe src="play.html" title="おじぞうクエスト" allow="autoplay" onload="this.contentWindow.focus()"></iframe>
+</body>
+</html>
