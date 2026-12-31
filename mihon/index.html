@@ -6,16 +6,37 @@
   <script>/* 古い住所（github.io）で開かれたら、新しい住所の同じページへ移す（2026年10月24日、Cloudflare Pagesへ引っ越し） */if(/\.github\.io$/.test(location.hostname)){location.replace("https://asoberu-otera.pages.dev"+location.pathname+location.search+location.hash);}</script>
   <link rel="canonical" href="https://asoberu-otera.pages.dev/mihon/" />
   <title>制作事例 | 遊べるお寺プロジェクト</title>
-  <meta name="description" content="高島の会のために作ったチラシ・ホームページ・公式LINEの見本。同じように作ることも、作り方を講座でお伝えすることもできます。" />
+  <meta name="description" content="お店や教室のご依頼で作ったホームページ・公式LINE・チラシと、お寺や自分の会のために作ったもの。同じように作ることも、作り方を講座でお伝えすることもできます。" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
   <!-- 新しい見た目「生成りと墨」（2026-12-11・重いの330）。構成と文の正本＝司令塔の 45_HP/見直し（2026年12月）/ほかのページの構成と文（正本）.md。前の形は git の履歴に -->
   <link rel="stylesheet" href="/css/v2.css">
+  <style>
+    /* ご依頼で作ったもの：1つなら横長の1枚（one）、2つになったら class の one を two に替える */
+    .mihon.irai>div>img{aspect-ratio:1280/670}
+    .mihon.one{grid-template-columns:1fr}
+    .band h2:has(+.mihon){margin-bottom:22px}
+    .band .mihon .who{font-size:13px}
+    .band .mihon .made,.obi .made{color:var(--ink);font-weight:700}
+    .obi{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin-top:22px;padding:16px 18px;background:var(--paper)}
+    .obi p{margin:0;font-size:14px;color:var(--ink2)}
+    .obi b{font-size:18px;color:var(--ink)}
+    .obi .btn{min-height:40px;font-size:13px;padding:0 14px}
+    @media(min-width:861px){
+      .mihon.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .mihon.one>div{flex-direction:row}
+      .mihon.one>div>img{flex:0 0 56%;width:56%}
+      .mihon.one .in{justify-content:center;gap:10px;padding:28px 34px}
+      .mihon.one b{font-size:24px}
+      .mihon.one .btns{margin-top:0}
+      .obi{padding:18px 34px}
+    }
+  </style>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="遊べるお寺プロジェクト" />
   <meta property="og:title" content="制作事例 | 遊べるお寺プロジェクト" />
-  <meta property="og:description" content="高島の会のために作ったチラシ・ホームページ・公式LINEの見本。同じように作ることも、作り方を講座でお伝えすることもできます。" />
+  <meta property="og:description" content="お店や教室のご依頼で作ったホームページ・公式LINE・チラシと、お寺や自分の会のために作ったもの。同じように作ることも、作り方を講座でお伝えすることもできます。" />
   <meta property="og:url" content="https://asoberu-otera.pages.dev/mihon/" />
   <meta property="og:image" content="https://asoberu-otera.pages.dev/images/top/photo/otakiage.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -48,13 +69,38 @@
     
       <p class="crumb"><a href="/">トップ</a> ＞ 制作事例</p>
       <h1>制作事例</h1>
-      <p>高島の会のために作ったチラシ・ホームページ・公式LINEです。同じように作ることも、作り方を講座でお伝えすることもできます。</p>
+      <p>お店や教室のご依頼で作ったものと、お寺や自分の会のために作ったものです。同じように作ることも、作り方を講座でお伝えすることもできます。</p>
     
     </div>
   </section>
 
+  <!-- 正本の D-2（2027-01-01・重いの304） -->
   <section class="band">
     <div class="wrap">
+      <h2><img src="/images/chara/midashi/buddha-pc.webp" alt="">ご依頼で作ったもの</h2>
+      <div class="mihon irai one">
+        <div>
+          <img src="/images/tsukuru/jirei-hana.jpg" alt="お教室 華のホームページの最初の画面" loading="lazy">
+          <div class="in">
+            <b>お教室 華</b>
+            <p class="who">高島市安曇川町・お子さま向けの生け花教室</p>
+            <p class="made">ホームページ・公式LINE・募集チラシ・名刺（2026年12月）</p>
+            <p>教室を知ってもらうためのものを、まとめて作りました。このあとの直しは、ご本人がスマホでできる形でお渡ししています</p>
+            <div class="btns"><a class="btn ln" href="https://tuatara-n7nmx8.my.canva.site/" target="_blank" rel="noopener">ホームページを見る ↗</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="obi">
+        <p><b>地域のお店の公式LINE</b>　<span class="made nb">2026年9月</span><br>開設からメニューまで、その日のうちに作りました</p>
+        <a class="btn ln" href="https://note.com/loyal_dill1011/n/n7ce9939c689e" target="_blank" rel="noopener">そのときの様子（note）↗</a>
+      </div>
+      <p class="more"><a href="/tsukuru/">制作を依頼する（料金と流れ）→</a></p>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <h2><img src="/images/chara/midashi/aooni-dougubako.webp" alt="">お寺や自分の会のために作ったもの</h2>
       <div class="mihon">
         <div>
           <img src="/images/results/site-chozenji.jpg" alt="長善寺のホームページ" loading="lazy">
@@ -68,7 +114,7 @@
           <img src="/images/tsukuru/line-menu.jpg" alt="公式LINEのメニュー（トーク画面の下に出るボタン）の見本" loading="lazy">
           <div class="in">
             <b>公式LINEのメニュー</b>
-            <p>トーク画面の下に出るボタン。遊べるお寺プロジェクトの公式LINE。2026年9月には、地域のお店の公式LINEを、開設からメニューまで、その日のうちに作りました（<a href="https://note.com/loyal_dill1011/n/n7ce9939c689e" target="_blank" rel="noopener">そのときの様子</a>）</p>
+            <p>トーク画面の下に出るボタン。遊べるお寺プロジェクトの公式LINEで使っています</p>
             <div class="btns"><a class="btn" href="/tsukuru/">制作を依頼する</a><a class="btn ln" href="/seminar/#line-course">作り方を習う</a></div>
           </div>
         </div>
@@ -109,7 +155,7 @@
     </div>
   </section>
 
-  <section class="band alt">
+  <section class="band">
     <div class="wrap">
       <h2><img src="/images/chara/midashi/akaoni-sumaho.webp" alt="">ご依頼・講座のご案内</h2>
       <img class="bigchara" src="/images/chara/midashi_big/akaoni-sumaho.webp" alt="" width="382" height="480" loading="lazy">
